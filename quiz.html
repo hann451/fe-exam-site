@@ -19,7 +19,7 @@
   --blue-soft:#1d2c40; --shadow:0 2px 14px rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85;font-size:16.5px}
 .topbar{background:var(--navy);color:#fff;padding:10px 16px;font-size:14px}
 @media (prefers-color-scheme: dark){.topbar{background:#0d1622}}
 .topbar a{color:#ffd9a8;font-weight:700}
@@ -27,9 +27,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku G
 h1{font-size:26px;line-height:1.35;margin:10px 0 6px}
 .lead{color:var(--muted);margin:0 0 18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 16px}
-label{font-weight:700;font-size:14px;display:block;margin:10px 0 4px}
-select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px}
+label{font-weight:700;font-size:15.5px;display:block;margin:14px 0 6px}
+select{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:17px;min-height:52px}
 .btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+.btn.start{display:block;width:100%;margin-top:20px;padding:18px;font-size:20px;border-radius:12px;background:var(--accent);box-shadow:0 4px 16px rgba(194,65,12,.35)}
+details.stats-fold>summary{cursor:pointer;font-weight:700;font-size:17px;padding:8px 0;min-height:44px;list-style:none}
+details.stats-fold>summary::-webkit-details-marker{display:none}
+details.stats-fold>summary::after{content:"▾";float:right;color:var(--muted)}
+details.stats-fold[open]>summary::after{content:"▴"}
 .btn.sub{background:var(--paper);color:var(--navy);border:2px solid var(--navy)}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -63,8 +68,8 @@ a{color:var(--navy2)}
 <div class="topbar"><strong>FE学習サイト（公開版 v1）</strong>｜クイズ　<a href="index.html">トップへ</a>　<a href="learn.html">解説を読む →</a></div>
 <div class="wrap">
 <h1>基本情報技術者試験 クイズ</h1>
-<p class="lead">オリジナル問題 <b>110問</b>（科目A 92問＋科目B 18問／7分野・29単元）。選ぶとその場で採点と解説が出ます。間違えた問題は自動で蓄積され、分野別の正答率から「次に学ぶべき範囲」を提案します。</p>
-<p class="note">※ 解答履歴・間違えた問題は <b>この端末のブラウザ内（localStorage）にのみ</b> 保存されます。サーバーには送信されず、別の端末・ブラウザとは共有されません。</p>
+<p class="lead">オリジナル問題 <b>110問</b>。選ぶとその場で採点と解説が出ます。</p>
+<p class="note">※ 履歴はこの端末の中にだけ保存されます。</p>
 
 <div class="card" id="setupCard">
   <label for="chapterSel">分野（章）</label>
@@ -75,11 +80,9 @@ a{color:var(--navy2)}
     <option value="20">20問</option>
     <option value="0">全問</option>
   </select>
+  <button class="btn start" id="startBtn">▶ ランダム出題スタート</button>
   <div class="row">
-    <button class="btn" id="startBtn">ランダム出題スタート</button>
     <button class="btn sub" id="wrongBtn">間違えた問題だけ解く（<span id="wrongCount">0</span>問）</button>
-  </div>
-  <div class="row">
     <button class="btn sub" id="resetBtn">履歴をリセット</button>
   </div>
 </div>
@@ -111,9 +114,11 @@ a{color:var(--navy2)}
 </div>
 
 <div class="card" id="statsCard">
-  <h2 style="margin-top:0">分野別の累計成績（この端末の全履歴）</h2>
+  <details class="stats-fold">
+  <summary>📊 分野別の累計成績を見る（この端末の全履歴）</summary>
   <div id="sStats"></div>
   <div id="sNext"></div>
+  </details>
 </div>
 
 </div>

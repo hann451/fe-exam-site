@@ -25,17 +25,17 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.75;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.85;font-size:16.5px}
 button,[role="button"],select,summary,a.btn{min-height:44px}
 h1,h2,h3{font-family:"Noto Serif JP",serif;line-height:1.35;margin:0}
 h2{font-size:clamp(22px,4.5vw,30px)}
 h3{font-size:19px}
 p{margin:.6em 0}
 .mono{font-family:"IBM Plex Mono",monospace}
-.wrap{max-width:1020px;margin:0 auto;padding:0 18px 64px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 72px}
 /* nav — collapsible: slim sticky bar, links folded by default */
 nav.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--navy);box-shadow:0 4px 16px rgba(0,0,0,.06)}
-.nav-bar{max-width:1020px;margin:0 auto;padding:0 8px}
+.nav-bar{max-width:900px;margin:0 auto;padding:0 8px}
 .nav-toggle{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:4px 8px;min-height:48px;text-align:left;border-radius:8px}
 .nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .nav-toggle-label{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
@@ -44,7 +44,7 @@ nav.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2
 .nav-current b{color:var(--ink);font-weight:700}
 .nav-chevron{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:999px;font-size:15px;line-height:1;transition:transform .18s ease;background:var(--bg)}
 nav.top.is-open .nav-chevron{transform:rotate(180deg)}
-nav.top .in{max-width:1020px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px;padding:2px 12px 12px;border-top:1px solid var(--line)}
+nav.top .in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px;padding:2px 12px 12px;border-top:1px solid var(--line)}
 nav.top .in[hidden]{display:none}
 nav.top a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;padding:10px 10px;border-radius:8px;display:inline-flex;align-items:center;min-height:44px}
 nav.top a:hover{background:var(--blue-soft)}
@@ -67,10 +67,10 @@ section[id]{scroll-margin-top:64px}
 .fact.hot{border-top-color:var(--accent)}
 .note{background:var(--gold-soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14.5px}
 /* sections */
-section{margin-top:44px}
+section{margin-top:56px}
 .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:16px}
 .sec-head .no{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--accent);font-size:15px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:14px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin:14px 0}
 .card h3{margin-bottom:6px}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--blue-soft);color:var(--navy);margin-right:6px}
 .tag.a{background:var(--accent-soft);color:var(--accent)}
@@ -132,11 +132,26 @@ pre{background:#16324f;color:#eaf2fa;border-radius:10px;padding:14px 16px;overfl
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
 .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .pill{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--paper)}
+
+/* v1.1: cognitive-load reduction */
+.onesum{font-size:15.5px;color:var(--muted);margin:2px 0 10px;line-height:1.8}
+.keypoints{background:var(--teal-soft);border-radius:12px;padding:16px 22px 12px;margin:0 0 20px}
+.keypoints h3{font-size:17px;color:var(--teal);margin-bottom:4px;font-family:"Noto Sans JP",sans-serif}
+.keypoints ul{margin:4px 0 8px;padding-left:1.3em}
+.keypoints li{margin:4px 0;line-height:1.8}
+details.acc{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+details.acc>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12px 14px;min-height:48px;background:var(--blue-soft);border-radius:10px;list-style:none;font-size:15.5px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"\25BE";float:right;color:var(--muted)}
+details.acc[open]>summary::after{content:"\25B4"}
+.chapnav{position:sticky;top:54px;z-index:28;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px 12px;max-width:900px;margin:0 auto;-webkit-overflow-scrolling:touch}
+.chapnav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700}
+.chapnav a:hover{background:var(--blue-soft)}
 </style>
 </head>
 <body>
 <div style="background:#16324f;color:#fff;padding:10px 16px;font-size:14px;line-height:1.6">
-<strong>FE学習サイト（公開版 v1）</strong>｜図解解説ページ　
+<strong>FE学習サイト（公開版 v1.1）</strong>｜図解解説ページ　
 <a href="index.html" style="color:#ffd9a8;font-weight:700">トップへ</a>　
 <a href="quiz.html" style="color:#ffd9a8;font-weight:700">クイズで力試し →</a>
 </div>
@@ -152,7 +167,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <a href="#roadmap" aria-current="true">🗓 ロードマップ</a><a href="#top10">頻出テーマ10</a><a href="#ch1">1 基礎理論</a><a href="#ch2">2 システム</a><a href="#ch3">3 ネットワーク</a><a href="#ch4">4 データベース</a><a href="#ch5">5 セキュリティ</a><a href="#ch6">6 マネジメント・ストラテジ</a><a href="#lab">計算ラボ</a><a href="#subjectb">科目B入門</a><a href="#quiz">確認クイズ</a>
 </div>
 </nav>
-
+<div class="chapnav" aria-label="章ナビ"><a href="#roadmap">計画</a><a href="#ch1">1 基礎</a><a href="#ch2">2 システム</a><a href="#ch3">3 ネット</a><a href="#ch4">4 DB</a><a href="#ch5">5 セキュリティ</a><a href="#ch6">6 マネジ</a><a href="#top10">頻出10</a><a href="#lab">計算ラボ</a><a href="#subjectb">科目B</a><a href="#quiz">確認クイズ</a></div>
 <div class="wrap">
 <header class="hero">
 <span class="kicker">IPA 基本情報技術者試験（FE）／ 科目A優先・科目B対応</span>
@@ -171,7 +186,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <h3>📗 使用教材</h3>
 <p style="margin-bottom:4px"><strong>『令和08年 イメージ＆クレバー方式でよくわかる かやのき先生の基本情報技術者教室』</strong><br>
 栢木 厚 著 ／ 技術評論社 ／ 2025年11月27日発売 ／ シラバス 9.1［科目A・B］対応</p>
-<p style="font-size:14.5px;color:var(--muted);margin-bottom:0">この解説書の章立てと学習順序は、この参考書の学習の流れ（テクノロジ系の基礎から応用へ進み、マネジメント・ストラテジ、最後に科目Bへつなげる構成）に寄せています。解説文と図解は本書の複製ではなく、IPA公式シラバスに基づいて独自に作成したものです。本と行き来するときは、章番号ではなく「分野名」で対応させてください。</p>
+<details class="acc"><summary>くわしく読む</summary><p style="font-size:14.5px;color:var(--muted);margin-bottom:0">この解説書の章立てと学習順序は、この参考書の学習の流れ（テクノロジ系の基礎から応用へ進み、マネジメント・ストラテジ、最後に科目Bへつなげる構成）に寄せています。解説文と図解は本書の複製ではなく、IPA公式シラバスに基づいて独自に作成したものです。本と行き来するときは、章番号ではなく「分野名」で対応させてください。</p></details>
 </div>
 
 <!-- ROADMAP -->
@@ -180,6 +195,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <p>春（4月頃）の受験をゴールに置いた5か月計画です。バーは学習時間の配分（<span style="color:var(--navy2);font-weight:700">■ 科目A</span> ／ <span style="color:var(--accent);font-weight:700">■ 科目B</span>）を表します。</p>
 <div class="card">
 <h3>📋 土台はノートブックの「学習チャート」— 全42ユニット・7ブロック</h3>
+<p class="onesum">全42ユニット・7ブロックの学習計画と、週次ルーティンの取り込み方です。</p>
+<details class="acc"><summary>くわしく読む（ブロック構成・週次ルーティン）</summary>
 <p style="font-size:14.5px">NotebookLMノートブック内の <strong>学習チャート.md</strong> は全42ユニットを7ブロックに分けた計画です。下の月別ロードマップは、このブロック構成と週次ルーティンだけを取り込み、<strong>科目Aを主軸＋科目Bは毎日15分の並行継続</strong>に読み替えたものです（チャート原文の目標・マイルストーンは2026年11月受験前提で日付が古いため、そのままは使っていません）。</p>
 <table>
 <tr><th style="width:26%">ブロック</th><th>内容と目安時間</th></tr>
@@ -193,6 +210,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </table>
 <div class="keybox">🔁 <b>1ユニットのサイクルと週次ルーティン（チャートより）：</b>1ユニット＝解説約2時間＋演習30分〜1時間、当日中に過去問演習20〜30問。平日は1日1〜1.5時間（2日で1ユニット）、<b>科目Bは毎日最低15分</b>、土曜は過去問50問、日曜は間違えた問題を弱点用ノートに記録し「知識不足／読み違い／計算ミス／用語混同」に分類します。</div>
 <div class="warn">🧭 <b>遅れたときのリカバリー基準：</b>1ユニットに5時間を超えたら重点を半分に分割する。トレースが合わない場合は繰り返し（B3）・配列（B4）に戻る。全体が2週間以上遅れたらブロック6を前倒しする。重要度低めの重いユニット（A04、A11、A12）は後回し可。</div>
+</details>
 </div>
 <div class="road">
   <div class="phase"><span class="when">2026年 12月 — 土台づくり</span><h3>テクノロジ系の基礎を一巡する</h3>
@@ -216,10 +234,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <!-- CH1 -->
 <section id="ch1">
 <div class="sec-head"><span class="no">CH.1</span><h2>基礎理論 — 2進数・論理・確率</h2></div>
+<div class="keypoints"><h3>📌 この章の要点</h3><ul><li>2進数の変換は「桁の重み（1, 2, 4, 8…）の足し算」。負の数は2の補数で表す</li><li>論理演算は AND／OR／XOR／NOT。左シフト1回＝2倍、右シフト1回＝1/2</li><li>スタックはLIFO、キューはFIFO。2分探索は整列済みが前提で O(log n)</li></ul></div>
 <div class="card">
 <h3>コンピュータは「0と1」だけで計算する</h3>
-<p><span class="tag a">最頻出</span><span class="tag">計算</span></p>
-<p>10進数の各桁が「10の累乗」であるように、2進数の各桁は「2の累乗」の重みを持ちます。変換は<strong>重みの足し算</strong>として図で覚えるのが確実です。</p>
+<p class="onesum">2進数の変換は「桁の重み」の足し算。負の数は2の補数で表します。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 150" role="img" aria-label="2進数1011の重みの図">
 <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2進数 1011 を10進数に直す</text>
@@ -236,6 +254,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </g></svg>
 <figcaption>桁の重みは右から 1, 2, 4, 8, 16, 32, 64, 128…。1が立っている桁の重みだけを足します。16進数は2進数4桁＝1桁で対応（例：1011₂ = B₁₆）。</figcaption>
 </figure>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+<p><span class="tag a">最頻出</span><span class="tag">計算</span></p>
+<p>10進数の各桁が「10の累乗」であるように、2進数の各桁は「2の累乗」の重みを持ちます。変換は<strong>重みの足し算</strong>として図で覚えるのが確実です。</p>
+
 <table>
 <tr><th style="width:32%">覚えること</th><th>中身</th></tr>
 <tr><td>単位</td><td>1バイト = 8ビット。KB・MB・GB は試験では原則 10³ ではなく文脈で判断（容量計算では 2¹⁰=1024 を使う問題が多い）</td></tr>
@@ -245,9 +267,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>シフト演算</td><td>左シフト1回＝2倍、右シフト1回＝1/2（算術シフトは符号を保持）</td></tr>
 </table>
 <div class="keybox">💡 <b>確率・統計の要点：</b>期待値は「値×確率」の合計。標準偏差はばらつきの指標。順列 nPr と組合せ nCr の使い分け（並べる＝順列、選ぶだけ＝組合せ）が計算問題の入口です。</div>
+</details>
 </div>
 <div class="card">
 <h3>データ構造：並び方の「型」を図で区別する</h3>
+<p class="onesum">スタックは後入れ先出し、キューは先入れ先出し。探索の速さの違いも押さえます。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 170" role="img" aria-label="スタックとキューの図">
 <text x="150" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">スタック（LIFO）</text>
@@ -265,6 +289,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </svg>
 <figcaption>スタックは「本の積み重ね」、キューは「レジの行列」。リスト（連結リスト）はポインタで次を指し、挿入・削除が速い代わりにランダムアクセスが遅い。木構造・ハッシュ表も合わせて押さえます。</figcaption>
 </figure>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+
 <table>
 <tr><th style="width:32%">探索の計算量</th><th>ポイント</th></tr>
 <tr><td>線形探索 O(n)</td><td>先頭から順に探す。平均 n/2 回の比較</td></tr>
@@ -272,14 +298,17 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>ハッシュ探索 O(1)</td><td>ハッシュ関数で格納位置を決める。衝突（シノニム）の対処が論点</td></tr>
 <tr><td>整列</td><td>バブル／選択／挿入は O(n²)、クイック／マージ／ヒープは O(n log n)</td></tr>
 </table>
+</details>
 </div>
 </section>
 
 <!-- CH2 -->
 <section id="ch2">
 <div class="sec-head"><span class="no">CH.2</span><h2>コンピュータシステム — CPU・メモリ・稼働率</h2></div>
+<div class="keypoints"><h3>📌 この章の要点</h3><ul><li>メモリはCPUに近いほど高速・小容量（レジスタ→キャッシュ→主記憶→補助記憶）</li><li>稼働率 ＝ MTBF ÷（MTBF＋MTTR）。直列は掛け算、並列は 1−(1−R)²</li><li>RAID0は高速化のみ、RAID1はミラーリング、RAID5はパリティで1台の故障に耐える</li></ul></div>
 <div class="card">
 <h3>メモリ階層：速いものは小さく、高くつく</h3>
+<p class="onesum">CPUに近いほど速くて小さい。要点表でCPU性能・RAIDまで確認します。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 240" role="img" aria-label="メモリ階層のピラミッド図">
 <polygon points="320,18 392,74 248,74" fill="#c2410c"/><text x="320" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">レジスタ</text>
@@ -291,6 +320,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </svg>
 <figcaption>CPUに近いほど高速。キャッシュのヒット率が高いほど実効アクセス時間は短くなります：実効時間 ＝ ヒット率×キャッシュ時間 ＋ (1−ヒット率)×主記憶時間。</figcaption>
 </figure>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+
 <table>
 <tr><th style="width:32%">用語</th><th>中身</th></tr>
 <tr><td>CPUの性能</td><td>MIPS（1秒間の命令実行数・百万単位）／クロック周波数。実行時間 ＝ 命令数 × CPI ÷ クロック周波数</td></tr>
@@ -299,10 +330,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>割込み</td><td>処理を一時中断して優先処理へ。I/O完了・タイマ・例外（0除算など）が原因になる</td></tr>
 <tr><td>RAID</td><td>RAID0=高速化（冗長性なし）／RAID1=ミラーリング／RAID5=パリティ分散（1台故障まで耐える）</td></tr>
 </table>
+</details>
 </div>
 <div class="card">
 <h3>稼働率の計算 — 直列は掛け算、並列は「両方壊れる確率」</h3>
-<p><span class="tag a">計算・頻出</span></p>
+<p class="onesum">直列は掛け算、並列は「両方壊れる確率」から考える。公式セットもここです。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 150" role="img" aria-label="直列と並列の稼働率の図">
 <text x="160" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">直列：両方が必要</text>
@@ -316,15 +348,20 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </svg>
 <figcaption>並列は「全体が止まるのは両方壊れたときだけ」と裏側から考えるのがコツ。</figcaption>
 </figure>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+<p><span class="tag a">計算・頻出</span></p>
+
 <div class="keybox">📐 <b>公式セット：</b>稼働率 ＝ MTBF ÷ (MTBF ＋ MTTR)。MTBF=平均故障間隔（長いほど信頼性◎）、MTTR=平均修復時間（短いほど保守性◎）。応答時間・スループット・ターンアラウンドタイムの区別も頻出です。</div>
+</details>
 </div>
 </section>
 <!-- CH3 -->
 <section id="ch3">
 <div class="sec-head"><span class="no">CH.3</span><h2>ネットワーク — OSI・TCP/IP・サブネット</h2></div>
+<div class="keypoints"><h3>📌 この章の要点</h3><ul><li>OSI7階層は役割で覚える。機器の対応はリピータ＝L1、スイッチ＝L2、ルータ＝L3</li><li>TCPは信頼性重視、UDPは高速性重視。代表ポート番号（80／443／53など）もセットで覚える</li><li>サブネットは「アドレス総数−2」が使用可能数（/26 なら 62）</li></ul></div>
 <div class="card">
 <h3>OSI基本参照モデル：7階層を「役割」で覚える</h3>
-<p><span class="tag a">最頻出</span><span class="tag">暗記＋理解</span></p>
+<p class="onesum">7階層は役割で覚えるのが近道。プロトコルとサブネットの要点表つき。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 300" role="img" aria-label="OSI7階層とTCP/IPの対応図">
 <text x="170" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">OSI 7階層</text>
@@ -344,6 +381,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </g></svg>
 <figcaption>覚え方：「<strong>ア・プ・セ・ト・ネ・デ・ブ</strong>」（上から頭文字）。第6層は表現形式の変換、第5層は通信の開始・終了の管理を担います。機器と層の対応（リピータ=L1物理層、スイッチ=L2データリンク層、ルータ=L3ネットワーク層）がそのまま選択肢になります。</figcaption>
 </figure>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+<p><span class="tag a">最頻出</span><span class="tag">暗記＋理解</span></p>
+
 <table>
 <tr><th style="width:32%">プロトコル</th><th>押さえる点</th></tr>
 <tr><td>TCP / UDP</td><td>TCP=信頼性あり（再送・順序制御・コネクション型）／UDP=高速・信頼性なし（DNS・VoIP・配信）</td></tr>
@@ -354,15 +394,17 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>伝送時間</td><td>伝送時間 ＝ データ量 ÷ 回線速度 × 伝送効率を忘れずに（例：効率80%なら÷0.8）</td></tr>
 </table>
 <div class="keybox">📐 <b>サブネット計算の型：</b>/26 ならホスト部は 32−26＝6ビット → アドレス総数 2⁶＝64個、実際に使えるのは先頭（ネットワークアドレス）と末尾（ブロードキャスト）を除く <b>62個</b>。この「−2」を落とさないことが得点差になります。下の計算ラボで練習できます。</div>
+</details>
 </div>
 </section>
 
 <!-- CH4 -->
 <section id="ch4">
 <div class="sec-head"><span class="no">CH.4</span><h2>データベース — SQL・正規化・トランザクション</h2></div>
+<div class="keypoints"><h3>📌 この章の要点</h3><ul><li>主キーで表の行を一意に決め、外部キーで表同士をつなぐ</li><li>WHEREは集計前の絞り込み、HAVINGは集計後。結合は INNER と LEFT の違いが要点</li><li>正規化は第1→第2（部分従属の排除）→第3（推移的従属の排除）の順に進める</li></ul></div>
 <div class="card">
 <h3>関係データベースは「表のつながり」で考える</h3>
-<p><span class="tag a">最頻出</span><span class="tag">SQL実践</span></p>
+<p class="onesum">表は主キーと外部キーでつながる。SQLの型は要点表で確認します。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 170" role="img" aria-label="主キーと外部キーの図">
 <rect x="30" y="30" width="250" height="110" rx="10" fill="#1f4a73" opacity=".1" stroke="#1f4a73"/>
@@ -376,6 +418,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </svg>
 <figcaption>主キー＝表の中で行を一意に決める列（重複・NULL不可）。外部キー＝他表の主キーを参照し、表同士をつなぐ。参照整合性（存在しない顧客IDの注文は作れない）が問われます。</figcaption>
 </figure>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+<p><span class="tag a">最頻出</span><span class="tag">SQL実践</span></p>
+
 <table>
 <tr><th style="width:32%">SQL</th><th>型</th></tr>
 <tr><td>SELECT</td><td><code>SELECT 列 FROM 表 WHERE 条件 GROUP BY 列 HAVING 条件 ORDER BY 列</code>。WHEREは集計前、HAVINGは集計後の絞り込み</td></tr>
@@ -383,7 +428,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>集約関数</td><td>COUNT / SUM / AVG / MAX / MIN。COUNT(*)はNULL行も数え、COUNT(列)はNULLを除く</td></tr>
 <tr><td>副問合せ</td><td>WHERE の中に SELECT を入れる。IN・EXISTS・比較演算子と組み合わせる</td></tr>
 </table>
+</details>
 <h3 style="margin-top:18px">正規化 — 「繰り返し」と「従属」をほどく3ステップ</h3>
+<p class="onesum">繰り返しと従属をほどく3ステップ。目的は更新時の不整合を防ぐことです。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 92" role="img" aria-label="正規化の流れ図">
 <rect x="8" y="22" width="180" height="48" rx="9" fill="#b91c1c" opacity=".85"/><text x="98" y="44" text-anchor="middle" font-size="13" fill="#fff">非正規形</text><text x="98" y="62" text-anchor="middle" font-size="11.5" fill="#fff">繰り返し項目あり</text>
@@ -394,16 +441,20 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </svg>
 <figcaption>第2正規形＝主キーの一部に依存する列を分離。第3正規形＝主キー以外に依存する列（推移的従属）を分離。目的は更新時の不整合（更新異常）を防ぐことです。</figcaption>
 </figure>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+
 <div class="keybox">🔒 <b>トランザクションとACID：</b>原子性（全部やるか全部やらない）・一貫性・独立性（隔離性）・耐久性。障害時はロールバック、正常終了でコミット。排他制御は「デッドロック」「ロストアップデート」とセットで覚えます。障害回復はチェックポイント＋ログ（更新前／更新後）で前進復帰（ロールフォワード）・後退復帰（ロールバック）。</div>
+</details>
 </div>
 </section>
 
 <!-- CH5 -->
 <section id="ch5">
 <div class="sec-head"><span class="no">CH.5</span><h2>情報セキュリティ — 暗号・認証・攻撃と対策</h2></div>
+<div class="keypoints"><h3>📌 この章の要点</h3><ul><li>秘匿は「相手の公開鍵で暗号化」、署名は「自分の秘密鍵で署名し、相手は公開鍵で検証」</li><li>攻撃と対策はセットで覚える（SQLインジェクション→プレースホルダ、XSS→エスケープ、CSRF→ワンタイムトークン）</li><li>認証の3要素は知識・所持・生体。2つ以上の組合せが多要素認証</li></ul></div>
 <div class="card">
 <h3>共通鍵と公開鍵 — 2つの暗号を混同しない</h3>
-<p><span class="tag a">最頻出</span></p>
+<p class="onesum">暗号は「誰の鍵で何をするか」が全て。攻撃と対策の表もここです。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 222" role="img" aria-label="公開鍵暗号とディジタル署名の図">
 <text x="160" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">公開鍵暗号（秘匿）</text>
@@ -424,6 +475,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 </svg>
 <figcaption>「秘匿したいなら相手の公開鍵」「自分だと証明したいなら自分の秘密鍵」。この一文で大半の暗号問題が解けます。</figcaption>
 </figure>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+<p><span class="tag a">最頻出</span></p>
+
 <table>
 <tr><th style="width:32%">攻撃</th><th>手口と対策</th></tr>
 <tr><td>SQLインジェクション</td><td>入力にSQL断片を混入 → 対策はプレースホルダ（バインド機構）・入力検証</td></tr>
@@ -434,33 +488,37 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>ランサムウェア</td><td>データを暗号化し身代金を要求 → オフライン含むバックアップと早期隔離</td></tr>
 </table>
 <div class="keybox">🛡 <b>認証の3要素：</b>知識（パスワード）・所持（ICカード／スマホ）・生体（指紋・顔）。2つ以上を組み合わせるのが多要素認証。ハッシュ関数（SHA-256など）は一方向で元に戻せない——パスワード保存や改ざん検知に使う。ソルトはレインボーテーブル対策。ISMS・リスクアセスメント（特定→分析→評価）も第6章とあわせて頻出です。</div>
+</details>
 </div>
 </section>
 
 <!-- CH6 -->
 <section id="ch6">
 <div class="sec-head"><span class="no">CH.6</span><h2>マネジメント／ストラテジ — 暗記分野を得点源に</h2></div>
+<div class="keypoints"><h3>📌 この章の要点</h3><ul><li>プロジェクト管理の柱は WBS、アローダイアグラムのクリティカルパス、EVM（CPI＝EV÷AC）</li><li>経営は SWOT・PPM、法務は著作権と営業秘密の3要件が頻出</li><li>暗記分野は「用語を一言で説明できる」状態を目指して反復する</li></ul></div>
 <div class="grid2">
 <div class="card">
 <h3>プロジェクトマネジメント</h3>
-<table>
+<p class="onesum">WBS・クリティカルパス・EVMなど、プロジェクト管理の用語表です。</p>
+<details class="acc"><summary>用語表を開く</summary><table>
 <tr><td>WBS</td><td>作業を階層的に分解したもの。スコープ定義の成果物</td></tr>
 <tr><td>アローダイアグラム</td><td>作業の順序と所要日数からクリティカルパス（最長経路＝遅延できない作業列）を求める</td></tr>
 <tr><td>EVM</td><td>PV（計画価値）・EV（出来高）・AC（実コスト）。コスト効率 CPI＝EV÷AC、1未満はコスト超過</td></tr>
 <tr><td>ファンクションポイント法</td><td>機能の数と複雑さから規模を見積もる</td></tr>
 <tr><td>テスト工程</td><td>単体→結合→システム→運用（受入）テスト。V字モデルで対応する設計工程と対になる</td></tr>
-</table>
+</table></details>
 </div>
 <div class="card">
 <h3>経営戦略・法務</h3>
-<table>
+<p class="onesum">SWOT・PPMから著作権まで、経営と法務の用語表です。</p>
+<details class="acc"><summary>用語表を開く</summary><table>
 <tr><td>SWOT分析</td><td>内部の強み・弱み × 外部の機会・脅威</td></tr>
 <tr><td>PPM</td><td>市場成長率×市場占有率で「花形・金のなる木・問題児・負け犬」</td></tr>
 <tr><td>CRM / SCM / ERP</td><td>顧客関係／供給連鎖／基幹業務の統合管理</td></tr>
 <tr><td>著作権</td><td>プログラムは著作物。著作者人格権は譲渡不可。職務著作の要件も頻出</td></tr>
 <tr><td>不正競争防止法・個人情報保護法</td><td>営業秘密の3要件（秘密管理性・有用性・非公知性）。要配慮個人情報の扱い</td></tr>
 <tr><td>労働関連</td><td>労働者派遣（指揮命令は派遣先）と請負（指揮命令は請負側）の区別＝偽装請負問題</td></tr>
-</table>
+</table></details>
 </div>
 </div>
 <div class="warn">⚠️ <strong>この分野のコツ：</strong>用語を「一言で説明できる」状態にするのが目標。単語カード的に反復し、過去問の選択肢に出てくる言い回しごと覚えると効率的です。システム監査・ITIL（サービスマネジメント）・SLA/SLOの区別も直前に再確認を。</div>
@@ -471,6 +529,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <div class="sec-head"><span class="no">TOP10</span><h2>科目A 頻出テーマ10 — ノートブックの過去問分析から</h2></div>
 <p>ノートブックのソース（平成25〜31年度の午前問題・解答、令和8年度公開問題、科目A/Bサンプル問題）を通じた出題傾向です。各テーマがこの解説書のどの章に対応するかも併記しました。過去問そのものの転載ではありません。</p>
 <div class="card">
+<p class="onesum">過去問の傾向から選んだ10テーマ。各テーマの対応章も分かります。</p>
+<details class="acc"><summary>10テーマの一覧を開く</summary>
 <table>
 <tr><th style="width:6%">#</th><th style="width:34%">テーマ</th><th>問われ方と対応章</th></tr>
 <tr><td>1</td><td>稼働率計算</td><td>直列（掛け算）、並列（1−(1−R)²）、MTBF/MTTR、迂回回線の追加で目標稼働率を満たす条件 → 第2章・計算ラボ③</td></tr>
@@ -485,6 +545,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>10</td><td>プロジェクト管理</td><td>アローダイアグラムのクリティカルパスと最短完了日数、クラッシング → 第6章</td></tr>
 </table>
 <div class="keybox">🎯 <b>読み方：</b>10テーマのうち計算系（1・2・3・6・7・10）は「型」を覚えれば安定して得点できます。まず第2章と第3章の計算を計算ラボで反復し、次に第4・5章の概念系を固めるのが費用対効果の高い順序です。</div>
+</details>
 </div>
 </section>
 
@@ -526,7 +587,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <!-- SUBJECT B -->
 <section id="subjectb">
 <div class="sec-head"><span class="no">CH.B</span><h2>科目B入門 — 擬似言語は「変数表」で追う</h2></div>
+<div class="keypoints"><h3>📌 この章の要点</h3><ul><li>科目Bは全20問。問1〜16が擬似言語、問17〜20が情報セキュリティの事例</li><li>擬似言語の配列は添字が1始まり。トレースは変数表を書いて追う</li><li>セキュリティの4問は落としにくい得点源。1問5分のペース配分で解く</li></ul></div>
 <div class="card">
+<p class="onesum">擬似言語の記法とトレース表の例。配列の添字は1始まりです。</p>
+<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 <p><span class="tag t">2027年1月から少しずつ</span><span class="tag t">3月から本格化</span></p>
 <p>科目Bの中心は、IPA独自の<strong>擬似言語</strong>を読んで変数の変化を追う「トレース」問題です。文法を覚えるより、<strong>変数表を書く習慣</strong>が合格を分けます。</p>
 <table>
@@ -550,7 +614,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>3周目</td><td>3</td><td>60</td><td>215</td></tr>
 </table>
 <div class="keybox">✍️ <b>鉄則3つ：</b>① 配列の添字が1始まりか確認する（擬似言語は原則1始まり）② 条件分岐は「真／偽」どちらを通ったか印を付ける ③ 再帰は呼び出しのたびに新しい行を作る。科目Bは20問中、アルゴリズム・プログラミングが大半、残りが情報セキュリティです（科目A第5章の知識がそのまま効きます）。</div>
+</details>
 <h3 style="margin-top:18px">対策5点（ノートブックの分析から）</h3>
+<p class="onesum">トレースで落とさないための5つの対策です。</p>
+<details class="acc"><summary>対策の一覧を開く</summary>
 <table>
 <tr><td>① トレース表を手で書く</td><td>縦＝行、横＝変数。頭の中だけで追わない</td></tr>
 <tr><td>② 添字の始まりと境界値に警戒</td><td>1始まりと末尾（＝要素数）がオフバイワンの狙い目</td></tr>
@@ -558,6 +625,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <tr><td>④ セキュリティ4問を先に満点源にする</td><td>問17〜20はルールと運用状況の照合問題なので、落としにくい得点源</td></tr>
 <tr><td>⑤ ペース配分</td><td>1問5分ペース、難問は後回し。セキュリティは15〜20分で解き切る</td></tr>
 </table>
+</details>
 </div>
 </section>
 
@@ -566,8 +634,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 <div class="sec-head"><span class="no">NOTE</span><h2>NotebookLMノートブックの反映状況</h2></div>
 <div class="card">
 <p>ブラウザ経由で本人アカウントのノートブック<strong>「基本情報技術者試験」</strong>を開き、中身を確認しました（2026年12月5日）。ソースは<strong>全26件</strong>：平成25〜31年度の午前問題・解答、令和8年度公開問題（科目A／B）、科目A／Bサンプル問題、シラバス、用語・プログラム言語の資料、ITすきま教室のサイト、そして学習チャート.md です。Studio出力・保存済みノートはまだ無い状態でした。</p>
-<p>この確認をもとに、ノートブックへの質問回答から次の3点をこのスペースへ反映済みです：<strong>①学習チャートのブロック構成と週次ルーティン</strong>（上のロードマップ内。原文は2026年11月受験前提で日付が古いため、構成と進め方だけを移植し、時期は2026年12月〜2027年春・科目A主軸に読み替え）、<strong>②科目A頻出テーマ10</strong>（過去問・公開問題・サンプルの傾向。過去問そのものの転載ではありません）、<strong>③科目Bの出題形式と対策5点</strong>（科目B入門の章）。各章の解説本文は引き続き<strong>IPA公式シラバスの範囲</strong>をもとに独自作成しています。</p>
-<p>ノートブック側で新しいまとめができたら、チャットで知らせてください。該当章をその内容で差し替えます（ソースの追加・削除も可能です）。</p>
+<details class="acc"><summary>くわしく読む（反映内容の詳細）</summary><p>この確認をもとに、ノートブックへの質問回答から次の3点をこのスペースへ反映済みです：<strong>①学習チャートのブロック構成と週次ルーティン</strong>（上のロードマップ内。原文は2026年11月受験前提で日付が古いため、構成と進め方だけを移植し、時期は2026年12月〜2027年春・科目A主軸に読み替え）、<strong>②科目A頻出テーマ10</strong>（過去問・公開問題・サンプルの傾向。過去問そのものの転載ではありません）、<strong>③科目Bの出題形式と対策5点</strong>（科目B入門の章）。各章の解説本文は引き続き<strong>IPA公式シラバスの範囲</strong>をもとに独自作成しています。</p>
+<p>ノートブック側で新しいまとめができたら、チャットで知らせてください。該当章をその内容で差し替えます（ソースの追加・削除も可能です）。</p></details>
 <div class="pillrow"><span class="pill">第1章 基礎理論</span><span class="pill">第2章 システム</span><span class="pill">第3章 ネットワーク</span><span class="pill">第4章 データベース</span><span class="pill">第5章 セキュリティ</span><span class="pill">第6章 マネジメント・ストラテジ</span><span class="pill">科目B</span></div>
 </div>
 </section>
@@ -693,6 +761,22 @@ QUIZ.forEach(function(item,qi){
   var exp=document.createElement('div');exp.className='exp';exp.textContent='💡 '+item.e;d.appendChild(exp);
   box.appendChild(d);
 });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  function openFromHash(){
+    var id=(location.hash||'').replace(/^#/,'');
+    if(!id)return;
+    var sec=document.getElementById(id);
+    if(!sec)return;
+    var d=sec.querySelector('details.acc');
+    if(d)d.open=true;
+  }
+  window.addEventListener('hashchange',openFromHash);
+  openFromHash();
 })();
 </script>
 </body>
