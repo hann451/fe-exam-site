@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FE学習サイト｜基本情報技術者試験の図解解説とクイズ</title>
+<style>
+:root{
+  --bg:#f7f5f0; --paper:#fffdf8; --ink:#1c2430; --muted:#5b6572; --line:#ddd6c8;
+  --navy:#16324f; --navy2:#1f4a73; --accent:#c2410c; --accent-soft:#fdeee3;
+  --teal:#0f766e; --teal-soft:#e0f2f0; --gold:#b45309; --gold-soft:#fdf3d7;
+  --blue-soft:#e6eef7;
+  --radius:14px; --shadow:0 2px 14px rgba(22,50,79,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12161d; --paper:#1a2029; --ink:#eef1f5; --muted:#a7b0bd; --line:#333d4b;
+  --navy:#7fb0dd; --navy2:#a8c8ea; --accent:#fb923c; --accent-soft:#3a2417;
+  --teal:#2dd4bf; --teal-soft:#123330; --gold:#fbbf24; --gold-soft:#332a10;
+  --blue-soft:#1d2c40; --shadow:0 2px 14px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 64px}
+.kicker{color:var(--accent);font-weight:700;font-size:13.5px;letter-spacing:.04em}
+h1{font-size:30px;line-height:1.4;margin:8px 0 10px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.card h2{margin:0 0 10px;font-size:20px}
+.big-links{display:grid;gap:14px}
+@media(min-width:640px){.big-links{grid-template-columns:1fr 1fr}}
+.big-link{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--navy);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.big-link b{font-size:19px;color:var(--navy)}
+.big-link p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--navy)}
+a{color:var(--navy2)}
+.note{font-size:13.5px;color:var(--muted)}
+ul{margin:6px 0;padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="kicker">IPA 基本情報技術者試験（FE）／ 科目A優先・科目B対応</span>
+<h1>FE学習サイト ― 図解解説とクイズで、2027年春の合格へ</h1>
+<p class="lead">基本情報技術者試験の学習サイトです。「図解で読む解説」と「その場で採点されるクイズ」を行き来しながら、科目Aを固めて科目Bへ進む構成になっています。これは v1（最初の公開版）で、章や問題は順次追加していきます。</p>
+
+<div class="big-links">
+  <a class="big-link" href="learn.html"><b>📖 解説を読む →</b><p>全6章＋科目B入門。SVG図解・要点表・計算ラボ（2進数変換／サブネット／稼働率）つき。</p></a>
+  <a class="big-link" href="quiz.html"><b>✏️ クイズで力試し →</b><p>オリジナル110問。即時採点と解説、間違えた問題の蓄積、分野別正答率と弱点提案。</p></a>
+</div>
+
+<div class="card">
+<h2>収録内容</h2>
+<table>
+<tr><th>分野</th><th>解説</th><th>クイズ</th></tr>
+<tr><td>第1章 基礎理論</td><td><a href="learn.html#ch1">読む</a></td><td>16問</td></tr>
+<tr><td>第2章 コンピュータシステム</td><td><a href="learn.html#ch2">読む</a></td><td>16問</td></tr>
+<tr><td>第3章 ネットワーク</td><td><a href="learn.html#ch3">読む</a></td><td>15問</td></tr>
+<tr><td>第4章 データベース</td><td><a href="learn.html#ch4">読む</a></td><td>14問</td></tr>
+<tr><td>第5章 セキュリティ</td><td><a href="learn.html#ch5">読む</a></td><td>17問</td></tr>
+<tr><td>第6章 マネジメント・ストラテジ</td><td><a href="learn.html#ch6">読む</a></td><td>14問</td></tr>
+<tr><td>科目B アルゴリズムとセキュリティ</td><td><a href="learn.html#subjectb">読む</a></td><td>18問</td></tr>
+</table>
+<p class="note">ほか、解説ページには「科目A 頻出テーマ10」と、実際に計算して覚える「計算ラボ」があります。</p>
+</div>
+
+<div class="card">
+<h2>使い方</h2>
+<ul>
+<li><b>読む → 解く：</b>解説を1章読んだら、クイズでその分野を指定して解く。</li>
+<li><b>解く → 戻る：</b>クイズで間違えたら、結果画面のリンクから該当章の解説へ戻って図から理解し直す。</li>
+<li><b>弱点を狙う：</b>クイズの分野別正答率で一番低い分野が「次に学ぶべき範囲」として表示されます。</li>
+</ul>
+<p class="note">※ クイズの解答履歴は、この端末のブラウザ内（localStorage）にのみ保存されます。サーバーには送信されません。</p>
+</div>
+
+<div class="card">
+<h2>ロードマップ概要（2026年12月 → 2027年春）</h2>
+<ul>
+<li><b>前半（〜2027年1月）：</b>科目Aの土台固め。基礎理論〜セキュリティを解説＋クイズで一周。</li>
+<li><b>中盤（2月）：</b>科目Aの弱点分野を反復し、得点を安定させる。マネジメント・ストラテジの暗記分野を得点源に。</li>
+<li><b>後半（3月〜春の受験）：</b>科目B（擬似言語トレース）に比重を移し、模擬演習で仕上げ。</li>
+</ul>
+<p>詳しい計画は<a href="learn.html#roadmap">解説ページの逆算ロードマップ</a>にあります。</p>
+</div>
+
+<div class="card">
+<h2>📗 使用教材</h2>
+<p><strong>『令和08年 イメージ＆クレバー方式でよくわかる かやのき先生の基本情報技術者教室』</strong>（栢木 厚 著／技術評論社／シラバス 9.1［科目A・B］対応）</p>
+<p class="note">このサイトの章立てと学習順序は上記教材の流れに寄せていますが、解説文・図解・問題はすべて IPA 公式シラバスに基づく独自作成で、教材の複製ではありません。</p>
+</div>
+
+<p class="note">FE学習サイト v1 ― GitHub Pages で公開する静的サイトです。問題・解説は随時追加予定。</p>
+</div>
+</body>
+</html>

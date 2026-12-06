@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>基本情報技術者試験 クイズ｜FE学習サイト</title>
+<style>
+:root{
+  --bg:#f7f5f0; --paper:#fffdf8; --ink:#1c2430; --muted:#5b6572; --line:#ddd6c8;
+  --navy:#16324f; --navy2:#1f4a73; --accent:#c2410c; --accent-soft:#fdeee3;
+  --teal:#0f766e; --teal-soft:#e0f2f0; --gold:#b45309; --gold-soft:#fdf3d7;
+  --blue-soft:#e6eef7; --red:#b91c1c; --green:#15803d;
+  --radius:14px; --shadow:0 2px 14px rgba(22,50,79,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12161d; --paper:#1a2029; --ink:#eef1f5; --muted:#a7b0bd; --line:#333d4b;
+  --navy:#7fb0dd; --navy2:#a8c8ea; --accent:#fb923c; --accent-soft:#3a2417;
+  --teal:#2dd4bf; --teal-soft:#123330; --gold:#fbbf24; --gold-soft:#332a10;
+  --blue-soft:#1d2c40; --shadow:0 2px 14px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+.topbar{background:var(--navy);color:#fff;padding:10px 16px;font-size:14px}
+@media (prefers-color-scheme: dark){.topbar{background:#0d1622}}
+.topbar a{color:#ffd9a8;font-weight:700}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:10px 0 6px}
+.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 16px}
+label{font-weight:700;font-size:14px;display:block;margin:10px 0 4px}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+.btn.sub{background:var(--paper);color:var(--navy);border:2px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.meta{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;background:var(--blue-soft);color:var(--navy);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-right:6px}
+@media (prefers-color-scheme: dark){.tag{color:var(--navy2)}}
+.stem{font-size:17.5px;font-weight:700;line-height:1.65;white-space:pre-wrap}
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{text-align:left;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:16px;cursor:pointer;line-height:1.6}
+.choice:hover{border-color:var(--navy2)}
+.choice.correct{border-color:var(--green);background:#eaf7ee}
+.choice.wrong{border-color:var(--red);background:#fdecec}
+@media (prefers-color-scheme: dark){.choice.correct{background:#12351c}.choice.wrong{background:#3d1717}}
+.choice:disabled{cursor:default}
+.result{margin-top:14px;border-radius:10px;padding:12px 14px;display:none}
+.result.ok{display:block;background:#eaf7ee;border:1px solid var(--green)}
+.result.ng{display:block;background:#fdecec;border:1px solid var(--red)}
+@media (prefers-color-scheme: dark){.result.ok{background:#12351c}.result.ng{background:#3d1717}}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress>i{display:block;height:100%;background:var(--teal);width:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--navy)}
+.note{font-size:13.5px;color:var(--muted)}
+a{color:var(--navy2)}
+.hidden{display:none}
+.big{font-size:30px;font-weight:900}
+</style>
+</head>
+<body>
+<div class="topbar"><strong>FE学習サイト（公開版 v1）</strong>｜クイズ　<a href="index.html">トップへ</a>　<a href="learn.html">解説を読む →</a></div>
+<div class="wrap">
+<h1>基本情報技術者試験 クイズ</h1>
+<p class="lead">オリジナル問題 <b>110問</b>（科目A 92問＋科目B 18問／7分野・29単元）。選ぶとその場で採点と解説が出ます。間違えた問題は自動で蓄積され、分野別の正答率から「次に学ぶべき範囲」を提案します。</p>
+<p class="note">※ 解答履歴・間違えた問題は <b>この端末のブラウザ内（localStorage）にのみ</b> 保存されます。サーバーには送信されず、別の端末・ブラウザとは共有されません。</p>
+
+<div class="card" id="setupCard">
+  <label for="chapterSel">分野（章）</label>
+  <select id="chapterSel"></select>
+  <label for="countSel">問題数</label>
+  <select id="countSel">
+    <option value="10">10問</option>
+    <option value="20">20問</option>
+    <option value="0">全問</option>
+  </select>
+  <div class="row">
+    <button class="btn" id="startBtn">ランダム出題スタート</button>
+    <button class="btn sub" id="wrongBtn">間違えた問題だけ解く（<span id="wrongCount">0</span>問）</button>
+  </div>
+  <div class="row">
+    <button class="btn sub" id="resetBtn">履歴をリセット</button>
+  </div>
+</div>
+
+<div class="card hidden" id="quizCard">
+  <div class="meta"><span id="qProgress"></span>　スコア：<span id="qScore">0</span> / <span id="qAnswered">0</span></div>
+  <div class="progress"><i id="qBar"></i></div>
+  <div id="qTags"></div>
+  <p class="stem" id="qStem"></p>
+  <div class="choices" id="qChoices"></div>
+  <div class="result" id="qResult"></div>
+  <div class="row">
+    <button class="btn hidden" id="nextBtn">次の問題へ</button>
+    <button class="btn sub" id="quitBtn">やめて結果を見る</button>
+  </div>
+</div>
+
+<div class="card hidden" id="resultCard">
+  <h2 style="margin-top:0">結果</h2>
+  <p><span class="big" id="rScore"></span>　<span id="rMsg"></span></p>
+  <div id="rWrong"></div>
+  <h3>分野別の累計成績（この端末の全履歴）</h3>
+  <div id="rStats"></div>
+  <div id="rNext"></div>
+  <div class="row">
+    <button class="btn" id="againBtn">もう一度設定に戻る</button>
+    <a class="btn sub" href="learn.html" style="text-decoration:none">解説を読む</a>
+  </div>
+</div>
+
+<div class="card" id="statsCard">
+  <h2 style="margin-top:0">分野別の累計成績（この端末の全履歴）</h2>
+  <div id="sStats"></div>
+  <div id="sNext"></div>
+</div>
+
+</div>
+<script>
+const BANK = [{"subject":"A","chapter":"第1章 基礎理論","unit":"数値表現と基数変換","difficulty":1,"stem":"2進数 101101 を10進数に変換した値はどれか。","choices":["43","45","47","61"],"answer":1,"explanation":"桁の重みは右から 1,2,4,8,16,32。1が立っている桁は 32+8+4+1=45。","ref":"基数変換と負数表現","id":1},{"subject":"A","chapter":"第1章 基礎理論","unit":"数値表現と基数変換","difficulty":1,"stem":"16進数 2F を10進数に変換した値はどれか。","choices":["45","46","47","48"],"answer":2,"explanation":"2F = 2×16 + 15 = 47。Fは15を表す。","ref":"基数変換と負数表現","id":2},{"subject":"A","chapter":"第1章 基礎理論","unit":"数値表現と基数変換","difficulty":2,"stem":"8ビットの2の補数表現で表すことができる最小の整数はどれか。","choices":["-127","-128","-255","-256"],"answer":1,"explanation":"n ビットの2の補数表現の範囲は -2^(n-1) 〜 2^(n-1)-1。8ビットでは -128 〜 127。","ref":"基数変換と負数表現","id":3},{"subject":"A","chapter":"第1章 基礎理論","unit":"数値表現と基数変換","difficulty":2,"stem":"10進数の小数 0.625 を2進数に変換した値はどれか。","choices":["0.101","0.110","0.011","0.1001"],"answer":0,"explanation":"0.625 = 0.5 + 0.125 = 1/2 + 1/8 なので、2進数では 0.101。","ref":"基数変換と負数表現","id":4},{"subject":"A","chapter":"第1章 基礎理論","unit":"数値表現と基数変換","difficulty":2,"stem":"浮動小数点数において、表現できる数値の範囲（最大値の大きさ）を主に決める部分はどれか。","choices":["仮数部","指数部","符号部","基数"],"answer":1,"explanation":"指数部が値の桁の大きさを決め、表現範囲を左右する。仮数部は精度（有効桁数）を決める。","ref":"浮動小数点と誤差","id":5},{"subject":"A","chapter":"第1章 基礎理論","unit":"論理演算と集合","difficulty":1,"stem":"論理式 A AND (NOT A) の値は、A の値によらずどうなるか。","choices":["常に 0","常に 1","A と同じ","A の反転と同じ"],"answer":0,"explanation":"A と その否定の論理積は、A が 0 でも 1 でも常に 0 になる。","ref":"論理演算とブール代数","id":6},{"subject":"A","chapter":"第1章 基礎理論","unit":"論理演算と集合","difficulty":2,"stem":"ド・モルガンの法則として正しいものはどれか。","choices":["NOT(A OR B) = (NOT A) OR (NOT B)","NOT(A OR B) = (NOT A) AND (NOT B)","NOT(A AND B) = (NOT A) AND (NOT B)","NOT(A OR B) = A AND B"],"answer":1,"explanation":"否定を分配すると AND と OR が入れ替わる。NOT(A OR B) = (NOT A) AND (NOT B)。","ref":"論理演算とブール代数","id":7},{"subject":"A","chapter":"第1章 基礎理論","unit":"論理演算と集合","difficulty":1,"stem":"集合 A={1,2,3,4}、B={3,4,5} の和集合 A∪B の要素の個数はどれか。","choices":["3","4","5","7"],"answer":2,"explanation":"A∪B = {1,2,3,4,5} で要素は5個。共通要素 3,4 は重複して数えない。","ref":"集合と論理","id":8},{"subject":"A","chapter":"第1章 基礎理論","unit":"確率と統計","difficulty":2,"stem":"100人の受講者のうち英語を選択した者が60人、数学を選択した者が50人、両方を選択した者が30人いる。どちらも選択していない者は何人か。","choices":["10人","20人","30人","40人"],"answer":1,"explanation":"少なくとも一方を選んだ者は 60+50-30=80人。よって、どちらも選んでいない者は 100-80=20人。","ref":"集合と確率","id":9},{"subject":"A","chapter":"第1章 基礎理論","unit":"確率と統計","difficulty":2,"stem":"2個のさいころを同時に投げたとき、出た目の合計が7になる確率はどれか。","choices":["1/12","5/36","1/6","7/36"],"answer":2,"explanation":"合計7になる組合せは (1,6)(2,5)(3,4)(4,3)(5,2)(6,1) の6通り。全事象36通りなので 6/36 = 1/6。","ref":"確率の基本","id":10},{"subject":"A","chapter":"第1章 基礎理論","unit":"確率と統計","difficulty":1,"stem":"データのばらつきの大きさを表す指標として適切なものはどれか。","choices":["中央値","最頻値","標準偏差","相関係数"],"answer":2,"explanation":"標準偏差（と分散）は各データが平均からどれだけ離れているか、つまりばらつきを表す。中央値・最頻値は代表値。","ref":"統計の基礎","id":11},{"subject":"A","chapter":"第1章 基礎理論","unit":"待ち行列と応用数学","difficulty":3,"stem":"M/M/1 待ち行列モデルで、利用率が 0.8、平均サービス時間が 2 分のとき、平均待ち時間はどれか。なお、平均待ち時間 = 利用率/(1-利用率) × 平均サービス時間 とする。","choices":["4分","6分","8分","10分"],"answer":2,"explanation":"0.8/(1-0.8) × 2 = 4 × 2 = 8分。","ref":"待ち行列モデル","id":12},{"subject":"A","chapter":"第1章 基礎理論","unit":"待ち行列と応用数学","difficulty":1,"stem":"待ち行列において、窓口の利用率が 1 に近づくと平均待ち時間はどうなるか。","choices":["ほぼ変わらない","緩やかに短くなる","緩やかに長くなる","急激に長くなる"],"answer":3,"explanation":"平均待ち時間は 1/(1-利用率) に比例するため、利用率が1に近づくと急激に増大する。","ref":"待ち行列モデル","id":13},{"subject":"A","chapter":"第1章 基礎理論","unit":"計算量とアルゴリズム基礎","difficulty":1,"stem":"整列済みのデータに対する2分探索の計算量（オーダ）はどれか。","choices":["O(1)","O(log n)","O(n)","O(n log n)"],"answer":1,"explanation":"2分探索は1回の比較ごとに探索範囲が半分になるため O(log n)。","ref":"計算量の考え方","id":14},{"subject":"A","chapter":"第1章 基礎理論","unit":"計算量とアルゴリズム基礎","difficulty":1,"stem":"バブルソートの最悪計算量はどれか。","choices":["O(n)","O(n log n)","O(n^2)","O(2^n)"],"answer":2,"explanation":"バブルソートは隣接要素の比較・交換を繰り返し、最悪で比較回数が n(n-1)/2 程度になるため O(n^2)。","ref":"計算量の考え方","id":15},{"subject":"A","chapter":"第1章 基礎理論","unit":"計算量とアルゴリズム基礎","difficulty":2,"stem":"逆ポーランド記法で表された式「3 4 + 5 ×」の計算結果はどれか。","choices":["27","35","47","60"],"answer":1,"explanation":"まず 3+4=7、次に 7×5=35。逆ポーランド記法では演算子が被演算子の後に置かれる。","ref":"記数法とデータ表現","id":16},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"CPUと命令実行","difficulty":2,"stem":"クロック周波数 2 GHz、平均 CPI（1命令当たりの平均クロック数）が 2 の CPU の性能は約何 MIPS か。","choices":["500 MIPS","1000 MIPS","2000 MIPS","4000 MIPS"],"answer":1,"explanation":"1秒間に実行できる命令数 = 2×10^9 / 2 = 1×10^9 命令 = 1000 MIPS。","ref":"プロセッサの性能指標","id":17},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"CPUと命令実行","difficulty":1,"stem":"パイプライン処理の目的として適切なものはどれか。","choices":["1命令の実行時間を短縮する","単位時間当たりに処理できる命令数を増やす","命令の種類を増やす","主記憶の容量を増やす"],"answer":1,"explanation":"パイプラインは命令の各ステージを重ねて実行し、スループット（単位時間当たりの処理命令数）を向上させる。","ref":"パイプラインと並列処理","id":18},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"CPUと命令実行","difficulty":1,"stem":"CPU 内のレジスタの役割として適切なものはどれか。","choices":["プログラムを長期保存する","演算対象のデータやアドレスを一時的に保持する","入出力装置とデータをやり取りする","電源断に備えてデータを退避する"],"answer":1,"explanation":"レジスタは CPU 内部の小容量・高速な記憶で、演算中のデータやアドレス、命令などを一時保持する。","ref":"CPUの構成","id":19},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"CPUと命令実行","difficulty":2,"stem":"割込み処理の説明として適切なものはどれか。","choices":["命令をあらかじめ先読みして実行すること","実行中のプログラムを一時中断し、割込み要因に対応する処理ルーチンを実行すること","複数のプログラムを同時に主記憶へ読み込むこと","データを圧縮して転送すること"],"answer":1,"explanation":"入出力完了や例外などの要因が発生すると、CPU は現在の処理を中断して割込み処理ルーチンを実行し、終わると元の処理へ戻る。","ref":"割込みと入出力制御","id":20},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"キャッシュとメモリ","difficulty":3,"stem":"キャッシュメモリのヒット率が 0.9、キャッシュのアクセス時間が 10 ナノ秒、主記憶のアクセス時間が 100 ナノ秒のとき、実効アクセス時間はどれか。","choices":["19 ナノ秒","28 ナノ秒","55 ナノ秒","91 ナノ秒"],"answer":0,"explanation":"実効アクセス時間 = 0.9×10 + 0.1×100 = 9 + 10 = 19 ナノ秒。","ref":"キャッシュメモリと実効アクセス時間","id":21},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"キャッシュとメモリ","difficulty":2,"stem":"キャッシュメモリのライトバック方式の説明として適切なものはどれか。","choices":["書込みのたびにキャッシュと主記憶の両方を更新する","書込みはキャッシュだけに行い、主記憶への反映はブロックの追い出し時などに行う","書込み時はキャッシュを経由せず主記憶だけを更新する","読出し専用で書込みは行わない"],"answer":1,"explanation":"ライトバックは書込みをキャッシュで完結させ、主記憶への書戻しを後回しにする方式。高速だが制御が複雑になる。毎回両方更新するのはライトスルー。","ref":"キャッシュメモリと実効アクセス時間","id":22},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"キャッシュとメモリ","difficulty":1,"stem":"キャッシュメモリを置く主な目的はどれか。","choices":["主記憶の容量を増やす","CPU と主記憶の処理速度の差を緩和する","補助記憶との転送速度を上げる","消費電力を削減する"],"answer":1,"explanation":"よく使うデータを高速なキャッシュに置くことで、CPU が低速な主記憶を待つ時間を減らす。","ref":"メモリの階層構成","id":23},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"キャッシュとメモリ","difficulty":1,"stem":"主記憶に一般に用いられ、定期的なリフレッシュ動作が必要なメモリはどれか。","choices":["SRAM","DRAM","ROM","フラッシュメモリ"],"answer":1,"explanation":"DRAM はコンデンサの電荷で情報を保持するためリフレッシュが必要。大容量・安価で主記憶に使われる。SRAM はキャッシュに使われる。","ref":"メモリの種類","id":24},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"仮想記憶","difficulty":1,"stem":"ページング方式による仮想記憶の説明として適切なものはどれか。","choices":["プログラムを固定長のページに分割し、実行に必要なページだけを主記憶に読み込む","プログラム全体を必ず主記憶に読み込んでから実行する","補助記憶を CPU のレジスタとして使う","ページ単位でデータを暗号化する"],"answer":0,"explanation":"ページングでは仮想アドレス空間をページに分割し、必要なページだけを実メモリへ配置する（デマンドページング）。","ref":"仮想記憶とページング","id":25},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"仮想記憶","difficulty":2,"stem":"スラッシングとはどのような現象か。","choices":["ディスクの断片化が進みアクセスが遅くなる現象","ページの入替えが頻発し、システムの処理効率が極端に低下する現象","キャッシュのヒット率が上がりすぎる現象","プロセスがデッドロックに陥る現象"],"answer":1,"explanation":"実メモリ不足でページフォールトが多発すると、CPU が処理よりページ入替えに追われて効率が激減する。これがスラッシング。","ref":"仮想記憶とページング","id":26},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"仮想記憶","difficulty":1,"stem":"仮想記憶を用いる利点として適切なものはどれか。","choices":["主記憶のアクセス速度が向上する","実メモリ容量より大きなプログラムを実行できる","補助記憶が不要になる","プログラムの作成が不要になる"],"answer":1,"explanation":"仮想記憶では、プログラムの一部だけを実メモリに置けばよいので、実メモリより大きなプログラムも実行できる。","ref":"仮想記憶とページング","id":27},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"システム構成と稼働率","difficulty":2,"stem":"MTBF が 900 時間、MTTR が 100 時間の装置の稼働率はどれか。","choices":["0.80","0.85","0.90","0.99"],"answer":2,"explanation":"稼働率 = MTBF / (MTBF + MTTR) = 900 / 1000 = 0.90。","ref":"稼働率と信頼性","id":28},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"システム構成と稼働率","difficulty":2,"stem":"稼働率 0.9 の装置を 2 台直列に接続したシステム全体の稼働率はどれか。","choices":["0.81","0.90","0.95","0.99"],"answer":0,"explanation":"直列システムは両方が動いて初めて稼働するので、稼働率は積になる。0.9 × 0.9 = 0.81。","ref":"稼働率と信頼性","id":29},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"システム構成と稼働率","difficulty":2,"stem":"稼働率 0.9 の装置を 2 台並列に接続し、どちらか一方が稼働していればよいシステムの稼働率はどれか。","choices":["0.81","0.90","0.95","0.99"],"answer":3,"explanation":"並列システムが止まるのは両方止まったときだけ。1 - (1-0.9)^2 = 1 - 0.01 = 0.99。","ref":"稼働率と信頼性","id":30},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"補助記憶とRAID","difficulty":2,"stem":"RAID 5 の説明として適切なものはどれか。","choices":["データを2台のディスクに二重に書き込む","データとパリティを複数台のディスクに分散して記録し、1台の故障から復旧できる","データをブロック単位で分散記録するだけで冗長性はない","テープへバックアップする方式である"],"answer":1,"explanation":"RAID 5 はパリティを分散記録するため、ディスク1台の故障でも残りのデータとパリティから復旧できる。単なる分散記録で冗長性がないのは RAID 0。","ref":"RAIDと補助記憶装置","id":31},{"subject":"A","chapter":"第2章 コンピュータシステム","unit":"補助記憶とRAID","difficulty":2,"stem":"磁気ディスク装置において、1回転に要する時間の半分に相当するものはどれか。","choices":["平均シーク時間","平均回転待ち時間","データ転送時間","平均アクセス時間"],"answer":1,"explanation":"目的のセクタがヘッド位置まで回ってくる待ち時間は平均すると半回転分。これが平均回転待ち時間（回転遅延時間）。","ref":"RAIDと補助記憶装置","id":32},{"subject":"A","chapter":"第3章 ネットワーク","unit":"IPアドレスとサブネット","difficulty":2,"stem":"ネットワーク 192.168.1.0/26 において、ホストに割り当てることができる IP アドレスの個数はどれか。","choices":["30","62","64","126"],"answer":1,"explanation":"/26 ではホスト部が 6 ビットで 64 個のアドレスがあり、ネットワークアドレスとブロードキャストアドレスを除く 62 個がホスト用。","ref":"IPアドレスとサブネット計算","id":33},{"subject":"A","chapter":"第3章 ネットワーク","unit":"IPアドレスとサブネット","difficulty":2,"stem":"192.168.1.0/24 のネットワークを、ホスト部を2ビット借りて4つのサブネットに分割したときのサブネットマスクはどれか。","choices":["255.255.255.0","255.255.255.128","255.255.255.192","255.255.255.224"],"answer":2,"explanation":"2ビット借りるとプレフィックスは /26。マスクは 255.255.255.192（11000000）。","ref":"IPアドレスとサブネット計算","id":34},{"subject":"A","chapter":"第3章 ネットワーク","unit":"IPアドレスとサブネット","difficulty":3,"stem":"IP アドレス 192.168.10.77/26 が属するネットワークのネットワークアドレスはどれか。","choices":["192.168.10.0","192.168.10.64","192.168.10.77","192.168.10.128"],"answer":1,"explanation":"/26 のブロックサイズは 64。第4オクテット 77 は 64〜127 の範囲に含まれるので、ネットワークアドレスは 192.168.10.64。","ref":"IPアドレスとサブネット計算","id":35},{"subject":"A","chapter":"第3章 ネットワーク","unit":"IPアドレスとサブネット","difficulty":1,"stem":"プライベート IP アドレスはどれか。","choices":["8.8.8.8","172.32.0.1","192.168.0.5","203.0.113.1"],"answer":2,"explanation":"プライベートアドレスは 10.0.0.0/8、172.16.0.0〜172.31.255.255、192.168.0.0/16 の範囲。172.32.x.x はグローバルアドレス。","ref":"IPアドレスとサブネット計算","id":36},{"subject":"A","chapter":"第3章 ネットワーク","unit":"IPアドレスとサブネット","difficulty":3,"stem":"ネットワーク 192.168.10.64/26 のブロードキャストアドレスはどれか。","choices":["192.168.10.64","192.168.10.126","192.168.10.127","192.168.10.128"],"answer":2,"explanation":"/26 の範囲は .64〜.127。ホスト部が全て1の .127 がブロードキャストアドレス。","ref":"IPアドレスとサブネット計算","id":37},{"subject":"A","chapter":"第3章 ネットワーク","unit":"TCP/IPとプロトコル","difficulty":1,"stem":"TCP の特徴として適切なものはどれか。","choices":["コネクションレスで高速だが信頼性は保証しない","通信開始時に3ウェイハンドシェイクで接続を確立し、順序制御や再送制御を行う","IP アドレスを MAC アドレスに変換する","ドメイン名を IP アドレスに変換する"],"answer":1,"explanation":"TCP はコネクション型で、3ウェイハンドシェイク、順序制御、再送制御、フロー制御により信頼性の高い通信を行う。コネクションレスなのは UDP。","ref":"TCP/IPの階層モデル","id":38},{"subject":"A","chapter":"第3章 ネットワーク","unit":"TCP/IPとプロトコル","difficulty":1,"stem":"HTTPS で使用される TCP のポート番号はどれか。","choices":["80","110","443","25"],"answer":2,"explanation":"HTTPS は 443。80 は HTTP、110 は POP3、25 は SMTP。","ref":"代表的なプロトコルとポート番号","id":39},{"subject":"A","chapter":"第3章 ネットワーク","unit":"TCP/IPとプロトコル","difficulty":1,"stem":"DNS の役割として適切なものはどれか。","choices":["IP アドレスを自動的に割り当てる","ドメイン名と IP アドレスを相互に対応付ける","電子メールを転送する","ファイルを暗号化して転送する"],"answer":1,"explanation":"DNS はドメイン名から IP アドレスを引く（名前解決）仕組み。IP の自動割当ては DHCP。","ref":"代表的なプロトコルとポート番号","id":40},{"subject":"A","chapter":"第3章 ネットワーク","unit":"TCP/IPとプロトコル","difficulty":1,"stem":"DHCP の役割として適切なものはどれか。","choices":["端末に IP アドレスなどのネットワーク設定を自動的に割り当てる","ドメイン名を解決する","経路表を交換する","無線 LAN を暗号化する"],"answer":0,"explanation":"DHCP は接続した端末へ IP アドレス、サブネットマスク、デフォルトゲートウェイなどを自動配布する。","ref":"代表的なプロトコルとポート番号","id":41},{"subject":"A","chapter":"第3章 ネットワーク","unit":"伝送時間の計算","difficulty":3,"stem":"回線速度 100 Mbps、伝送効率 0.8 の回線で 640 M ビットのデータを送信するのに必要な時間はどれか。","choices":["6.4秒","8秒","10秒","64秒"],"answer":1,"explanation":"実効速度は 100×0.8=80 Mbps。640 / 80 = 8秒。","ref":"伝送時間の計算","id":42},{"subject":"A","chapter":"第3章 ネットワーク","unit":"伝送時間の計算","difficulty":3,"stem":"伝送速度 1.5 Mbps の回線で 12 M バイトのファイルを送信するのに必要な時間はどれか。伝送効率は 100% とする。","choices":["8秒","16秒","64秒","96秒"],"answer":2,"explanation":"12 Mバイト = 96 Mビット。96 / 1.5 = 64秒。バイトとビットの換算（×8）を忘れないこと。","ref":"伝送時間の計算","id":43},{"subject":"A","chapter":"第3章 ネットワーク","unit":"伝送時間の計算","difficulty":2,"stem":"CSMA/CD 方式の説明として適切なものはどれか。","choices":["無線 LAN 専用の暗号化方式である","有線 LAN で、送信前に回線の空きを確認し、衝突が起きたら一定時間待って再送する方式である","トークンを受け取った端末だけが送信できる方式である","光ファイバの多重化方式である"],"answer":1,"explanation":"CSMA/CD はバス型有線 LAN（初期のイーサネット）のアクセス制御方式。トークンを使うのはトークンリング／トークンパッシング。","ref":"LANの方式","id":44},{"subject":"A","chapter":"第3章 ネットワーク","unit":"LANとネットワーク機器","difficulty":1,"stem":"L2 スイッチ（スイッチングハブ）がフレームの転送先を判断するために用いるアドレスはどれか。","choices":["IP アドレス","MAC アドレス","ポート番号","ドメイン名"],"answer":1,"explanation":"L2 スイッチはデータリンク層の機器で、MAC アドレステーブルに基づいてフレームを転送する。IP アドレスで判断するのはルータ（L3）。","ref":"ネットワーク機器","id":45},{"subject":"A","chapter":"第3章 ネットワーク","unit":"LANとネットワーク機器","difficulty":1,"stem":"ルータの役割として適切なものはどれか。","choices":["信号を増幅して延長する","異なるネットワーク同士を接続し、IP アドレスに基づいて経路選択と中継を行う","アナログ信号とデジタル信号を変換する","無線と有線を変換するだけである"],"answer":1,"explanation":"ルータはネットワーク層で動作し、宛先 IP アドレスと経路表に基づいてパケットを中継する。信号増幅はリピータ。","ref":"ネットワーク機器","id":46},{"subject":"A","chapter":"第3章 ネットワーク","unit":"LANとネットワーク機器","difficulty":2,"stem":"無線 LAN 規格 IEEE 802.11ac が使用する周波数帯はどれか。","choices":["2.4 GHz 帯のみ","5 GHz 帯のみ","2.4 GHz 帯と 5 GHz 帯の両方","60 GHz 帯のみ"],"answer":1,"explanation":"802.11ac は 5 GHz 帯専用。2.4 GHz と 5 GHz の両方を使うのは 802.11n や 802.11ax。","ref":"無線LAN","id":47},{"subject":"A","chapter":"第4章 データベース","unit":"関係モデルと正規化","difficulty":1,"stem":"関係データベースの主キーに求められる性質として適切なものはどれか。","choices":["重複した値をもってもよい","NULL を含んでもよい","行を一意に識別でき、NULL を含まない","数値型でなければならない"],"answer":2,"explanation":"主キーは一意性制約と非 NULL 制約を満たし、各行を一意に識別する。","ref":"関係モデルとキー","id":48},{"subject":"A","chapter":"第4章 データベース","unit":"関係モデルと正規化","difficulty":2,"stem":"外部キーの目的として適切なものはどれか。","choices":["検索速度を向上させる","参照先の表に存在しない値が入ることを防ぎ、参照整合性を保つ","データを暗号化する","表の行数を制限する"],"answer":1,"explanation":"外部キーは、参照先テーブルの主キーに存在する値だけを許可することで参照整合性を保証する。","ref":"関係モデルとキー","id":49},{"subject":"A","chapter":"第4章 データベース","unit":"関係モデルと正規化","difficulty":2,"stem":"第1正規形の条件として適切なものはどれか。","choices":["部分関数従属が存在しないこと","推移的関数従属が存在しないこと","繰り返し項目がなく、各項目が原子値であること","主キーが単一の列であること"],"answer":2,"explanation":"第1正規化では繰り返し項目（1つのセルに複数の値）を排除し、全ての値を原子値にする。部分関数従属の排除は第2正規形。","ref":"正規化","id":50},{"subject":"A","chapter":"第4章 データベース","unit":"関係モデルと正規化","difficulty":2,"stem":"第2正規形で排除されるものはどれか。","choices":["繰り返し項目","主キーの一部に対する部分関数従属","主キー以外の列への推移的関数従属","外部キー"],"answer":1,"explanation":"第2正規化は、複合主キーの一部の列にだけ従属する列（部分関数従属）を別表に分離する。推移的関数従属の排除は第3正規形。","ref":"正規化","id":51},{"subject":"A","chapter":"第4章 データベース","unit":"関係モデルと正規化","difficulty":2,"stem":"第3正規形で排除されるものはどれか。","choices":["主キー以外の列から主キー以外の列への推移的関数従属","繰り返し項目","複合主キー","候補キー"],"answer":0,"explanation":"第3正規化では、主キー → 非キー列 → 別の非キー列 という推移的関数従属を排除する。","ref":"正規化","id":52},{"subject":"A","chapter":"第4章 データベース","unit":"SQL","difficulty":1,"stem":"SQL で、行の抽出条件を指定する句はどれか。","choices":["ORDER BY","GROUP BY","WHERE","HAVING"],"answer":2,"explanation":"WHERE は集計前に行を絞り込む条件を指定する。HAVING は GROUP BY 後のグループに対する条件。","ref":"SQLの基本","id":53},{"subject":"A","chapter":"第4章 データベース","unit":"SQL","difficulty":2,"stem":"GROUP BY と組み合わせて使われる HAVING 句の役割はどれか。","choices":["結果を並べ替える","グループ化した後のグループに対する抽出条件を指定する","行を削除する","表を結合する"],"answer":1,"explanation":"HAVING は GROUP BY で作られたグループ単位の条件（例：合計が100以上のグループ）を指定する。行単位の条件は WHERE。","ref":"SQLの基本","id":54},{"subject":"A","chapter":"第4章 データベース","unit":"SQL","difficulty":2,"stem":"LEFT JOIN（左外部結合）の結果として適切なものはどれか。","choices":["両方の表に一致する行だけが返る","左表の行は全て返り、右表に一致する行がなければ NULL が入る","右表の行だけが全て返る","両表の全ての組合せが返る"],"answer":1,"explanation":"左外部結合は左表を基準に全行を返し、対応する右表の行がない場合は NULL で埋める。全組合せはクロス結合。","ref":"SQLの結合","id":55},{"subject":"A","chapter":"第4章 データベース","unit":"SQL","difficulty":1,"stem":"SELECT 文で DISTINCT を指定するとどうなるか。","choices":["結果が降順に並ぶ","重複する行が取り除かれる","NULL の行だけが返る","先頭の1行だけが返る"],"answer":1,"explanation":"DISTINCT は結果セットから重複行を除去する。","ref":"SQLの基本","id":56},{"subject":"A","chapter":"第4章 データベース","unit":"SQL","difficulty":1,"stem":"ビュー（ビュー表）の説明として適切なものはどれか。","choices":["実表から導出される仮想的な表で、それ自体は実データをもたない","実表のコピーを保持する表である","索引の一種である","バックアップ専用の表である"],"answer":0,"explanation":"ビューは SELECT 文に名前を付けた仮想表で、データ自体は実表側にある。利用者ごとに公開範囲を制限する用途にも使われる。","ref":"ビューと索引","id":57},{"subject":"A","chapter":"第4章 データベース","unit":"トランザクションと障害回復","difficulty":2,"stem":"トランザクションの ACID 特性のうち、原子性（Atomicity）の説明として適切なものはどれか。","choices":["処理結果が永続的に保存されること","トランザクションは全て実行されるか、全く実行されないかのどちらかであること","同時実行しても結果が直列実行と同じになること","データの整合性が保たれること"],"answer":1,"explanation":"原子性は「全部かゼロか」。永続性は Durability、整合性（一貫性）は Consistency、独立性は Isolation。","ref":"トランザクションとACID","id":58},{"subject":"A","chapter":"第4章 データベース","unit":"トランザクションと障害回復","difficulty":2,"stem":"デッドロックとはどのような状態か。","choices":["ディスク容量が不足した状態","複数のトランザクションが互いのロック解放を待ち続け、処理が進まなくなる状態","索引が壊れた状態","ネットワークが切断された状態"],"answer":1,"explanation":"デッドロックは、T1 が T2 のロックを待ち、T2 が T1 のロックを待つ循環待ちの状態。DBMS は検出して一方をロールバックする。","ref":"排他制御とデッドロック","id":59},{"subject":"A","chapter":"第4章 データベース","unit":"トランザクションと障害回復","difficulty":1,"stem":"ロールバックの説明として適切なものはどれか。","choices":["障害時に、未完了のトランザクションを取り消してデータベースを更新前の状態に戻すこと","バックアップからデータを復旧すること","コミット済みの変更を確定させること","古いログを削除すること"],"answer":0,"explanation":"ロールバックはトランザクションの取消し。コミットの反対で、ログを使って更新を取り消す。バックアップからの復旧はリストア／ロールフォワード。","ref":"障害回復","id":60},{"subject":"A","chapter":"第4章 データベース","unit":"トランザクションと障害回復","difficulty":2,"stem":"専有ロック（排他ロック）を獲得しているトランザクションがあるデータについて、他のトランザクションはどうなるか。","choices":["自由に読み書きできる","読み取りだけできる","読み取りも書込みもできない","書込みだけできる"],"answer":2,"explanation":"専有ロック中は他のトランザクションは共有ロックも専有ロックも獲得できない。共有ロック中なら他も読み取り（共有ロック）は可能。","ref":"排他制御とデッドロック","id":61},{"subject":"A","chapter":"第5章 セキュリティ","unit":"暗号と認証","difficulty":1,"stem":"AES はどの暗号方式に分類されるか。","choices":["公開鍵暗号方式","共通鍵暗号方式","ハッシュ関数","電子署名方式"],"answer":1,"explanation":"AES は暗号化と復号に同じ鍵を使う共通鍵（対称鍵）暗号。公開鍵暗号の代表は RSA。","ref":"暗号技術の基礎","id":62},{"subject":"A","chapter":"第5章 セキュリティ","unit":"暗号と認証","difficulty":2,"stem":"公開鍵暗号方式で、送信者が受信者だけに読ませたい文を暗号化するときに使う鍵はどれか。","choices":["送信者の秘密鍵","送信者の公開鍵","受信者の秘密鍵","受信者の公開鍵"],"answer":3,"explanation":"受信者の公開鍵で暗号化し、対応する受信者の秘密鍵でのみ復号できるようにする。送信者の秘密鍵を使うのはデジタル署名。","ref":"公開鍵暗号とデジタル署名","id":63},{"subject":"A","chapter":"第5章 セキュリティ","unit":"暗号と認証","difficulty":2,"stem":"デジタル署名の検証手順として適切なものはどれか。","choices":["受信者の秘密鍵で署名を復号する","送信者の公開鍵で署名を検証し、本文のハッシュ値と一致するか確認する","共通鍵で本文を復号する","認証局の秘密鍵で署名を作成する"],"answer":1,"explanation":"署名は送信者が自分の秘密鍵で作成し、受信者は送信者の公開鍵で検証する。改ざん検出と送信者の確認（否認防止）が目的。","ref":"公開鍵暗号とデジタル署名","id":64},{"subject":"A","chapter":"第5章 セキュリティ","unit":"暗号と認証","difficulty":1,"stem":"ハッシュ関数の性質として適切なものはどれか。","choices":["ハッシュ値から元のデータを復元できる","同じ入力からは常に同じハッシュ値が得られ、元のデータは復元できない","鍵を使って暗号化と復号を行う","入力が長いほどハッシュ値も長くなる"],"answer":1,"explanation":"ハッシュ関数は一方向性をもち、固定長の値を返す。改ざん検出などに使われる。復元できるのは暗号化。","ref":"ハッシュ関数と改ざん検出","id":65},{"subject":"A","chapter":"第5章 セキュリティ","unit":"暗号と認証","difficulty":1,"stem":"PKI における認証局（CA）の役割はどれか。","choices":["暗号鍵を生成して配送する","公開鍵の所有者を証明するデジタル証明書を発行する","通信を中継する","マルウェアを検出する"],"answer":1,"explanation":"CA は本人確認を行い、「この公開鍵はこの所有者のもの」と保証する証明書を発行する第三者機関。","ref":"PKIと認証局","id":66},{"subject":"A","chapter":"第5章 セキュリティ","unit":"暗号と認証","difficulty":2,"stem":"パスワード（知識情報）と IC カード（所持情報）を組み合わせた認証はどれか。","choices":["シングルサインオン","二要素認証","生体認証","ワンタイムパスワード"],"answer":1,"explanation":"知識・所持・生体のうち異なる要素を2つ組み合わせると二要素認証。パスワードを2種類使っても同じ要素なので二要素にはならない。","ref":"認証技術","id":67},{"subject":"A","chapter":"第5章 セキュリティ","unit":"攻撃手法","difficulty":1,"stem":"SQL インジェクション攻撃の説明として適切なものはどれか。","choices":["入力欄に不正な SQL の断片を入力し、データベースを不正に操作する攻撃","大量のパケットを送り付けてサービスを停止させる攻撃","偽の Web サイトへ誘導する攻撃","キーボード入力を記録する攻撃"],"answer":0,"explanation":"SQL インジェクションは、入力値の検証・無害化が不十分な場合に、意図しない SQL を実行させる攻撃。対策はプレースホルダ（バインド機構）の利用など。","ref":"代表的な攻撃手法","id":68},{"subject":"A","chapter":"第5章 セキュリティ","unit":"攻撃手法","difficulty":1,"stem":"クロスサイトスクリプティング（XSS）攻撃の説明として適切なものはどれか。","choices":["Web サイトにスクリプトを埋め込み、閲覧者のブラウザ上で実行させる攻撃","サーバの管理者権限を奪う攻撃","暗号を総当たりで解読する攻撃","回線を盗聴する攻撃"],"answer":0,"explanation":"XSS は、脆弱な Web サイト経由で利用者のブラウザに悪意あるスクリプトを実行させ、Cookie 窃取などを行う攻撃。","ref":"代表的な攻撃手法","id":69},{"subject":"A","chapter":"第5章 セキュリティ","unit":"攻撃手法","difficulty":2,"stem":"CSRF（クロスサイトリクエストフォージェリ）攻撃の説明として適切なものはどれか。","choices":["ログイン済みの利用者のブラウザに、利用者が意図しないリクエストを Web サイトへ送信させる攻撃","SQL を注入してデータを抜き取る攻撃","無線 LAN の通信を傍受する攻撃","パスワードを辞書で試す攻撃"],"answer":0,"explanation":"CSRF は、利用者のログイン状態（Cookie）を悪用し、罠サイト経由で意図しない操作（送金、設定変更など）を実行させる。","ref":"代表的な攻撃手法","id":70},{"subject":"A","chapter":"第5章 セキュリティ","unit":"攻撃手法","difficulty":1,"stem":"DDoS 攻撃の説明として適切なものはどれか。","choices":["複数のコンピュータから大量のアクセスを集中させ、サービスを利用不能にする攻撃","データを暗号化して身代金を要求する攻撃","内部の人間が情報を持ち出す行為","OS の脆弱性を修正するプログラム"],"answer":0,"explanation":"DDoS は多数の踏み台から一斉にアクセスし、サーバや回線のリソースを枯渇させる攻撃。","ref":"代表的な攻撃手法","id":71},{"subject":"A","chapter":"第5章 セキュリティ","unit":"攻撃手法","difficulty":1,"stem":"フィッシングの説明として適切なものはどれか。","choices":["実在の企業などを装った偽サイトやメールで、ID・パスワードやカード情報を入力させて盗む手口","無線 LAN の電波を妨害する手口","サーバ室へ物理的に侵入する手口","ウイルスを自動で増殖させる手口"],"answer":0,"explanation":"フィッシングは人を騙すソーシャルエンジニアリングの一種で、偽のログイン画面などで認証情報を詐取する。","ref":"代表的な攻撃手法","id":72},{"subject":"A","chapter":"第5章 セキュリティ","unit":"攻撃手法","difficulty":1,"stem":"ランサムウェアの説明として適切なものはどれか。","choices":["感染したコンピュータのデータを暗号化し、復号と引き換えに金銭を要求するマルウェア","感染しても何もせず潜伏するマルウェア","自分自身を複製して増殖するプログラム","正規のソフトウェアに偽装したプログラム"],"answer":0,"explanation":"ランサムウェアはファイルを暗号化して使えなくし、身代金（ランサム）を要求する。対策の基本はオフラインを含む定期バックアップ。","ref":"マルウェア","id":73},{"subject":"A","chapter":"第5章 セキュリティ","unit":"対策技術とセキュリティ管理","difficulty":1,"stem":"ファイアウォールの基本的な機能はどれか。","choices":["ウイルスを駆除する","IP アドレスやポート番号などの条件でパケットの通過・遮断を制御する","通信内容を暗号化する","データをバックアップする"],"answer":1,"explanation":"ファイアウォールはネットワークの境界でパケットフィルタリングを行い、許可された通信だけを通す。","ref":"セキュリティ対策技術","id":74},{"subject":"A","chapter":"第5章 セキュリティ","unit":"対策技術とセキュリティ管理","difficulty":2,"stem":"WAF（Web Application Firewall）の役割として適切なものはどれか。","choices":["Web アプリケーションへの攻撃パターンを検出し、通信を遮断する","メールからウイルスを除去する","ディスクを暗号化する","利用者の認証を行う"],"answer":0,"explanation":"WAF は HTTP 通信の中身を検査し、SQL インジェクションや XSS など Web アプリ層への攻撃を防ぐ。通常のファイアウォールでは防げない攻撃への対策。","ref":"セキュリティ対策技術","id":75},{"subject":"A","chapter":"第5章 セキュリティ","unit":"対策技術とセキュリティ管理","difficulty":1,"stem":"DMZ の説明として適切なものはどれか。","choices":["社内 LAN の中核となるスイッチ","インターネットと社内 LAN の間に設け、公開サーバなどを配置するネットワーク領域","暗号化通信のための鍵の保管場所","無線 LAN の接続ポイント"],"answer":1,"explanation":"DMZ（非武装地帯）には Web サーバやメールサーバなどの公開サーバを置き、万一侵害されても社内 LAN へ直接届かないようにする。","ref":"セキュリティ対策技術","id":76},{"subject":"A","chapter":"第5章 セキュリティ","unit":"対策技術とセキュリティ管理","difficulty":1,"stem":"情報セキュリティの3要素（CIA）のうち、「機密性」の説明として適切なものはどれか。","choices":["許可された者だけが情報にアクセスできること","情報が正確で改ざんされていないこと","必要なときに情報が利用できること","情報を長期間保存できること"],"answer":0,"explanation":"機密性は認められた者だけがアクセスできること。改ざんされていないことは完全性、利用できることは可用性。","ref":"情報セキュリティ管理","id":77},{"subject":"A","chapter":"第5章 セキュリティ","unit":"対策技術とセキュリティ管理","difficulty":2,"stem":"ゼロデイ攻撃の説明として適切なものはどれか。","choices":["0時に一斉に行われる攻撃","脆弱性に対する修正プログラムが提供される前に、その脆弱性を突く攻撃","未知のウイルスを使う攻撃全般","パスワードなしで侵入する攻撃"],"answer":1,"explanation":"ゼロデイ攻撃は、脆弱性の公表から修正パッチ適用までの空白期間（ゼロデイ）を狙う攻撃。防御側に対策時間がほとんどない点が脅威。","ref":"情報セキュリティ管理","id":78},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"プロジェクトマネジメント","difficulty":2,"stem":"あるプロジェクトの作業経路と所要日数が、経路1：3日→5日→2日、経路2：4日→4日→3日、経路3：6日→2日 のとき、クリティカルパスの長さとプロジェクトの最短完了日数はどれか。","choices":["8日","10日","11日","19日"],"answer":2,"explanation":"各経路の合計は 経路1=10日、経路2=11日、経路3=8日。最長経路がクリティカルパスで、その長さ 11 日が最短の完了日数になる。","ref":"アローダイアグラムとクリティカルパス","id":79},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"プロジェクトマネジメント","difficulty":1,"stem":"クリティカルパスの説明として適切なものはどれか。","choices":["最も費用がかかる作業の集まり","プロジェクトの開始から終了までの最長経路で、この経路の作業が遅れると全体が遅れる","最も人数が必要な経路","余裕時間が最も大きい経路"],"answer":1,"explanation":"クリティカルパスは所要時間の合計が最長の経路で、余裕時間（フロート）がゼロ。ここの遅延はプロジェクト全体の遅延に直結する。","ref":"アローダイアグラムとクリティカルパス","id":80},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"プロジェクトマネジメント","difficulty":1,"stem":"ガントチャートの特徴として適切なものはどれか。","choices":["作業の順序関係と所要時間をネットワーク図で表す","作業項目を横棒で表し、計画と実績の進捗を時間軸上で比較できる","品質特性と要因の関係を表す","人員配置の組織図である"],"answer":1,"explanation":"ガントチャートは縦軸に作業、横軸に時間をとり、棒の長さで期間を表す。進捗管理向きだが、作業同士の依存関係は分かりにくい。","ref":"プロジェクト管理の技法","id":81},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"プロジェクトマネジメント","difficulty":1,"stem":"WBS の説明として適切なものはどれか。","choices":["プロジェクトの成果物と作業を、階層構造に分解して管理可能な単位に細分化したもの","作業の所要時間を見積もる手法","リスクを一覧化した表","要員のスキルマップ"],"answer":0,"explanation":"WBS（Work Breakdown Structure）は成果物を頂点に作業を階層的に分解し、スコープ全体を漏れなく把握するための図。","ref":"プロジェクト管理の技法","id":82},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"プロジェクトマネジメント","difficulty":2,"stem":"ファンクションポイント法の説明として適切なものはどれか。","choices":["プログラムの行数から規模を見積もる手法","ソフトウェアの機能（入力・出力・照会など）の数と複雑さから規模を見積もる手法","過去の類似プロジェクトの実績から類推する手法","専門家が集まって合意する手法"],"answer":1,"explanation":"ファンクションポイント法は、利用者から見える機能を数えて規模を測るため、開発言語に依存しない見積もりができる。行数基準は LOC 法。","ref":"見積もり技法","id":83},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"サービスマネジメントと監査","difficulty":1,"stem":"SLA の説明として適切なものはどれか。","choices":["システムの設計書","サービス提供者と利用者の間で、サービスの品質水準について合意した文書","障害報告書の様式","監査のチェックリスト"],"answer":1,"explanation":"SLA（サービスレベル合意書）は、可用性や応答時間などのサービスレベル目標と、その測定・未達時の対応を明文化したもの。","ref":"サービスマネジメント","id":84},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"サービスマネジメントと監査","difficulty":2,"stem":"インシデント管理の主目的として適切なものはどれか。","choices":["障害の根本原因を究明すること","サービスを可能な限り迅速に復旧し、業務への影響を最小化すること","変更作業のリスクを評価すること","新しいサービスを企画すること"],"answer":1,"explanation":"インシデント管理は迅速な復旧が目的。根本原因の究明は問題管理の役割で、両者は分けて運用される。","ref":"サービスマネジメント","id":85},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"サービスマネジメントと監査","difficulty":1,"stem":"システム監査の特徴として適切なものはどれか。","choices":["開発担当者自身が自分のシステムを評価する","監査対象から独立した立場の監査人が、情報システムを総合的に点検・評価する","監査の結果は経営者にも報告しない","技術的な脆弱性だけを調べる"],"answer":1,"explanation":"システム監査は独立性が要点。監査人は対象部門から独立し、信頼性・安全性・効率性の観点で点検・評価して経営者に報告する。","ref":"システム監査","id":86},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"経営戦略とシステム戦略","difficulty":2,"stem":"SWOT 分析で分類する4つの要素の組合せとして正しいものはどれか。","choices":["価格・品質・納期・サービス","強み・弱み・機会・脅威","計画・実行・評価・改善","人・物・金・情報"],"answer":1,"explanation":"SWOT は内部環境の強み（Strengths）・弱み（Weaknesses）と、外部環境の機会（Opportunities）・脅威（Threats）を整理する手法。","ref":"経営戦略の手法","id":87},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"経営戦略とシステム戦略","difficulty":2,"stem":"PPM（プロダクト・ポートフォリオ・マネジメント）において「金のなる木」に分類される事業の特徴はどれか。","choices":["市場成長率が高く、市場シェアも高い","市場成長率が低く、市場シェアが高い","市場成長率が高く、市場シェアが低い","市場成長率が低く、市場シェアも低い"],"answer":1,"explanation":"金のなる木は成長率は低いがシェアが高く、投資を抑えながら利益を生む事業。成長率・シェアともに高いのは「花形」、低いのは「負け犬」、成長率だけ高いのは「問題児」。","ref":"経営戦略の手法","id":88},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"経営戦略とシステム戦略","difficulty":1,"stem":"ERP パッケージの説明として適切なものはどれか。","choices":["販売管理だけを行うソフトウェア","会計・人事・生産・販売などの基幹業務を統合的に管理するソフトウェア","顧客との関係を管理するソフトウェア","メール配信専用のソフトウェア"],"answer":1,"explanation":"ERP は企業資源計画として基幹業務を統合し、部門横断でデータを一元管理する。顧客関係管理は CRM。","ref":"システム戦略とソリューション","id":89},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"経営戦略とシステム戦略","difficulty":1,"stem":"SaaS の説明として適切なものはどれか。","choices":["ソフトウェアを購入して自社のサーバにインストールする形態","ソフトウェアの機能を、インターネット経由でサービスとして利用する形態","サーバのハードウェアだけを貸し出す形態","開発環境だけを提供する形態"],"answer":1,"explanation":"SaaS はアプリケーションまでをサービスとして提供する形態。インフラだけは IaaS、開発基盤までは PaaS。","ref":"システム戦略とソリューション","id":90},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"法務と標準化","difficulty":2,"stem":"産業財産権（工業所有権）に含まれないものはどれか。","choices":["特許権","意匠権","商標権","著作権"],"answer":3,"explanation":"産業財産権は特許権・実用新案権・意匠権・商標権の4つ。著作権は著作権法で別に保護される。","ref":"知的財産権と関連法規","id":91},{"subject":"A","chapter":"第6章 マネジメント・ストラテジ","unit":"法務と標準化","difficulty":2,"stem":"不正競争防止法で保護される「営業秘密」の要件に含まれないものはどれか。","choices":["秘密として管理されていること","事業活動に有用な技術上・営業上の情報であること","公然と知られていないこと","特許庁に登録されていること"],"answer":3,"explanation":"営業秘密の3要件は秘密管理性・有用性・非公知性。登録制度はなく、秘密として管理している実態が問われる。","ref":"知的財産権と関連法規","id":92},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"擬似言語のトレース","difficulty":1,"stem":"次の擬似言語を実行した後の y の値はどれか。\n\nx ← 3\ny ← 0\ni を 1 から x まで 1 ずつ増やしながら繰り返す\n　y ← y + i × 2\n繰り返し終わり","choices":["6","9","12","18"],"answer":2,"explanation":"i=1 で y=2、i=2 で y=6、i=3 で y=12。よって y=12。","ref":"科目B入門 ― 擬似言語の読み方","id":93},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"擬似言語のトレース","difficulty":1,"stem":"次の擬似言語を実行した後の x と y の値はどれか。\n\nx ← 5\ny ← 8\nt ← x\nx ← y\ny ← t","choices":["x=5, y=8","x=8, y=5","x=8, y=8","x=5, y=5"],"answer":1,"explanation":"退避用の変数 t を使って値を入れ替える典型パターン。x には元の y の 8、y には退避した元の x の 5 が入る。","ref":"科目B入門 ― 擬似言語の読み方","id":94},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"擬似言語のトレース","difficulty":2,"stem":"次の擬似言語を実行したとき、ans に入る値はどれか。\n\nn ← 17\nもし n を 3 で割った余りが 0 と等しいなら\n　ans ← \"A\"\nそうでなく、もし n を 3 で割った余りが 1 と等しいなら\n　ans ← \"B\"\nそうでないなら\n　ans ← \"C\"\n終わり","choices":["\"A\"","\"B\"","\"C\"","エラーになる"],"answer":2,"explanation":"17 ÷ 3 = 5 余り 2。余りは 0 でも 1 でもないので「そうでないなら」の分岐に入り、ans は \"C\"。","ref":"科目B入門 ― 擬似言語の読み方","id":95},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"擬似言語のトレース","difficulty":2,"stem":"次の擬似言語を実行した後の count の値はどれか。\n\nn ← 1\ncount ← 0\nn < 100 の間繰り返す\n　n ← n × 2\n　count ← count + 1\n繰り返し終わり","choices":["6","7","8","100"],"answer":1,"explanation":"n は 2,4,8,16,32,64,128 と変化し、128 になった時点で条件を満たさなくなる。繰り返しは7回なので count=7。","ref":"科目B入門 ― 擬似言語の読み方","id":96},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"擬似言語のトレース","difficulty":2,"stem":"次の関数 f を f(4) として呼び出したときの戻り値はどれか。\n\n関数 f(n)\n　もし n <= 1 なら\n　　1 を返す\n　n × f(n - 1) を返す","choices":["10","12","24","64"],"answer":2,"explanation":"f(4)=4×f(3)=4×3×f(2)=4×3×2×f(1)=4×3×2×1=24。階乗を計算する再帰関数。","ref":"科目B入門 ― 再帰と関数","id":97},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"配列とループ","difficulty":1,"stem":"配列 a の要素が [4, 7, 2, 9, 5] のとき、次の擬似言語で求める sum の値はどれか。\n\nsum ← 0\ni を 1 から 5 まで 1 ずつ増やしながら繰り返す\n　sum ← sum + a[i]\n繰り返し終わり","choices":["22","25","27","32"],"answer":2,"explanation":"4+7+2+9+5=27。配列の添字は1から始まることに注意。","ref":"科目B入門 ― 配列とループ","id":98},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"配列とループ","difficulty":2,"stem":"配列 a の要素が [3, 9, 6, 12, 8] のとき、次の擬似言語を実行した後の max の値はどれか。\n\nmax ← a[1]\ni を 2 から 5 まで 1 ずつ増やしながら繰り返す\n　もし a[i] > max なら\n　　max ← a[i]\n繰り返し終わり","choices":["9","11","12","38"],"answer":2,"explanation":"max は 3→9→12 と更新され、最大値 12 が残る。最大値探索の基本パターン。","ref":"科目B入門 ― 配列とループ","id":99},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"配列とループ","difficulty":1,"stem":"要素数 5 の配列 data について、最後の要素を参照する式はどれか。なお、擬似言語の配列の添字は 1 から始まる。","choices":["data[0]","data[4]","data[5]","data[6]"],"answer":2,"explanation":"添字が1始まりなので、要素数5の配列の要素は data[1]〜data[5]。最後は data[5]。0始まりと混同する「1ズレ」が科目Bの典型的な引っかけ。","ref":"科目B入門 ― 配列とループ","id":100},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"配列とループ","difficulty":2,"stem":"2次元配列 a が a[1][1]=1, a[1][2]=2, a[2][1]=3, a[2][2]=4 のとき、対角要素の和 a[1][1] + a[2][2] はどれか。","choices":["4","5","6","10"],"answer":1,"explanation":"対角要素は a[1][1]=1 と a[2][2]=4。和は 5。","ref":"科目B入門 ― 配列とループ","id":101},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"リスト・スタック・キュー","difficulty":2,"stem":"空のスタックに対して push(3)、push(5)、pop()、push(7)、pop() の順に操作した。2回目の pop() で取り出される値はどれか。","choices":["3","5","7","取り出せない"],"answer":2,"explanation":"スタックは後入れ先出し（LIFO）。1回目の pop は最後に入れた 5。次に 7 を push するので、2回目の pop は 7。","ref":"科目B入門 ― データ構造","id":102},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"リスト・スタック・キュー","difficulty":1,"stem":"空のキューに A、B、C の順に enqueue した後、dequeue を1回実行すると取り出されるのはどれか。","choices":["A","B","C","取り出せない"],"answer":0,"explanation":"キューは先入れ先出し（FIFO）。最初に入れた A が最初に取り出される。","ref":"科目B入門 ― データ構造","id":103},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"リスト・スタック・キュー","difficulty":1,"stem":"単方向リスト（連結リスト）の特徴として適切なものはどれか。","choices":["要素の挿入・削除の際に、後続の要素をずらす必要がない","任意の要素へ添字で直接アクセスできる","要素数が固定である","メモリ上に連続して配置しなければならない"],"answer":0,"explanation":"連結リストはポインタのつなぎ替えで挿入・削除ができる反面、途中の要素へは先頭から辿る必要がある。添字で直接アクセスできるのは配列。","ref":"科目B入門 ― データ構造","id":104},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"リスト・スタック・キュー","difficulty":2,"stem":"根の深さを1とする完全2分木で、深さが3の木がもつことができるノードの最大数はどれか。","choices":["5","6","7","9"],"answer":2,"explanation":"各深さの最大ノード数は 1, 2, 4。合計 1+2+4=7。","ref":"科目B入門 ― データ構造","id":105},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"探索・整列・再帰","difficulty":2,"stem":"n 件のデータを線形探索で探すとき、平均比較回数はおよそどれか。","choices":["1回","(n+1)/2 回","n 回","n^2 回"],"answer":1,"explanation":"目的のデータが先頭にある場合から末尾にある場合までを平均すると (n+1)/2 回程度。最悪は n 回。","ref":"科目B入門 ― 探索と整列","id":106},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"探索・整列・再帰","difficulty":2,"stem":"整列済みの 1,000 件のデータを2分探索で探すとき、最大でおよそ何回の比較で見つかるか（または存在しないと分かるか）。","choices":["約5回","約10回","約100回","約500回"],"answer":1,"explanation":"2分探索は1回ごとに範囲が半分になる。2^10=1024 なので、1,000件でも最大で約10回。","ref":"科目B入門 ― 探索と整列","id":107},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"探索・整列・再帰","difficulty":2,"stem":"配列 [5, 2, 4] に対してバブルソート（隣同士を比較し、左が大きければ交換する）を1パス実行した後の配列はどれか。","choices":["[2, 4, 5]","[2, 5, 4]","[4, 2, 5]","[5, 4, 2]"],"answer":0,"explanation":"まず 5 と 2 を比較して交換し [2, 5, 4]、次に 5 と 4 を比較して交換し [2, 4, 5]。1パスで最大値が末尾に移動する。","ref":"科目B入門 ― 探索と整列","id":108},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"セキュリティ事例","difficulty":2,"stem":"ある会社の従業員宛てに、取引先を装い「請求書を添付した」というメールが届いた。本文の日本語に不自然な点があり、添付ファイルの拡張子も通常の請求書と異なる。このような標的型メールへの従業員の対応として、最も適切なものはどれか。","choices":["添付ファイルをウイルス対策ソフトで検査しながら開く","メールを転送して同僚にも注意を促してから開く","添付ファイルは開かず、送信元に別経路で確認し、情報セキュリティ担当へ報告する","返信して送信者に真偽を確認する"],"answer":2,"explanation":"不審な添付ファイルは開かず、メールへの返信ではなく電話など別経路で確認し、担当部署へ報告するのが原則。検査しながら開く、転送する、返信するはいずれもリスクがある。","ref":"科目B入門 ― セキュリティ事例の読み方","id":109},{"subject":"B","chapter":"科目B アルゴリズムとセキュリティ","unit":"セキュリティ事例","difficulty":2,"stem":"社内の PC がマルウェアに感染し、個人情報を含むファイルが外部へ送信された疑いがあることが分かった。初動対応として、最も優先すべきものはどれか。","choices":["原因となった従業員を特定して事情を聞く","感染した PC をネットワークから切り離し、被害の拡大を防ぐ","OS を再インストールして PC を使える状態に戻す","対外的な発表文を作成する"],"answer":1,"explanation":"インシデント対応の初動は封じ込め（被害拡大の防止）が最優先。証拠保全のためにも、再インストールなどの原状変更は調査の後に行う。","ref":"科目B入門 ― セキュリティ事例の読み方","id":110}];
+const ANCHOR = {
+  "第1章 基礎理論": "ch1",
+  "第2章 コンピュータシステム": "ch2",
+  "第3章 ネットワーク": "ch3",
+  "第4章 データベース": "ch4",
+  "第5章 セキュリティ": "ch5",
+  "第6章 マネジメント・ストラテジ": "ch6",
+  "科目B アルゴリズムとセキュリティ": "subjectb"
+};
+const CHAPTERS = Object.keys(ANCHOR);
+const LS_STATS = "fequiz_stats_v1", LS_WRONG = "fequiz_wrong_v1";
+const loadStats = () => { try { return JSON.parse(localStorage.getItem(LS_STATS)) || {}; } catch(e){ return {}; } };
+const loadWrong = () => { try { return JSON.parse(localStorage.getItem(LS_WRONG)) || []; } catch(e){ return []; } };
+const saveStats = s => localStorage.setItem(LS_STATS, JSON.stringify(s));
+const saveWrong = w => localStorage.setItem(LS_WRONG, JSON.stringify(w));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const learnLink = q => "learn.html#" + (ANCHOR[q.chapter] || "");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let session = null;
+
+function renderStats(targetStats, targetNext) {
+  const stats = loadStats();
+  const rows = CHAPTERS.map(ch => {
+    const s = stats[ch] || { a: 0, c: 0 };
+    const rate = s.a ? Math.round(s.c / s.a * 100) : null;
+    return "<tr><td>" + esc(ch) + "</td><td>" + s.a + "問</td><td>" + (rate === null ? "—" : rate + "%") + "</td></tr>";
+  }).join("");
+  $(targetStats).innerHTML = "<table><tr><th>分野</th><th>解答数</th><th>正答率</th></tr>" + rows + "</table>";
+  // 次に学ぶべき範囲: 解答数が1以上の分野で正答率が最も低い分野
+  let worst = null;
+  for (const ch of CHAPTERS) {
+    const s = stats[ch];
+    if (s && s.a > 0) {
+      const rate = s.c / s.a;
+      if (!worst || rate < worst.rate) worst = { ch, rate };
+    }
+  }
+  if (worst) {
+    $(targetNext).innerHTML = "<p>📚 <b>次に学ぶべき範囲：</b> " + esc(worst.ch) + "（正答率 " + Math.round(worst.rate * 100) + "%）　<a href='learn.html#" + ANCHOR[worst.ch] + "'>解説で復習する →</a></p>";
+  } else {
+    $(targetNext).innerHTML = "<p class='note'>まだ履歴がありません。クイズを解くと、ここに弱点分野が出ます。</p>";
+  }
+  $("wrongCount").textContent = loadWrong().length;
+}
+
+function startQuiz(list) {
+  if (!list.length) { alert("対象の問題がありません。"); return; }
+  session = { list, idx: 0, score: 0, answered: 0, wrong: [] };
+  $("setupCard").classList.add("hidden");
+  $("statsCard").classList.add("hidden");
+  $("resultCard").classList.add("hidden");
+  $("quizCard").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = session.list[session.idx];
+  $("qProgress").textContent = (session.idx + 1) + " / " + session.list.length + " 問目";
+  $("qScore").textContent = session.score;
+  $("qAnswered").textContent = session.answered;
+  $("qBar").style.width = (session.idx / session.list.length * 100) + "%";
+  $("qTags").innerHTML = "<span class='tag'>科目" + esc(q.subject) + "</span><span class='tag'>" + esc(q.chapter) + "</span><span class='tag'>" + esc(q.unit) + "</span><span class='tag'>難易度 " + "★".repeat(q.difficulty) + "</span>";
+  $("qStem").textContent = q.stem;
+  const box = $("qChoices");
+  box.innerHTML = "";
+  q.choices.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.textContent = "アイウエ"[i] + ". " + c;
+    b.onclick = () => answer(i);
+    box.appendChild(b);
+  });
+  $("qResult").className = "result";
+  $("qResult").innerHTML = "";
+  $("nextBtn").classList.add("hidden");
+}
+
+function answer(i) {
+  const q = session.list[session.idx];
+  const ok = i === q.answer;
+  session.answered++;
+  if (ok) session.score++;
+  // 累計統計を更新
+  const stats = loadStats();
+  const s = stats[q.chapter] || { a: 0, c: 0 };
+  s.a++; if (ok) s.c++;
+  stats[q.chapter] = s; saveStats(stats);
+  // 間違えた問題の蓄積
+  let wrong = loadWrong();
+  if (!ok && !wrong.includes(q.id)) { wrong.push(q.id); saveWrong(wrong); }
+  if (ok && wrong.includes(q.id) && session.fromWrong) { wrong = wrong.filter(id => id !== q.id); saveWrong(wrong); }
+  if (!ok) session.wrong.push(q);
+  // 表示
+  const btns = $("qChoices").children;
+  for (let k = 0; k < btns.length; k++) {
+    btns[k].disabled = true;
+    if (k === q.answer) btns[k].classList.add("correct");
+    else if (k === i) btns[k].classList.add("wrong");
+  }
+  const r = $("qResult");
+  r.className = "result " + (ok ? "ok" : "ng");
+  r.innerHTML = "<b>" + (ok ? "⭕ 正解！" : "❌ 不正解… 正解は「" + "アイウエ"[q.answer] + "」") + "</b><br>" +
+    esc(q.explanation) + "<br><span class='meta'>📖 解説で復習：<a href='" + learnLink(q) + "'>" + esc(q.chapter) + " ― " + esc(q.ref) + "</a></span>";
+  $("qScore").textContent = session.score;
+  $("qAnswered").textContent = session.answered;
+  $("qBar").style.width = ((session.idx + 1) / session.list.length * 100) + "%";
+  $("nextBtn").textContent = (session.idx + 1 >= session.list.length) ? "結果を見る" : "次の問題へ";
+  $("nextBtn").classList.remove("hidden");
+}
+
+function finishQuiz() {
+  $("quizCard").classList.add("hidden");
+  $("resultCard").classList.remove("hidden");
+  $("statsCard").classList.remove("hidden");
+  const pct = session.answered ? Math.round(session.score / session.answered * 100) : 0;
+  $("rScore").textContent = session.score + " / " + session.answered + " 問（" + pct + "%）";
+  $("rMsg").textContent = pct >= 80 ? "好調です。この調子で範囲を広げましょう。" : pct >= 60 ? "合格ライン（60%）相当。間違えた分野を解説で固めましょう。" : "まずは間違えた分野の解説を図から読み直すのが近道です。";
+  if (session.wrong.length) {
+    $("rWrong").innerHTML = "<h3>今回間違えた問題（" + session.wrong.length + "問）</h3>" + session.wrong.map(q =>
+      "<p>・[" + esc(q.chapter) + "] " + esc(q.stem.slice(0, 60)) + "…　<a href='" + learnLink(q) + "'>解説：" + esc(q.ref) + "</a></p>").join("");
+  } else {
+    $("rWrong").innerHTML = "<p>🎉 今回は間違えた問題がありません。</p>";
+  }
+  renderStats("rStats", "rNext");
+  session = null;
+}
+
+$("startBtn").onclick = () => {
+  const ch = $("chapterSel").value;
+  let pool = ch === "all" ? BANK : BANK.filter(q => q.chapter === ch);
+  pool = shuffle(pool);
+  const n = parseInt($("countSel").value, 10);
+  if (n > 0) pool = pool.slice(0, n);
+  session = null; startQuiz(pool);
+  session.fromWrong = false;
+};
+$("wrongBtn").onclick = () => {
+  const ids = loadWrong();
+  const pool = shuffle(BANK.filter(q => ids.includes(q.id)));
+  startQuiz(pool);
+  if (session) session.fromWrong = true;
+};
+$("nextBtn").onclick = () => {
+  session.idx++;
+  if (session.idx >= session.list.length) finishQuiz(); else showQuestion();
+};
+$("quitBtn").onclick = () => { if (session) finishQuiz(); };
+$("againBtn").onclick = () => {
+  $("resultCard").classList.add("hidden");
+  $("setupCard").classList.remove("hidden");
+  renderStats("sStats", "sNext");
+};
+$("resetBtn").onclick = () => {
+  if (confirm("この端末に保存された解答履歴と間違えた問題を全て消します。よろしいですか？")) {
+    localStorage.removeItem(LS_STATS); localStorage.removeItem(LS_WRONG);
+    renderStats("sStats", "sNext");
+  }
+};
+
+// 初期化
+$("chapterSel").innerHTML = "<option value='all'>全分野（科目A＋B）</option>" + CHAPTERS.map(ch => {
+  const n = BANK.filter(q => q.chapter === ch).length;
+  return "<option value='" + esc(ch) + "'>" + esc(ch) + "（" + n + "問）</option>";
+}).join("");
+renderStats("sStats", "sNext");
+</script>
+</body>
+</html>
