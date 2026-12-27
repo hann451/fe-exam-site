@@ -58,6 +58,10 @@ section[id], .card, .warn{scroll-margin-top:var(--sticky-offset, 120px)}
 .unit-cover-notice.is-info{background:var(--teal-soft);border-left-color:var(--teal)}
 .unit-cover-notice .notice-note{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:4px;line-height:1.5}
 .spot-block{margin:10px 0;border-radius:10px;max-width:100%;overflow-x:auto}
+.anim-spot-action{margin-top:8px}
+.anim-spot-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
+.anim-spot-btn:hover{background:var(--navy2)}
+@media (prefers-color-scheme: dark){.anim-spot-btn{color:#0d1622}}
 @media(max-width:560px){
   td{overflow-wrap:anywhere}
   tr td:first-child{white-space:normal}
@@ -351,7 +355,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 </figure>
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 
-<div class="spot-block" data-spot="r-complexity">
+<div class="spot-block" data-spot="r-complexity" data-anim="bubble-sort">
 <table>
 <tr><th style="width:32%">探索の計算量</th><th>ポイント</th></tr>
 <tr data-spot="r-linear-search"><td>線形探索 O(n)</td><td>先頭から順に探す。平均 n/2 回の比較</td></tr>
@@ -756,7 +760,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-b-0105" class="unit-anchor" data-cover="full"></span>
 <h3>⑤ 探索・整列アルゴリズムの応用</h3>
 <p class="onesum">二分探索（middle±1）と定番整列アルゴリズムの骨格です。</p>
-<details class="acc"><summary>くわしく読む（探索・整列の要点）</summary><div class="spot-block" data-spot="r-subb-search-sort"><table>
+<details class="acc"><summary>くわしく読む（探索・整列の要点）</summary><div class="spot-block" data-spot="r-subb-search-sort" data-anim="bubble-sort"><table>
 <tr><td>二分探索</td><td>整列済み配列の中央 <code>middle</code> と比較し、範囲を <code>middle + 1</code>／<code>middle - 1</code> で絞り込む</td></tr>
 <tr><td>終了条件</td><td><code>low &lt;= high</code> の間だけ繰り返し、見つからない場合の返却値も確認する</td></tr>
 <tr><td>整列の比較</td><td>交換・選択・挿入・マージ・クイックなど、1パス後の配列の変化をトレースで追う</td></tr>
@@ -940,6 +944,7 @@ QUIZ.forEach(function(item,qi){
 <div class="landing-bar-in">
 <div class="landing-bar-label" id="landingBarLabel"></div>
 <div class="landing-bar-actions">
+<a class="landing-bar-btn" id="landingAnimBtn" hidden style="text-decoration:none">▶ 動きで見る</a>
 <button type="button" class="landing-bar-btn is-primary" id="landingJumpBtn">答えへ戻る</button>
 <button type="button" class="landing-bar-btn" id="landingQuizBtn" hidden>↩ クイズに戻る</button>
 <button type="button" class="landing-bar-btn is-close" id="landingCloseBtn" aria-label="ハイライトを閉じる">×</button>
@@ -949,6 +954,7 @@ QUIZ.forEach(function(item,qi){
 
 <script src="unit-map.js"></script>
 <script src="ref-map.js"></script>
+<script src="anim-map.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1125,7 +1131,9 @@ QUIZ.forEach(function(item,qi){
   function resolveLanding(rawId){
     if(!rawId)return null;
     var params=new URLSearchParams(location.search);
-    var fromQuiz=params.get('from')==='quiz';
+    var fromParam=params.get('from')||'';
+    var fromQuiz=fromParam==='quiz';
+    var fromAnim=fromParam==='anim';
     var qId=params.get('q')||initQId||'';
 
     if(/^r-/.test(rawId)){
@@ -1148,7 +1156,7 @@ QUIZ.forEach(function(item,qi){
       }
       if(!spot&&!card&&!section)return null;
       return {
-        source:'quiz',
+        source:fromAnim?'anim':'quiz',
         key:rawId,
         spot:spot,
         card:card,
@@ -1171,7 +1179,7 @@ QUIZ.forEach(function(item,qi){
       var cardEl=(spotEl&&spotEl.closest('.card, .warn'))||(target&&target.closest('.card, .warn'))||null;
       var secEl=(spotEl&&spotEl.closest('section'))||(target&&(target.tagName==='SECTION'?target:target.closest('section')))||(mapEntry?document.getElementById(mapEntry.anchor):null);
       return {
-        source:fromQuiz?'quiz':'note',
+        source:fromAnim?'anim':(fromQuiz?'quiz':'note'),
         key:rawId,
         spot:spotEl,
         card:cardEl,
@@ -1226,18 +1234,20 @@ QUIZ.forEach(function(item,qi){
     // 3. Strong spot highlight
     if(landing.spot){
       landing.spot.classList.add('is-answer-spot','is-spot-pulse');
-      if(landing.source==='note'){
+      if(landing.source==='note'||landing.source==='anim'){
         landing.spot.classList.add('is-unit-spot');
       }
     }
 
     // 4. Card-top / section-top notice
     var notice=document.createElement('div');
-    var isInfo=(landing.source==='quiz')?(landing.cover==='exact'):(landing.cover==='full');
+    var isInfo=(landing.source==='quiz')?(landing.cover==='exact'):(landing.source==='anim'?true:(landing.cover==='full'));
     notice.className='unit-cover-notice'+(isInfo?' is-info':'');
     notice.setAttribute('role','status');
     var chName=shortChapterLabel(landing.section?landing.section.id:'',landing.unitId);
-    if(landing.source==='quiz'){
+    if(landing.source==='anim'){
+      notice.textContent='▶ アニメ解説「'+landing.label+'」の該当箇所です';
+    }else if(landing.source==='quiz'){
       if(landing.cover==='exact'){
         notice.textContent='📍 クイズ「'+landing.label+'」の答えはここです（黄色の部分）';
       }else if(landing.cover==='near'){
@@ -1273,11 +1283,30 @@ QUIZ.forEach(function(item,qi){
     var barLabel=document.getElementById('landingBarLabel');
     var jumpBtn=document.getElementById('landingJumpBtn');
     var quizBtn=document.getElementById('landingQuizBtn');
+    var animBtn=document.getElementById('landingAnimBtn');
     if(bar&&barLabel&&jumpBtn&&quizBtn){
       barLabel.textContent='📍'+landing.label;
       barLabel.title=landing.label;
       jumpBtn.textContent=(landing.source==='quiz')?'答えへ戻る':'ポイントへ戻る';
       quizBtn.hidden=(landing.source!=='quiz');
+      if(animBtn){
+        var animSlug=null;
+        if(landing.spot&&landing.spot.getAttribute('data-anim')){
+          animSlug=landing.spot.getAttribute('data-anim');
+        }else if(typeof ANIM_BY_REF!=='undefined'&&ANIM_BY_REF[landing.key]&&ANIM_BY_REF[landing.key].length){
+          animSlug=ANIM_BY_REF[landing.key][0];
+        }else if(landing.unitId&&typeof ANIM_BY_UNIT!=='undefined'&&ANIM_BY_UNIT[landing.unitId]&&ANIM_BY_UNIT[landing.unitId].length){
+          animSlug=ANIM_BY_UNIT[landing.unitId][0];
+        }
+        var animEntry=(animSlug&&typeof ANIM_MAP!=='undefined'&&ANIM_MAP[animSlug]&&ANIM_MAP[animSlug].status==='published')?ANIM_MAP[animSlug]:null;
+        if(animEntry){
+          var spotArg=landing.key&&/^r-/.test(landing.key)?('&spot='+encodeURIComponent(landing.key)):(landing.unitId?('&unit='+encodeURIComponent(landing.unitId)):'');
+          animBtn.href=animEntry.href+'?from=learn'+spotArg;
+          animBtn.hidden=false;
+        }else{
+          animBtn.hidden=true;
+        }
+      }
       bar.hidden=false;
       document.body.classList.add('has-landing-bar');
       updateLandingBarHeight();
@@ -1355,6 +1384,24 @@ QUIZ.forEach(function(item,qi){
   if(closeBtn){
     closeBtn.addEventListener('click',function(){
       clearLanding(false);
+    });
+  }
+
+  // Inject inline "▶ 動きで見る" buttons on [data-anim] elements
+  if(typeof ANIM_MAP!=='undefined'){
+    document.querySelectorAll('[data-anim]').forEach(function(el){
+      var slug=el.getAttribute('data-anim');
+      var entry=slug&&ANIM_MAP[slug];
+      if(!entry||entry.status!=='published')return;
+      var spotAttr=(el.getAttribute('data-spot')||'').trim().split(/\s+/)[0]||'';
+      var wrap=document.createElement('div');
+      wrap.className='anim-spot-action';
+      var a=document.createElement('a');
+      a.className='anim-spot-btn';
+      a.href=entry.href+'?from=learn'+(spotAttr?'&spot='+encodeURIComponent(spotAttr):'');
+      a.textContent='▶ 動きで見る：'+entry.title;
+      wrap.appendChild(a);
+      el.appendChild(wrap);
     });
   }
 
