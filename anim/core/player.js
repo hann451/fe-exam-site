@@ -1,15 +1,55 @@
 /**
  * FE学習サイト — 動きで分かるアニメーション解説 共通再生エンジン
- * シーン定義（steps を事前計算する純関数）を受け取り、再生・ステップ送り・速度変更・
- * 擬似言語行ハイライト・変数表・?step=N・キーボード操作・クイズ/解説との往復を一元管理します。
+ * P0-1〜P0-9 対応（bars / cells / trace / containers / tree、動的凡例・カウンタ、
+ * 非配列入力、think 一時停止、focus ジャンプ、trace レイアウト、後方互換 bubble-sort）
  */
 import { createBarsRenderer } from '../renderers/render-bars.js';
 
 const SPEEDS = [0.5, 1, 2];
-const BASE_INTERVAL_MS = 950;
+const DEFAULT_BASE_INTERVAL_MS = 950;
 
-function getRendererFactory(name) {
-  if (name === 'bars') return createBarsRenderer;
+const DEFAULT_LEGEND = [
+  { swatch: 'compare', glyph: '比', label: '比較中' },
+  { swatch: 'swap', glyph: '⇄', label: '交換' },
+  { swatch: 'sorted', glyph: '✓', label: '確定済み' },
+];
+
+const DEFAULT_COUNTERS = [
+  { key: 'pass', label: 'パス' },
+  { key: 'comparisons', label: '比較回数' },
+  { key: 'swaps', label: '交換回数' },
+];
+
+const RENDERERS = {
+  bars: createBarsRenderer,
+};
+
+export function registerRenderer(name, factory) {
+  RENDERERS[name] = factory;
+}
+
+async function resolveRendererFactory(name) {
+  if (RENDERERS[name]) return RENDERERS[name];
+  if (name === 'cells') {
+    const mod = await import('../renderers/render-cells.js');
+    RENDERERS.cells = mod.createCellsRenderer;
+    return RENDERERS.cells;
+  }
+  if (name === 'trace') {
+    const mod = await import('../renderers/render-trace.js');
+    RENDERERS.trace = mod.createTraceRenderer;
+    return RENDERERS.trace;
+  }
+  if (name === 'containers') {
+    const mod = await import('../renderers/render-containers.js');
+    RENDERERS.containers = mod.createContainersRenderer;
+    return RENDERERS.containers;
+  }
+  if (name === 'tree') {
+    const mod = await import('../renderers/render-tree.js');
+    RENDERERS.tree = mod.createTreeRenderer;
+    return RENDERERS.tree;
+  }
   throw new Error(`Unknown renderer: ${name}`);
 }
 
@@ -27,38 +67,96 @@ function escapeHtml(str) {
   }[c]));
 }
 
-export function mountPlayer(rootEl, scene) {
+function defaultCloneInput(input) {
+  if (typeof input === 'string' || typeof input === 'number' || input == null) return input;
+  if (typeof globalThis.structuredClone === 'function') return globalThis.structuredClone(input);
+  return JSON.parse(JSON.stringify(input));
+}
+
+function defaultFormatInput(input) {
+  if (Array.isArray(input)) return input.join(', ');
+  if (typeof input === 'string') return input;
+  return JSON.stringify(input);
+}
+
+function safeBackUrl(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  try {
+    const u = new URL(raw, location.href);
+    if (u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'file:') {
+      return u.href;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+export async function mountPlayer(rootEl, scene) {
   const params = new URLSearchParams(location.search);
   const from = params.get('from') || '';
   const qId = params.get('q') || '';
   const spotParam = params.get('spot') || '';
   const unitParam = params.get('unit') || '';
+  const backParam = safeBackUrl(params.get('back') || '');
   const caseParam = params.get('case') || (qId ? `q${qId}` : '');
   const inputParam = params.get('input') || '';
   const stepParam = params.get('step');
   const modeParam = params.get('mode') || '';
 
+  const cloneInput = (inp) =>
+    typeof scene.cloneInput === 'function' ? scene.cloneInput(inp) : defaultCloneInput(inp);
+  const formatInput = (inp, mode) =>
+    typeof scene.formatInput === 'function' ? scene.formatInput(inp, mode) : defaultFormatInput(inp);
+  const allowCustomFor = (mode) =>
+    typeof scene.allowCustom === 'function'
+      ? Boolean(scene.allowCustom(mode))
+      : scene.allowCustom !== false;
+  const placeholderFor = (mode) =>
+    typeof scene.inputPlaceholder === 'function'
+      ? scene.inputPlaceholder(mode)
+      : scene.inputPlaceholder || '例: 5, 3, 8, 1, 4';
+  const rendererNameFor = (mode) =>
+    typeof scene.renderer === 'function' ? scene.renderer(mode) : scene.renderer || 'bars';
+  const legendFor = (mode) => {
+    const raw = typeof scene.legend === 'function' ? scene.legend(mode) : scene.legend;
+    return Array.isArray(raw) && raw.length > 0 ? raw : DEFAULT_LEGEND;
+  };
+  const countersFor = (mode) => {
+    const raw = typeof scene.counters === 'function' ? scene.counters(mode) : scene.counters;
+    return (Array.isArray(raw) && raw.length > 0 ? raw : DEFAULT_COUNTERS).slice(0, 3);
+  };
+  const presetsFor = (mode) =>
+    (scene.presets || []).filter((p) => !Array.isArray(p.modes) || p.modes.includes(mode));
+
   const modes = Array.isArray(scene.modes) && scene.modes.length > 0
     ? scene.modes
     : [{ id: 'basic', label: '基本' }];
 
+  const caseEntry = caseParam && scene.cases?.[caseParam] ? scene.cases[caseParam] : null;
   let activeMode = modes.some((m) => m.id === modeParam)
     ? modeParam
-    : (caseParam && scene.cases?.[caseParam]?.mode) || modes[0].id;
+    : caseEntry?.mode && modes.some((m) => m.id === caseEntry.mode)
+      ? caseEntry.mode
+      : modes[0].id;
 
-  let currentInput = scene.presets[0].input.slice();
-  let activePresetId = scene.presets[0].id;
+  const initialPresets = presetsFor(activeMode);
+  const fallbackPreset = initialPresets[0] || scene.presets[0];
+  let currentInput = cloneInput(fallbackPreset.input);
+  let activePresetId = fallbackPreset.id;
 
   if (inputParam) {
-    const parsed = scene.validate(inputParam);
+    const parsed = scene.validate(inputParam, activeMode);
     if (parsed.ok) {
-      currentInput = parsed.value;
+      currentInput = cloneInput(parsed.value);
       activePresetId = 'custom';
     }
-  } else if (caseParam && scene.cases?.[caseParam]?.input) {
-    currentInput = scene.cases[caseParam].input.slice();
-    const matchedPreset = scene.presets.find(
-      (p) => JSON.stringify(p.input) === JSON.stringify(currentInput)
+  } else if (caseEntry && caseEntry.input !== undefined) {
+    const validated = scene.validate(caseEntry.input, activeMode);
+    currentInput = validated.ok ? cloneInput(validated.value) : cloneInput(caseEntry.input);
+    const matchedPreset = presetsFor(activeMode).find(
+      (p) => JSON.stringify(p.input) === JSON.stringify(caseEntry.input) ||
+        JSON.stringify(p.input) === JSON.stringify(currentInput)
     );
     activePresetId = matchedPreset ? matchedPreset.id : 'custom';
   }
@@ -74,6 +172,13 @@ export function mountPlayer(rootEl, scene) {
 
   let speedIdx = 1; // 1x
   let timer = null;
+  let prevVarsSnapshot = null;
+
+  const baseIntervalMs =
+    typeof scene.baseIntervalMs === 'number' && scene.baseIntervalMs > 0
+      ? scene.baseIntervalMs
+      : DEFAULT_BASE_INTERVAL_MS;
+  const isTraceLayout = scene.layout === 'trace';
 
   // Resolve back-link & exit-link URLs
   const primaryRef = spotParam || scene.refKeys?.[0] || '';
@@ -82,15 +187,29 @@ export function mountPlayer(rootEl, scene) {
     ? `../learn.html?from=anim#${encodeURIComponent(primaryRef)}`
     : `../learn.html?from=anim#${encodeURIComponent(primaryUnit)}`;
   const quizExitHref = primaryUnit
-    ? `../quiz.html?unit=${encodeURIComponent(primaryUnit)}`
-    : '../quiz.html';
+    ? `../quiz.html?unit=${encodeURIComponent(primaryUnit)}&from=anim`
+    : '../quiz.html?from=anim';
+  const quiz1Href = primaryUnit
+    ? `../quiz.html?unit=${encodeURIComponent(primaryUnit)}&n=1&from=anim`
+    : '../quiz.html?n=1&from=anim';
 
   let backLabel = '← 一覧へ';
   let backHandler = () => {
     location.href = 'index.html';
   };
 
-  if (from === 'quiz') {
+  if (from === 'note') {
+    backLabel = '← つづくノートに戻る';
+    backHandler = () => {
+      if (backParam) {
+        location.href = backParam;
+      } else if (history.length > 1) {
+        history.back();
+      } else {
+        location.href = 'index.html';
+      }
+    };
+  } else if (from === 'quiz') {
     backLabel = '← クイズに戻る';
     backHandler = () => {
       const cameFromQuizRef = /quiz\.html(?:[?#]|$)/i.test(document.referrer || '');
@@ -114,6 +233,64 @@ export function mountPlayer(rootEl, scene) {
     };
   }
 
+  const focusTag =
+    from === 'quiz' && qId && caseEntry?.focus ? String(caseEntry.focus) : '';
+
+  const noteLinkHtml = scene.noteLink
+    ? `<a class="anim-note-link" href="${escapeHtml(
+        scene.noteLink.href + (location.search || '')
+      )}">${escapeHtml(scene.noteLink.label)}</a>`
+    : '';
+
+  const configInnerHtml = `
+    <div class="anim-config-row" id="animPresetRow"></div>
+    <form class="anim-custom-form" id="animCustomForm" ${activePresetId === 'custom' && allowCustomFor(activeMode) ? '' : 'hidden'}>
+      <input type="text" class="anim-custom-input" id="animCustomInput" value="${escapeHtml(
+        formatInput(currentInput, activeMode)
+      )}" placeholder="${escapeHtml(placeholderFor(activeMode))}" aria-label="入力値を変更">
+      <button type="submit" class="anim-chip">適用</button>
+    </form>
+    <p class="anim-custom-err" id="animCustomErr" role="alert" hidden></p>
+    ${
+      modes.length > 1
+        ? `<div class="anim-config-row" id="animModeRow" role="group" aria-label="動作モード">
+            ${modes
+              .map(
+                (m) =>
+                  `<button type="button" class="anim-chip" data-mode="${escapeHtml(m.id)}" aria-pressed="${
+                    activeMode === m.id ? 'true' : 'false'
+                  }">${escapeHtml(m.label)}</button>`
+              )
+              .join('')}
+          </div>`
+        : ''
+    }
+  `;
+
+  const configSectionHtml = isTraceLayout
+    ? `<section class="anim-config" aria-label="入力とモードの選択">
+         <details class="anim-config-details" id="animConfigDetails">
+           <summary>題材・モードを変える</summary>
+           <div class="anim-config-inner">${configInnerHtml}</div>
+         </details>
+       </section>`
+    : `<section class="anim-config" aria-label="入力とモードの選択">${configInnerHtml}</section>`;
+
+  const traceHtml = `
+    <details class="anim-trace ${isTraceLayout ? 'is-trace-layout' : ''}" id="animTrace" open>
+      <summary>${isTraceLayout ? '擬似言語（実行行を強調）' : '擬似言語と変数表（実行行を強調）'}</summary>
+      <div class="anim-trace-body">
+        <div class="anim-code" id="animCode" aria-label="擬似言語"></div>
+        <table class="anim-vars" aria-label="変数の値">
+          <thead><tr><th>変数</th><th>いまの値</th></tr></thead>
+          <tbody id="animVarsBody"></tbody>
+        </table>
+      </div>
+    </details>
+  `;
+
+  const countersHtml = `<section class="anim-counters" id="animCounters" aria-label="回数カウンタ"></section>`;
+
   rootEl.innerHTML = `
     <header class="anim-topbar">
       <div class="anim-topbar-left">
@@ -129,83 +306,40 @@ export function mountPlayer(rootEl, scene) {
       <div class="anim-head">
         <div class="anim-head-meta">
           ${(scene.unitIds || []).map((uid) => `<span class="anim-pill">${escapeHtml(uid)}</span>`).join('')}
-          ${qId ? `<span class="anim-pill">問${escapeHtml(qId)}の数列</span>` : ''}
+          ${qId ? `<span class="anim-pill">問${escapeHtml(qId)}の例</span>` : ''}
         </div>
         <h1>${escapeHtml(scene.title)}</h1>
         <p class="anim-summary">${escapeHtml(scene.summary)}</p>
       </div>
 
-      <section class="anim-config" aria-label="入力とモードの選択">
-        <div class="anim-config-row" id="animPresetRow">
-          ${scene.presets
-            .map(
-              (p) =>
-                `<button type="button" class="anim-chip" data-preset="${escapeHtml(p.id)}" aria-pressed="${
-                  activePresetId === p.id ? 'true' : 'false'
-                }">${escapeHtml(p.label)}</button>`
-            )
-            .join('')}
-          <button type="button" class="anim-chip" id="animRandomBtn">ランダム</button>
-          <button type="button" class="anim-chip" id="animCustomToggle" aria-pressed="${
-            activePresetId === 'custom' ? 'true' : 'false'
-          }">自分で入力</button>
-        </div>
-        <form class="anim-custom-form" id="animCustomForm" ${activePresetId === 'custom' ? '' : 'hidden'}>
-          <input type="text" class="anim-custom-input" id="animCustomInput" value="${escapeHtml(
-            currentInput.join(', ')
-          )}" placeholder="例: 5, 3, 8, 1, 4" aria-label="数列をカンマ区切りで入力" inputmode="numeric">
-          <button type="submit" class="anim-chip">適用</button>
-        </form>
-        <p class="anim-custom-err" id="animCustomErr" role="alert" hidden></p>
-        ${
-          modes.length > 1
-            ? `<div class="anim-config-row" id="animModeRow" role="group" aria-label="動作モード">
-                ${modes
-                  .map(
-                    (m) =>
-                      `<button type="button" class="anim-chip" data-mode="${escapeHtml(m.id)}" aria-pressed="${
-                        activeMode === m.id ? 'true' : 'false'
-                      }">${escapeHtml(m.label)}</button>`
-                  )
-                  .join('')}
-              </div>`
-            : ''
-        }
-      </section>
+      <div class="anim-focus-bar" id="animFocusBar" ${focusTag ? '' : 'hidden'}>
+        <button type="button" class="anim-focus-chip" id="animFocusBtn">▶ 問${escapeHtml(qId)}の答えの場面へ</button>
+      </div>
+
+      ${configSectionHtml}
+      ${noteLinkHtml}
 
       <section class="anim-stage-card" aria-label="アニメーション舞台">
         <div class="anim-stage" id="animStage"></div>
-        <div class="anim-legend" aria-hidden="true">
-          <span class="anim-legend-item"><span class="anim-swatch anim-swatch--compare"></span>比較中（比）</span>
-          <span class="anim-legend-item"><span class="anim-swatch anim-swatch--swap"></span>交換（⇄）</span>
-          <span class="anim-legend-item"><span class="anim-swatch anim-swatch--sorted"></span>確定済み（✓）</span>
-        </div>
+        <div class="anim-legend" id="animLegend" aria-hidden="true"></div>
       </section>
 
-      <div class="anim-caption" id="animCaption" role="status" aria-live="polite"></div>
-
-      <section class="anim-counters" aria-label="回数カウンタ">
-        <div class="anim-counter"><span class="anim-counter-label">パス</span><span class="anim-counter-val" id="cntPass">0</span></div>
-        <div class="anim-counter"><span class="anim-counter-label">比較回数</span><span class="anim-counter-val" id="cntCmp">0</span></div>
-        <div class="anim-counter"><span class="anim-counter-label">交換回数</span><span class="anim-counter-val" id="cntSwp">0</span></div>
-        <div class="anim-counter"><span class="anim-counter-label">ステップ</span><span class="anim-counter-val" id="cntStep">0/0</span></div>
-      </section>
-
-      <details class="anim-trace" id="animTrace" open>
-        <summary>擬似言語と変数表（実行行を強調）</summary>
-        <div class="anim-trace-body">
-          <div class="anim-code" id="animCode" aria-label="擬似言語"></div>
-          <table class="anim-vars" aria-label="変数の値">
-            <thead><tr><th>変数</th><th>いまの値</th></tr></thead>
-            <tbody id="animVarsBody"></tbody>
-          </table>
+      <div class="anim-caption" id="animCaption" role="status" aria-live="polite">
+        <div class="anim-caption-text" id="animCaptionText"></div>
+        <div class="anim-think" id="animThink" hidden></div>
+        <a class="anim-step-link" id="animStepLink" hidden></a>
+        <div class="anim-done-bar" id="animDoneBar" hidden>
+          <a class="is-primary" href="${escapeHtml(quiz1Href)}">確認 1問 ›</a>
+          <button type="button" id="animDoneBackBtn">戻る</button>
         </div>
-      </details>
+      </div>
+
+      ${isTraceLayout ? traceHtml + countersHtml : countersHtml + traceHtml}
 
       <div class="anim-exits">
         <a class="anim-exit-link" href="${escapeHtml(learnExitHref)}">解説の該当箇所を見る</a>
         <a class="anim-exit-link" href="${escapeHtml(quizExitHref)}">この単元のクイズを解く</a>
-        <a class="anim-exit-link" href="index.html">55単元の視覚資料一覧</a>
+        <a class="anim-exit-link" href="index.html">視覚資料の一覧</a>
       </div>
       <p class="anim-shortcut-hint">キーボード操作：← / → で1ステップ移動、Space で再生・一時停止</p>
     </main>
@@ -228,11 +362,14 @@ export function mountPlayer(rootEl, scene) {
   `;
 
   const stageEl = rootEl.querySelector('#animStage');
+  const legendEl = rootEl.querySelector('#animLegend');
   const captionEl = rootEl.querySelector('#animCaption');
-  const cntPass = rootEl.querySelector('#cntPass');
-  const cntCmp = rootEl.querySelector('#cntCmp');
-  const cntSwp = rootEl.querySelector('#cntSwp');
-  const cntStep = rootEl.querySelector('#cntStep');
+  const captionTextEl = rootEl.querySelector('#animCaptionText');
+  const thinkEl = rootEl.querySelector('#animThink');
+  const stepLinkEl = rootEl.querySelector('#animStepLink');
+  const doneBarEl = rootEl.querySelector('#animDoneBar');
+  const doneBackBtn = rootEl.querySelector('#animDoneBackBtn');
+  const countersEl = rootEl.querySelector('#animCounters');
   const codeEl = rootEl.querySelector('#animCode');
   const varsBody = rootEl.querySelector('#animVarsBody');
   const scrubber = rootEl.querySelector('#animScrubber');
@@ -242,25 +379,117 @@ export function mountPlayer(rootEl, scene) {
   const btnPlay = rootEl.querySelector('#btnPlay');
   const btnNext = rootEl.querySelector('#btnNext');
   const btnSpeed = rootEl.querySelector('#btnSpeed');
+  const presetRow = rootEl.querySelector('#animPresetRow');
   const customForm = rootEl.querySelector('#animCustomForm');
   const customInput = rootEl.querySelector('#animCustomInput');
   const customErr = rootEl.querySelector('#animCustomErr');
-  const customToggle = rootEl.querySelector('#animCustomToggle');
+  const focusBtn = rootEl.querySelector('#animFocusBtn');
 
   rootEl.querySelector('#animBackBtn').addEventListener('click', backHandler);
+  doneBackBtn.addEventListener('click', backHandler);
 
-  const renderer = getRendererFactory(scene.renderer)(stageEl);
+  let currentRendererName = rendererNameFor(activeMode);
+  let renderer = (await resolveRendererFactory(currentRendererName))(stageEl);
+
+  async function ensureRenderer(mode) {
+    const wanted = rendererNameFor(mode);
+    if (wanted !== currentRendererName) {
+      if (typeof renderer?.destroy === 'function') renderer.destroy();
+      currentRendererName = wanted;
+      renderer = (await resolveRendererFactory(wanted))(stageEl);
+    }
+  }
+
+  function renderPresetButtons() {
+    const list = presetsFor(activeMode);
+    const canCustom = allowCustomFor(activeMode);
+    const hasRandom = typeof scene.randomInput === 'function';
+    presetRow.innerHTML =
+      list
+        .map(
+          (p) =>
+            `<button type="button" class="anim-chip" data-preset="${escapeHtml(p.id)}" aria-pressed="${
+              activePresetId === p.id ? 'true' : 'false'
+            }">${escapeHtml(p.label)}</button>`
+        )
+        .join('') +
+      (hasRandom ? `<button type="button" class="anim-chip" id="animRandomBtn">ランダム</button>` : '') +
+      (canCustom
+        ? `<button type="button" class="anim-chip" id="animCustomToggle" aria-pressed="${
+            activePresetId === 'custom' ? 'true' : 'false'
+          }">自分で入力</button>`
+        : '');
+
+    customInput.placeholder = placeholderFor(activeMode);
+    if (!canCustom) customForm.hidden = true;
+
+    presetRow.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = presetsFor(activeMode).find((item) => item.id === btn.dataset.preset);
+        if (!p) return;
+        customForm.hidden = true;
+        reloadScene(p.input, activeMode, p.id);
+      });
+    });
+
+    const randomBtn = presetRow.querySelector('#animRandomBtn');
+    if (randomBtn) {
+      randomBtn.addEventListener('click', () => {
+        customForm.hidden = true;
+        reloadScene(scene.randomInput(activeMode), activeMode, 'random');
+      });
+    }
+
+    const customToggle = presetRow.querySelector('#animCustomToggle');
+    if (customToggle) {
+      customToggle.addEventListener('click', () => {
+        customForm.hidden = !customForm.hidden;
+        if (!customForm.hidden) {
+          customInput.focus();
+        }
+      });
+    }
+  }
+
+  function renderLegend() {
+    const items = legendFor(activeMode);
+    legendEl.innerHTML = items
+      .map((it) => {
+        const glyph = it.glyph ? `（${escapeHtml(it.glyph)}）` : '';
+        return `<span class="anim-legend-item"><span class="anim-swatch anim-swatch--${escapeHtml(
+          it.swatch
+        )}"></span>${escapeHtml(it.label)}${glyph}</span>`;
+      })
+      .join('');
+  }
 
   function renderCodeList() {
-    const lines = scene.getCode ? scene.getCode(activeMode) : scene.code || [];
+    const lines = scene.getCode ? scene.getCode(activeMode, currentInput) : scene.code || [];
     codeEl.innerHTML = lines
       .map(
         (txt, i) =>
-          `<div class="anim-code-line" data-line="${i + 1}"><span class="anim-code-ln">${
+          `<div class="anim-code-line" data-line="${i + 1}"><span class="anim-code-ptr" aria-hidden="true"></span><span class="anim-code-ln">${
             i + 1
           }</span><span>${escapeHtml(txt)}</span></div>`
       )
       .join('');
+  }
+
+  function renderCountersDom(step, lastIdx) {
+    const defs = countersFor(activeMode);
+    countersEl.dataset.cols = String(defs.length + 1);
+    countersEl.innerHTML =
+      defs
+        .map(
+          (c) =>
+            `<div class="anim-counter"><span class="anim-counter-label">${escapeHtml(
+              c.label
+            )}</span><span class="anim-counter-val">${escapeHtml(
+              step.counters?.[c.key] ?? 0
+            )}</span></div>`
+        )
+        .join('') +
+      `<div class="anim-counter"><span class="anim-counter-label">ステップ</span><span class="anim-counter-val">${stepIdx}/${lastIdx}</span></div>`;
   }
 
   function stopPlay() {
@@ -272,19 +501,42 @@ export function mountPlayer(rootEl, scene) {
     btnPlay.setAttribute('aria-label', '再生');
   }
 
-  function renderStep() {
+  function renderStep({ fromAutoPlay = false } = {}) {
     const step = steps[stepIdx];
     const lastIdx = steps.length - 1;
-    renderer.render(step, { reducedMotion: prefersReducedMotion() });
+    renderer.render(step, { reducedMotion: prefersReducedMotion(), mode: activeMode });
 
-    captionEl.textContent = step.say;
-    captionEl.classList.toggle('is-swap', step.kind === 'swap');
-    captionEl.classList.toggle('is-done', step.kind === 'done');
+    captionTextEl.textContent = step.say || '';
+    const tone = step.tone;
+    const isSwap = tone ? tone === 'change' : step.kind === 'swap';
+    const isDone = tone ? tone === 'done' : step.kind === 'done';
+    const isWarn = tone === 'warn' || step.kind === 'warn';
+    captionEl.classList.toggle('is-swap', isSwap);
+    captionEl.classList.toggle('is-done', isDone);
+    captionEl.classList.toggle('is-warn', isWarn);
 
-    cntPass.textContent = String(step.counters?.pass ?? 0);
-    cntCmp.textContent = String(step.counters?.comparisons ?? 0);
-    cntSwp.textContent = String(step.counters?.swaps ?? 0);
-    cntStep.textContent = `${stepIdx}/${lastIdx}`;
+    if (step.think) {
+      thinkEl.textContent = `考える：${step.think}　→ 考えたら［進む］`;
+      thinkEl.hidden = false;
+      if (fromAutoPlay) {
+        stopPlay();
+      }
+    } else {
+      thinkEl.hidden = true;
+      thinkEl.textContent = '';
+    }
+
+    if (step.exitLink && step.exitLink.href && step.exitLink.label) {
+      stepLinkEl.href = step.exitLink.href;
+      stepLinkEl.textContent = step.exitLink.label;
+      stepLinkEl.hidden = false;
+    } else {
+      stepLinkEl.hidden = true;
+    }
+
+    doneBarEl.hidden = stepIdx !== lastIdx;
+
+    renderCountersDom(step, lastIdx);
 
     scrubber.max = String(lastIdx);
     scrubber.value = String(stepIdx);
@@ -294,36 +546,44 @@ export function mountPlayer(rootEl, scene) {
     btnPrev.disabled = stepIdx <= 0;
     btnNext.disabled = stepIdx >= lastIdx;
 
-    // Highlight active pseudo-code line
+    // Highlight active pseudo-code line with ▶ cue
     codeEl.querySelectorAll('.anim-code-line').forEach((lineEl) => {
       const ln = Number(lineEl.dataset.line);
-      lineEl.classList.toggle('is-active', ln === step.line);
+      const active = ln === step.line;
+      lineEl.classList.toggle('is-active', active);
+      const ptr = lineEl.querySelector('.anim-code-ptr');
+      if (ptr) ptr.textContent = active ? '▶' : '';
     });
 
-    // Update variable table
+    // Update variable table with change markers
     const vars = step.vars || {};
+    const prevVars = stepIdx > 0 ? steps[stepIdx - 1]?.vars || null : null;
     varsBody.innerHTML = Object.entries(vars)
-      .map(
-        ([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`
-      )
+      .map(([k, v]) => {
+        const valStr = String(v);
+        const changed = prevVars && Object.prototype.hasOwnProperty.call(prevVars, k) && String(prevVars[k]) !== valStr;
+        return `<tr class="${changed ? 'is-changed' : ''}"><td>${escapeHtml(k)}</td><td>${
+          changed ? '● ' : ''
+        }${escapeHtml(valStr)}</td></tr>`;
+      })
       .join('');
+    prevVarsSnapshot = vars;
   }
 
   function startPlay() {
     if (prefersReducedMotion()) {
-      // Respect prefers-reduced-motion: no auto-play; step once forward instead
       if (stepIdx < steps.length - 1) {
         stepIdx += 1;
-        renderStep();
+        renderStep({ fromAutoPlay: false });
       }
       return;
     }
     if (stepIdx >= steps.length - 1) {
       stepIdx = 0;
-      renderStep();
+      renderStep({ fromAutoPlay: false });
     }
     stopPlay();
-    const interval = Math.round(BASE_INTERVAL_MS / SPEEDS[speedIdx]);
+    const interval = Math.round(baseIntervalMs / SPEEDS[speedIdx]);
     btnPlay.textContent = '⏸ 停止';
     btnPlay.setAttribute('aria-label', '一時停止');
     timer = setInterval(() => {
@@ -332,27 +592,37 @@ export function mountPlayer(rootEl, scene) {
         return;
       }
       stepIdx += 1;
-      renderStep();
+      renderStep({ fromAutoPlay: true });
       if (stepIdx >= steps.length - 1) {
         stopPlay();
       }
     }, interval);
   }
 
-  function reloadScene(nextInput, nextMode, presetId) {
+  async function reloadScene(nextInput, nextMode, presetId) {
     stopPlay();
-    currentInput = nextInput.slice();
     activeMode = nextMode;
-    activePresetId = presetId;
+    let candidate = nextInput;
+    let nextPresetId = presetId;
+    const valid = scene.validate(candidate, activeMode);
+    if (!valid.ok) {
+      const modePresets = presetsFor(activeMode);
+      const fallback = modePresets[0] || scene.presets[0];
+      candidate = fallback.input;
+      nextPresetId = fallback.id;
+    } else {
+      candidate = valid.value;
+    }
+    currentInput = cloneInput(candidate);
+    activePresetId = nextPresetId;
+    await ensureRenderer(activeMode);
     steps = scene.generate(currentInput, activeMode);
     stepIdx = 0;
-    customInput.value = currentInput.join(', ');
+    customInput.value = formatInput(currentInput, activeMode);
     customErr.hidden = true;
 
-    rootEl.querySelectorAll('[data-preset]').forEach((b) => {
-      b.setAttribute('aria-pressed', b.dataset.preset === activePresetId ? 'true' : 'false');
-    });
-    customToggle.setAttribute('aria-pressed', activePresetId === 'custom' ? 'true' : 'false');
+    renderPresetButtons();
+    renderLegend();
     rootEl.querySelectorAll('[data-mode]').forEach((b) => {
       b.setAttribute('aria-pressed', b.dataset.mode === activeMode ? 'true' : 'false');
     });
@@ -361,31 +631,9 @@ export function mountPlayer(rootEl, scene) {
     renderStep();
   }
 
-  // Presets, random, custom input, mode buttons
-  rootEl.querySelectorAll('[data-preset]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const p = scene.presets.find((item) => item.id === btn.dataset.preset);
-      if (!p) return;
-      customForm.hidden = true;
-      reloadScene(p.input, activeMode, p.id);
-    });
-  });
-
-  rootEl.querySelector('#animRandomBtn').addEventListener('click', () => {
-    customForm.hidden = true;
-    reloadScene(scene.randomInput(), activeMode, 'random');
-  });
-
-  customToggle.addEventListener('click', () => {
-    customForm.hidden = !customForm.hidden;
-    if (!customForm.hidden) {
-      customInput.focus();
-    }
-  });
-
   customForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const res = scene.validate(customInput.value);
+    const res = scene.validate(customInput.value, activeMode);
     if (!res.ok) {
       customErr.textContent = res.error;
       customErr.hidden = false;
@@ -397,9 +645,33 @@ export function mountPlayer(rootEl, scene) {
 
   rootEl.querySelectorAll('[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      reloadScene(currentInput, btn.dataset.mode, activePresetId);
+      const targetMode = btn.dataset.mode;
+      const modePresets = presetsFor(targetMode);
+      const currentPresetStillValid =
+        activePresetId !== 'custom' &&
+        activePresetId !== 'random' &&
+        modePresets.some((p) => p.id === activePresetId);
+      if (!currentPresetStillValid && modePresets.length > 0) {
+        const res = scene.validate(currentInput, targetMode);
+        if (!res.ok) {
+          reloadScene(modePresets[0].input, targetMode, modePresets[0].id);
+          return;
+        }
+      }
+      reloadScene(currentInput, targetMode, activePresetId);
     });
   });
+
+  if (focusBtn && focusTag) {
+    focusBtn.addEventListener('click', () => {
+      stopPlay();
+      const idx = steps.findIndex((s) => s.tag === focusTag);
+      if (idx >= 0) {
+        stepIdx = idx;
+        renderStep();
+      }
+    });
+  }
 
   // Playback controls
   btnFirst.addEventListener('click', () => {
@@ -471,6 +743,8 @@ export function mountPlayer(rootEl, scene) {
     }
   });
 
+  renderPresetButtons();
+  renderLegend();
   renderCodeList();
   renderStep();
 }

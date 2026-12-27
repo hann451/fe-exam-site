@@ -7,13 +7,113 @@ const ANIM_MAP = {
     title: "バブルソート（隣同士の比較と交換）",
     href: "anim/bubble-sort.html",
     scenePath: "anim/scenes/bubble-sort.js",
-    units: ["fe-a-0202", "fe-b-0105"],
-    refs: ["r-complexity", "r-subb-search-sort"],
+    units: ["fe-a-0202"],
+    refs: ["r-complexity"],
     tier: "free",
     status: "published",
     cases: {
       q15: { input: [5, 3, 8, 1, 4], mode: "basic" },
       q108: { input: [5, 2, 4], mode: "basic" }
+    }
+  },
+  "search-sort": {
+    slug: "search-sort",
+    title: "探索と整列の手順（線形・番兵・2分探索・選択・挿入）",
+    href: "anim/search-sort.html",
+    scenePath: "anim/scenes/search-sort.js",
+    units: ["fe-b-0105", "fe-a-0202"],
+    refs: ["r-subb-search-sort", "r-linear-search"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q106: { input: { arr: [7, 3, 9, 4, 6], x: 4 }, mode: "linear", focus: "found" },
+      q107: { input: { arr: "range:1-1000", x: 1000 }, mode: "binary", focus: "q107" },
+      q14: { input: { arr: [1, 3, 4, 6, 8, 9, 11], x: 11 }, mode: "binary", focus: "found" }
+    }
+  },
+  "array-scan": {
+    slug: "array-scan",
+    title: "配列と文字列の走査（添字 i の動き）",
+    href: "anim/array-scan.html",
+    scenePath: "anim/scenes/array-scan.js",
+    units: ["fe-b-0102"],
+    refs: ["r-subb-array"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q98: { input: { arr: [4, 7, 2, 9, 5] }, mode: "sum", focus: "done" },
+      q99: { input: { arr: [3, 9, 6, 12, 8] }, mode: "max", focus: "done" },
+      q100: { input: { arr: [4, 7, 2, 9, 5] }, mode: "sum", focus: "last" },
+      q101: { input: { grid: [[1, 2], [3, 4]] }, mode: "diag", focus: "done" }
+    }
+  },
+  "pseudo-trace": {
+    slug: "pseudo-trace",
+    title: "擬似言語を1行ずつ実行する（変数の値の追跡）",
+    href: "anim/pseudo-trace.html",
+    scenePath: "anim/scenes/pseudo-trace.js",
+    units: ["fe-b-0101"],
+    refs: ["r-subb-trace"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q93: { input: { program: "q93", params: { x: 3 } }, mode: "trace", focus: "done" },
+      q94: { input: { program: "q94", params: { x: 5, y: 8 } }, mode: "trace", focus: "done" },
+      q95: { input: { program: "q95", params: { n: 17 } }, mode: "trace", focus: "done" },
+      q96: { input: { program: "q96", params: { limit: 100 } }, mode: "trace", focus: "done" }
+    }
+  },
+  "recursion-tree": {
+    slug: "recursion-tree",
+    title: "再帰と木の走査（先行順・中間順・後行順）",
+    href: "anim/recursion-tree.html",
+    scenePath: "anim/scenes/recursion-tree.js",
+    units: ["fe-b-0104"],
+    refs: ["r-subb-recursion", "r-subb-tree"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q97: { input: { n: 4 }, mode: "factorial", focus: "answer" },
+      q105: { input: { depth: 3 }, mode: "levels", focus: "answer" }
+    }
+  },
+  "call-stack": {
+    slug: "call-stack",
+    title: "関数の呼び出しと戻り値（呼び出しスタック）",
+    href: "anim/call-stack.html",
+    scenePath: "anim/scenes/call-stack.js",
+    units: ["fe-b-2001"],
+    refs: ["r-subb-recursion"],
+    tier: "free",
+    status: "published",
+    cases: {}
+  },
+  "stack-queue-list": {
+    slug: "stack-queue-list",
+    title: "スタック・キュー・連結リストの操作",
+    href: "anim/stack-queue-list.html",
+    scenePath: "anim/scenes/stack-queue-list.js",
+    units: ["fe-b-0103"],
+    refs: ["r-subb-ds"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q102: { input: "push 3, push 5, pop, push 7, pop", mode: "stack", focus: "answer" },
+      q103: { input: "enq A, enq B, enq C, deq", mode: "queue", focus: "answer" },
+      q104: { input: "init A B D, ins C B", mode: "list", focus: "answer" }
+    }
+  },
+  "ds-basics": {
+    slug: "ds-basics",
+    title: "配列とリストの挿入・削除／逆ポーランド記法とスタック",
+    href: "anim/ds-basics.html",
+    scenePath: "anim/scenes/ds-basics.js",
+    units: ["fe-a-0201"],
+    refs: ["r-rpn"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q16: { input: "3 4 + 5 ×", mode: "rpn", focus: "answer" }
     }
   }
 };

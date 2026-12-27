@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Check ref-map.js, unit-map.js (learnSpot), learn.html (data-spot), and quiz.html (BANK).
- * Verifies the 7 required invariants:
+ * Check ref-map.js, unit-map.js (learnSpot), q-unit-map.js, learn.html (data-spot), and quiz.html (BANK).
+ * Verifies the 9 invariants:
  * 1. Every BANK ref matches a REF_MAP entry's label strictly (and is indexed in REF_KEY_BY_LABEL)
  * 2. Every exact / near key in REF_MAP appears in learn.html data-spot exactly once (none: 0 times)
  * 3. Every REF_MAP entry's unit exists in UNIT_MAP
@@ -9,6 +9,8 @@
  * 5. No unused data-spot key in learn.html (every data-spot token exists in REF_MAP)
  * 6. Every UNIT_MAP entry's learnSpot key exists in REF_MAP and learn.html (and warn/fail if mismatched)
  * 7. Every question ID in REF_BY_Q exists in BANK and maps to a valid REF_MAP key
+ * 8. Every exact key's data-spot element textContent includes all phrases in REF_MAP[key].mustContain
+ * 9. (Warning) REF_MAP[key].unit matches Q_UNIT_MAP[q.id] for every question in BANK
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,6 +54,12 @@ if (!refMap || !refByQ || !refKeyByLabel) {
   process.exit(1);
 }
 
+// 2b. Load Q_UNIT_MAP
+const qUnitMapSrc = fs.readFileSync(path.join(siteDir, 'q-unit-map.js'), 'utf8');
+const qUnitCtx = {};
+vm.runInNewContext(`${qUnitMapSrc}\nthis.__Q_UNIT_MAP__ = Q_UNIT_MAP;`, qUnitCtx);
+const qUnitMap = qUnitCtx.__Q_UNIT_MAP__ || {};
+
 // 3. Load quiz.html BANK
 const quizHtml = fs.readFileSync(path.join(siteDir, 'quiz.html'), 'utf8');
 const bankMatch = quizHtml.match(/const\s+BANK\s*=\s*(\[[\s\S]*?\]);/);
@@ -63,10 +71,9 @@ const bank = JSON.parse(bankMatch[1]);
 const bankById = new Map(bank.map((q) => [q.id, q]));
 const bankRefs = new Set(bank.map((q) => q.ref));
 
-// 4. Parse learn.html sections, cards, unit anchors, and data-spot occurrences
+// 4. Parse learn.html sections, cards, unit anchors, and data-spot elements
 const learnHtml = fs.readFileSync(path.join(siteDir, 'learn.html'), 'utf8');
 
-// Compute <section id="..."> ranges
 const sectionRanges = [];
 const secRe = /<section\s+id="([^"]+)">([\s\S]*?)<\/section>/g;
 let sm;
@@ -84,7 +91,6 @@ function findSection(idx) {
   return null;
 }
 
-// Compute <div class="card ..."> ranges using a proper tag stack
 const cardRanges = [];
 const divTagRe = /<\/?div\b[^>]*>/gi;
 const divStack = [];
@@ -124,7 +130,6 @@ function findCard(idx) {
   return best;
 }
 
-// Parse unit anchors
 const anchorLocations = new Map();
 const anchorRe = /<span\b[^>]*\bid="(fe-[ab]-\d{4})"[^>]*>/g;
 let am;
@@ -138,20 +143,60 @@ while ((am = anchorRe.exec(learnHtml)) !== null) {
   });
 }
 
-// Parse data-spot attributes
-const spotOccurrences = new Map(); // key -> Array<{index, cardId, section}>
-const spotRe = /\bdata-spot="([^"]+)"/g;
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ');
+}
+
+/**
+ * Extract the textContent of the element starting at openTagStart (<tag ...>) with matching </tag>.
+ */
+function extractElementText(html, openTagStart) {
+  const openTagMatch = /^<([a-zA-Z0-9-]+)\b[^>]*>/.exec(html.slice(openTagStart));
+  if (!openTagMatch) return '';
+  const tagName = openTagMatch[1].toLowerCase();
+  const afterOpen = openTagStart + openTagMatch[0].length;
+  const tagRe = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'gi');
+  tagRe.lastIndex = afterOpen;
+  let depth = 1;
+  let endIdx = html.length;
+  let m;
+  while ((m = tagRe.exec(html)) !== null) {
+    if (m[0].startsWith('</')) {
+      depth -= 1;
+      if (depth === 0) {
+        endIdx = m.index;
+        break;
+      }
+    } else if (!/\/>$/.test(m[0])) {
+      depth += 1;
+    }
+  }
+  const inner = html.slice(afterOpen, endIdx);
+  return decodeHtmlEntities(inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+}
+
+// Parse data-spot attributes along with their enclosing element text
+const spotOccurrences = new Map(); // key -> Array<{index, cardId, section, text}>
+const openTagWithSpotRe = /<[a-zA-Z0-9-]+\b[^>]*\bdata-spot="([^"]+)"[^>]*>/g;
 let spm;
-while ((spm = spotRe.exec(learnHtml)) !== null) {
+while ((spm = openTagWithSpotRe.exec(learnHtml)) !== null) {
   const tokens = spm[1].trim().split(/\s+/).filter(Boolean);
   const card = findCard(spm.index);
   const sec = findSection(spm.index);
+  const text = extractElementText(learnHtml, spm.index);
   for (const token of tokens) {
     if (!spotOccurrences.has(token)) spotOccurrences.set(token, []);
     spotOccurrences.get(token).push({
       index: spm.index,
       cardId: card ? card.cardId : null,
       section: sec,
+      text,
     });
   }
 }
@@ -177,8 +222,9 @@ for (const [label, key] of Object.entries(refKeyByLabel)) {
   }
 }
 
-// ===== Check 2, 3, 4: REF_MAP entries =====
+// ===== Check 2, 3, 4, 8: REF_MAP entries =====
 const VALID_COVERS = new Set(['exact', 'near', 'none']);
+let mustContainChecked = 0;
 for (const [key, entry] of Object.entries(refMap)) {
   if (!/^r-[a-z0-9-]+$/.test(key)) {
     fail(key, `invalid key format (expected r-...)`);
@@ -197,15 +243,26 @@ for (const [key, entry] of Object.entries(refMap)) {
   if (entry.cover === 'exact' || entry.cover === 'near') {
     if (occs.length !== 1) {
       fail(key, `cover="${entry.cover}" requires exactly 1 data-spot in learn.html, found ${occs.length}`);
-    } else if (entry.unit && anchorLocations.has(entry.unit)) {
-      // Check 4: data-spot is inside the same card as its unit anchor (warn if different)
+    } else {
       const spotLoc = occs[0];
-      const unitLoc = anchorLocations.get(entry.unit);
-      if (spotLoc.cardId === null || unitLoc.cardId === null || spotLoc.cardId !== unitLoc.cardId) {
-        warn(
-          key,
-          `data-spot (section=${spotLoc.section}, card=${spotLoc.cardId}) differs from unit ${entry.unit} anchor (section=${unitLoc.section}, card=${unitLoc.cardId})`
-        );
+      if (entry.unit && anchorLocations.has(entry.unit)) {
+        // Check 4: data-spot is inside the same card as its unit anchor (warn if different)
+        const unitLoc = anchorLocations.get(entry.unit);
+        if (spotLoc.cardId === null || unitLoc.cardId === null || spotLoc.cardId !== unitLoc.cardId) {
+          warn(
+            key,
+            `data-spot (section=${spotLoc.section}, card=${spotLoc.cardId}) differs from unit ${entry.unit} anchor (section=${unitLoc.section}, card=${unitLoc.cardId})`
+          );
+        }
+      }
+      // Check 8: exact keys with mustContain must contain every phrase in element textContent
+      if (entry.cover === 'exact' && Array.isArray(entry.mustContain)) {
+        for (const phrase of entry.mustContain) {
+          mustContainChecked += 1;
+          if (!spotLoc.text.includes(phrase)) {
+            fail(key, `mustContain phrase "${phrase}" not found in data-spot text: "${spotLoc.text.slice(0, 120)}"`);
+          }
+        }
       }
     }
   } else if (entry.cover === 'none') {
@@ -257,6 +314,16 @@ for (const [qIdStr, key] of Object.entries(refByQ)) {
   }
 }
 
+// ===== Check 9 (Warning): REF_MAP[key].unit vs Q_UNIT_MAP[q.id] =====
+for (const q of bank) {
+  const key = refByQ[q.id] || refKeyByLabel[q.ref];
+  const refUnit = key && refMap[key] ? refMap[key].unit : null;
+  const qUnit = qUnitMap[q.id];
+  if (refUnit && qUnit && refUnit !== qUnit) {
+    warn(`CHECK9/q${q.id}`, `REF_MAP[${key}].unit="${refUnit}" differs from Q_UNIT_MAP[${q.id}]="${qUnit}"`);
+  }
+}
+
 // Summary counts
 const repCoverCounts = { exact: 0, near: 0, none: 0 };
 for (const ref of bankRefs) {
@@ -284,5 +351,5 @@ console.log(
   `check-ref-map PASSED: ${bankRefs.size} refs (exact=${repCoverCounts.exact}, near=${repCoverCounts.near}, none=${repCoverCounts.none}), ` +
     `${bank.length} questions (exact=${qCoverCounts.exact}, near=${qCoverCounts.near}, none=${qCoverCounts.none}), ` +
     `${Object.keys(refMap).length} REF_MAP keys, ${Object.keys(refByQ).length} REF_BY_Q overrides, ` +
-    `${learnSpotCount} learnSpot units, ${warnings.length} warning(s), 0 errors.`
+    `${learnSpotCount} learnSpot units, ${mustContainChecked} mustContain phrases, ${warnings.length} warning(s), 0 errors.`
 );

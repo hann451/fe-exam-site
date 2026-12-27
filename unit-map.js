@@ -141,8 +141,9 @@ const UNIT_MAP = {
     anchor: "ch2",
     chapter: "第2章 コンピュータシステム",
     units: ["仮想記憶"],
-    learnCover: "none",
-    quizCover: "partial"
+    learnCover: "partial",
+    quizCover: "partial",
+    learnSpot: "r-virtual-mem"
   },
   "fe-a-2003": {
     title: "ファイル管理・ミドルウェア・OSS",

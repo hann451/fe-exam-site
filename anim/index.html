@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>動きで分かる解説・55単元視覚資料一覧｜FE学習サイト</title>
+<title>動きで分かる解説｜FE学習サイト</title>
 <style>
 :root{
   --bg:#f7f5f0; --paper:#fffdf8; --ink:#1c2430; --muted:#525c69; --line:#ddd6c8;
@@ -23,22 +23,30 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7;font-size:16px}
-.topbar{background:var(--navy);color:#fff;padding:10px 14px;font-size:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.topbar{position:sticky;top:0;z-index:25;min-height:44px;background:var(--navy);color:#fff;padding:4px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 @media (prefers-color-scheme: dark){.topbar{background:#0d1622;border-bottom:1px solid var(--line)}}
-.topbar a{color:#ffd9a8;font-weight:700;text-decoration:none}
+.topbar-nav{display:flex;align-items:center;gap:12px}
+.topbar a{color:#ffd9a8;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.back-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none}
 .wrap{max-width:940px;margin:0 auto;padding:18px 14px 56px}
 h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
 .lead{color:var(--muted);margin:0 0 16px;font-size:15px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.field-head{margin:16px 0 8px;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.field-head:first-of-type{margin-top:0}
+.published-grid{display:grid;gap:10px}
+.published-link{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:transform 80ms ease,border-color 120ms ease}
+.published-link:hover{border-color:var(--navy)}
+.published-link:active{transform:scale(.99)}
+.published-link b{display:block;font-size:16.5px;color:var(--ink)}
+.published-link .pub-meta{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.published-link p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-variant-numeric:tabular-nums}
 .stat-label{font-size:12px;color:var(--muted);font-weight:700;display:block}
 .stat-val{font-size:22px;font-weight:900;color:var(--ink)}
 .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
 .bar>i{display:block;height:100%;background:var(--teal)}
-.published-link{display:block;text-decoration:none;color:var(--ink);background:var(--teal-soft);border:2px solid var(--teal);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-.published-link b{font-size:17px;color:var(--navy)}
-.published-link p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .chip{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -54,54 +62,115 @@ h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
 .badge.is-req{background:var(--accent-soft);color:var(--accent)}
 .badge.is-pub{background:var(--teal-soft);color:var(--teal)}
 .badge.is-draft{background:var(--gold-soft);color:var(--gold)}
-.open-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.open-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 @media (prefers-color-scheme: dark){.open-btn{color:#12161d}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <strong>FE学習サイト</strong>
-  <a href="../index.html">トップ</a>
-  <a href="../learn.html">解説</a>
-  <a href="../quiz.html">クイズ</a>
+  <div id="topbarLeft"><strong>FE学習サイト</strong></div>
+  <nav class="topbar-nav" aria-label="サイト移動">
+    <a href="../index.html">トップ</a>
+    <a href="../learn.html">解説</a>
+    <a href="../quiz.html">クイズ</a>
+  </nav>
 </div>
 <main class="wrap">
-  <h1>動きで分かる解説・55単元の視覚資料</h1>
-  <p class="lead">基本情報技術者試験（55単元）の視覚資料割り当て表と公開状況です。公開済みのテーマはブラウザ上で1ステップずつ動かせます。</p>
+  <h1>動きで分かる解説</h1>
+  <p class="lead">基本情報技術者試験のアルゴリズムやデータ構造を、1ステップずつ動かしながら確認できます。</p>
 
   <section class="card" aria-label="公開済みのアニメーション">
-    <h2 style="margin:0 0 10px;font-size:18px">公開中（試作1本目）</h2>
-    <a class="published-link" href="bubble-sort.html">
-      <b>▶ バブルソート（隣同士の比較と交換）</b>
-      <p>対象：fe-a-0202 探索・整列と計算量 ／ fe-b-0105 探索・整列の手順追跡（擬似言語トレース＋変数表＋打ち切り版つき）</p>
-    </a>
+    <h2 style="margin:0 0 10px;font-size:18px">いま使える図解アニメーション</h2>
+    <div class="published-grid" id="publishedList"></div>
   </section>
 
-  <section class="card" aria-label="55単元の網羅状況">
-    <h2 style="margin:0 0 10px;font-size:18px">55単元の視覚資料割り当て表（網羅率）</h2>
+  <section class="card" id="devCoverageCard" aria-label="55単元の網羅状況" hidden>
+    <h2 style="margin:0 0 10px;font-size:18px">55単元の視覚資料割り当て表（開発用・網羅率）</h2>
     <div class="stats-grid" id="covStats"></div>
     <div class="filters" id="covFilters" role="group" aria-label="絞り込み">
       <button type="button" class="chip" data-filter="all" aria-pressed="true">すべて (55)</button>
-      <button type="button" class="chip" data-filter="published" aria-pressed="false">公開済み・先行連携</button>
+      <button type="button" class="chip" data-filter="published" aria-pressed="false">公開済み</button>
       <button type="button" class="chip" data-filter="required" aria-pressed="false" id="reqFilterBtn">必須単元</button>
-      <button type="button" class="chip" data-filter="A" aria-pressed="false">A: アニメ (18)</button>
-      <button type="button" class="chip" data-filter="I" aria-pressed="false">I: 対話デモ (12)</button>
-      <button type="button" class="chip" data-filter="S" aria-pressed="false">S: 計算 (3)</button>
-      <button type="button" class="chip" data-filter="F" aria-pressed="false">F: 図解 (14)</button>
-      <button type="button" class="chip" data-filter="T" aria-pressed="false">T: 表・カード (8)</button>
+      <button type="button" class="chip" data-filter="A" aria-pressed="false">A: アニメ</button>
+      <button type="button" class="chip" data-filter="I" aria-pressed="false">I: 対話デモ</button>
+      <button type="button" class="chip" data-filter="S" aria-pressed="false">S: 計算</button>
+      <button type="button" class="chip" data-filter="F" aria-pressed="false">F: 図解</button>
+      <button type="button" class="chip" data-filter="T" aria-pressed="false">T: 表・カード</button>
     </div>
     <ul class="unit-list" id="unitList"></ul>
   </section>
 </main>
+<script src="../anim-map.js"></script>
 <script>
 (async function () {
+  const params = new URLSearchParams(location.search);
+  const isDev = params.get('dev') === '1';
+  const from = params.get('from') || '';
+  const backUrl = params.get('back') || '';
+
+  if (from === 'note' || from === 'quiz' || from === 'learn') {
+    const left = document.getElementById('topbarLeft');
+    const label = from === 'note' ? '← つづくノートに戻る' : from === 'quiz' ? '← クイズに戻る' : '← 解説に戻る';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'back-btn';
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      if (backUrl && /^https?:|^file:/i.test(backUrl)) {
+        location.href = backUrl;
+      } else if (history.length > 1) {
+        history.back();
+      } else {
+        location.href = from === 'quiz' ? '../quiz.html' : '../learn.html';
+      }
+    });
+    left.innerHTML = '';
+    left.appendChild(btn);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
   const res = await fetch('../visual/manifest.json', { cache: 'no-cache' });
   const manifest = await res.json();
   const units = manifest.units || [];
-  const published = units.filter((u) => u.status === 'published');
+  // Order matches visual/manifest.json (same order as fe-sample.json Unit Map)
+  const published = units.filter((u) => u.status === 'published' && u.href);
+
+  // Group published animations by subject/field in Unit Map order
+  const pubEl = document.getElementById('publishedList');
+  const groups = new Map();
+  for (const u of published) {
+    const key = `科目${u.subject}・${u.field}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(u);
+  }
+  const passQuery = from ? `?from=${encodeURIComponent(from)}${backUrl ? '&back=' + encodeURIComponent(backUrl) : ''}` : '';
+  let pubHtml = '';
+  for (const [groupLabel, list] of groups.entries()) {
+    pubHtml += `<div class="field-head">${esc(groupLabel)}</div>`;
+    for (const u of list) {
+      const animEntry = typeof ANIM_MAP !== 'undefined' && u.slug ? ANIM_MAP[u.slug] : null;
+      const title = animEntry ? animEntry.title : u.title;
+      const href = '../' + u.href + passQuery;
+      pubHtml += `<a class="published-link" href="${esc(href)}">
+        <div class="pub-meta">${esc(u.unitId)}｜${esc(u.title)}</div>
+        <b>▶ ${esc(title)}</b>
+        <p>${esc(u.summary)}</p>
+      </a>`;
+    }
+  }
+  pubEl.innerHTML = pubHtml;
+
+  // Show 55-unit coverage table only with ?dev=1 (P1-6a)
+  if (!isDev) return;
+
+  const devCard = document.getElementById('devCoverageCard');
+  devCard.hidden = false;
+
   const reqUnits = units.filter((u) => u.required);
   const reqPublished = reqUnits.filter((u) => u.status === 'published' && u.publishedForm === u.form);
-
   const reqFilterBtn = document.getElementById('reqFilterBtn');
   if (reqFilterBtn) reqFilterBtn.textContent = `必須単元 (${reqUnits.length})`;
   const statsEl = document.getElementById('covStats');
@@ -116,11 +185,7 @@ h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
   const listEl = document.getElementById('unitList');
   let activeFilter = 'all';
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  }
-
-  function render() {
+  function renderDevList() {
     const filtered = units.filter((u) => {
       if (activeFilter === 'all') return true;
       if (activeFilter === 'published') return u.status === 'published' || u.status === 'draft';
@@ -160,10 +225,10 @@ h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
     document.querySelectorAll('#covFilters button').forEach((b) => {
       b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
     });
-    render();
+    renderDevList();
   });
 
-  render();
+  renderDevList();
 })();
 </script>
 </body>
