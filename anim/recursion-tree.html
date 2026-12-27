@@ -5,18 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>再帰と木の走査｜動きで分かる解説｜FE学習サイト</title>
-<link rel="stylesheet" href="core/player.css">
+<title>再帰と木のたどり方｜動きで分かる解説｜FE学習サイト</title>
+<link rel="stylesheet" href="core/story.css">
 </head>
 <body>
 <div id="animApp"></div>
-<script src="../unit-map.js"></script>
-<script src="../ref-map.js"></script>
-<script src="../anim-map.js"></script>
 <script type="module">
-  import { mountPlayer } from './core/player.js';
-  import { recursionTreeScene } from './scenes/recursion-tree.js';
-  mountPlayer(document.getElementById('animApp'), recursionTreeScene);
+  import { mountStory } from './core/story.js';
+  import story from './stories/recursion-tree.js';
+  mountStory(document.getElementById('animApp'), story);
 </script>
 </body>
 </html>

@@ -6,17 +6,14 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>バブルソート｜動きで分かる解説｜FE学習サイト</title>
-<link rel="stylesheet" href="core/player.css">
+<link rel="stylesheet" href="core/story.css">
 </head>
 <body>
 <div id="animApp"></div>
-<script src="../unit-map.js"></script>
-<script src="../ref-map.js"></script>
-<script src="../anim-map.js"></script>
 <script type="module">
-  import { mountPlayer } from './core/player.js';
-  import { bubbleSortScene } from './scenes/bubble-sort.js';
-  mountPlayer(document.getElementById('animApp'), bubbleSortScene);
+  import { mountStory } from './core/story.js';
+  import story from './stories/bubble-sort.js';
+  mountStory(document.getElementById('animApp'), story);
 </script>
 </body>
 </html>

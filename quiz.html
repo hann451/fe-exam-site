@@ -45,118 +45,149 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku G
 }
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
 h1{font-size:26px;line-height:1.35;margin:10px 0 6px}
-.lead{color:var(--muted);margin:0 0 18px}
+.lead{color:var(--muted);margin:0 0 16px;font-size:14.5px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 16px}
-label{font-weight:700;font-size:15.5px;display:block;margin:14px 0 6px}
-select{width:100%;padding:13px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;min-height:52px}
-.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--t-on-ink,#fff)}
-.btn.start{display:block;width:100%;margin-top:20px;padding:18px;font-size:20px;border-radius:12px;background:var(--ink);color:var(--t-on-ink,#fff);box-shadow:none}
-details.stats-fold>summary{cursor:pointer;font-weight:700;font-size:17px;padding:8px 0;min-height:44px;list-style:none}
+label{font-weight:700;font-size:15px;display:block;margin:12px 0 6px}
+select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:12px 20px;min-height:48px;font-size:16px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--t-on-ink,#fff);text-decoration:none}
+.btn.start{display:flex;width:100%;margin-top:4px;padding:16px 18px;font-size:18px;border-radius:12px;background:var(--ink);color:var(--t-on-ink,#fff);box-shadow:none}
+details.stats-fold{margin-top:14px}
+#statsCard details.stats-fold{margin-top:0}
+details.stats-fold>summary{cursor:pointer;font-weight:700;font-size:16px;padding:8px 0;min-height:44px;list-style:none}
 details.stats-fold>summary::-webkit-details-marker{display:none}
 details.stats-fold>summary::after{content:"▾";float:right;color:var(--muted)}
 details.stats-fold[open]>summary::after{content:"▴"}
 .btn.sub{background:var(--paper);color:var(--navy);border:2px solid var(--navy)}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.meta{font-size:13px;color:var(--muted)}
-.tag{display:inline-block;background:var(--blue-soft);color:var(--navy);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-right:6px}
-@media (prefers-color-scheme: dark){.tag{color:var(--navy2)}}
-.stem{font-size:17.5px;font-weight:700;line-height:1.65;white-space:pre-wrap}
+.count-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--t-line-strong,#BDBDB8);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.chip-btn[aria-pressed="true"]{background:var(--surface-hover,var(--t-surface-hover,#F2F2EF));border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.meta{font-size:13.5px;font-weight:700;color:var(--muted)}
+.q-meta-line{font-size:13.5px;font-weight:700;color:var(--muted);margin:8px 0 4px}
+.stem{font-size:17.5px;font-weight:700;line-height:1.65;white-space:pre-wrap;margin-top:8px}
 .choices{display:grid;gap:10px;margin-top:14px}
-.choice{text-align:left;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:16px;cursor:pointer;line-height:1.6}
+.choice{text-align:left;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px;font-size:16px;cursor:pointer;line-height:1.6}
 .choice:hover{border-color:var(--navy2)}
 .choice:disabled{cursor:default}
 .result{margin-top:14px;border-radius:10px;padding:12px 14px;display:none}
 .result.ok{display:block;background:var(--bg);border:2px solid var(--ink)}
 .result.ng{display:block;background:var(--bg);border:2px dashed var(--ink)}
-.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
 .progress>i{display:block;height:100%;background:var(--teal);width:0}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
 th{color:var(--navy)}
 .note{font-size:13.5px;color:var(--muted)}
-.unit-banner{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--teal-soft);border:1px solid var(--line);border-left:4px solid var(--teal);font-size:14.5px;font-weight:700;color:var(--ink)}
+.inline-notice{margin:10px 0 0;padding:8px 12px;border-radius:8px;border:1px solid var(--t-line-strong,#BDBDB8);background:var(--bg);font-size:13.5px;font-weight:700;color:var(--ink)}
+.unit-banner{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--teal-soft);border:1px solid var(--line);border-left:4px solid var(--teal);font-size:14px;font-weight:700;color:var(--ink)}
 .unit-banner.is-warn{background:var(--gold-soft);border-left-color:var(--gold)}
-.result-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.anim-inline-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:9px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
-@media (prefers-color-scheme: dark){.anim-inline-link{color:#0d1622}}
-.sync-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--blue-soft);border:1px solid var(--line)}
-.sync-box p{margin:0 0 8px;font-size:14px}
+.result-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.anim-inline-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:9px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font-size:13.5px;font-weight:700;text-decoration:none}
+.quiz-actions{margin-top:14px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.quiz-quit-wrap{text-align:center}
+.text-link-btn{background:transparent;border:0;padding:6px 4px;min-height:44px;color:var(--muted);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.text-link-btn.is-danger{color:var(--ink)}
+.stats-reset-row{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.reset-confirm{font-size:13.5px;color:var(--muted)}
+@media (max-width:640px){
+  #quizCard.is-answered .quiz-actions{
+    position:sticky;
+    bottom:0;
+    z-index:20;
+    background:var(--paper);
+    margin:14px -18px -18px;
+    padding:12px 18px calc(10px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--line);
+    border-radius:0 0 var(--radius) var(--radius);
+  }
+  #quizCard.is-answered .quiz-actions #nextBtn{width:100%}
+}
+.result-score-line{margin:0 0 6px}
+.unit-summary-single{margin:0 0 14px;font-size:14.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.r-wrong-block h3{font-size:16px;margin:14px 0 8px}
+.r-wrong-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.r-wrong-list li{line-height:1.55}
+.result-sub-links{margin:14px 0 0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.result-sub-links a{color:var(--muted);font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.sync-auto-note{margin:4px 0 0;font-size:12.5px;color:var(--muted);font-weight:700}
+.sync-panel{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--blue-soft);border:1px solid var(--line)}
 .sync-code-out{width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
-.sync-status{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--teal)}
+.sync-status{margin:0;font-size:13px;font-weight:700;color:var(--teal)}
 a{color:var(--navy2)}
 .hidden{display:none}
-.big{font-size:30px;font-weight:900}
+.big{font-size:28px;font-weight:900}
 </style>
 </head>
 <body>
 <div class="topbar" id="quizTopbar"><div id="quizTopLeft"><strong>FE学習サイト</strong>｜クイズ</div><div><a href="index.html">トップ</a>　<a href="learn.html">解説</a>　<a href="anim/index.html">図解</a></div></div>
 <div class="wrap">
-<h1>基本情報技術者試験 クイズ</h1>
-<p class="lead">オリジナル問題 <b>110問</b>。選ぶとその場で採点と解説が出ます。</p>
-<p class="note">※ 履歴はこの端末の中にだけ保存されます。</p>
+<h1>基本情報 クイズ</h1>
+<p class="lead">110問・この端末だけに保存</p>
 
 <div class="card" id="setupCard">
-  <label for="chapterSel">分野（章）</label>
-  <select id="chapterSel"></select>
-  <label for="unitSel">単元</label>
-  <select id="unitSel"></select>
-  <label for="countSel">問題数</label>
-  <select id="countSel">
-    <option value="5">5問</option>
-    <option value="10" selected>10問</option>
-    <option value="20">20問</option>
-    <option value="0">全問</option>
-  </select>
   <div id="unitBanner" class="unit-banner hidden" role="status"></div>
-  <button class="btn start" id="startBtn">▶ ランダム出題スタート</button>
-  <div class="row">
-    <button class="btn sub" id="wrongBtn">間違えた問題だけ解く（<span id="wrongCount">0</span>問）</button>
-    <button class="btn sub" id="resetBtn">履歴をリセット</button>
-  </div>
+  <button type="button" class="btn start pressable" id="primaryStartBtn">▶ 5問解く（苦手から）</button>
+  <p id="setupNotice" class="inline-notice hidden" role="status"></p>
+  <details class="stats-fold" id="filterFold">
+    <summary>分野を選んで解く</summary>
+    <label for="chapterSel">分野（章）</label>
+    <select id="chapterSel"></select>
+    <label for="unitSel">単元</label>
+    <select id="unitSel"></select>
+    <label>問題数</label>
+    <div class="count-chips" id="countChips" role="group" aria-label="問題数">
+      <button type="button" class="chip-btn pressable" data-count="5" aria-pressed="true">5問</button>
+      <button type="button" class="chip-btn pressable" data-count="10" aria-pressed="false">10問</button>
+      <button type="button" class="chip-btn pressable" data-count="20" aria-pressed="false">20問</button>
+    </div>
+    <button type="button" class="btn sub pressable" id="startFilteredBtn" style="margin-top:14px;width:100%">選んだ条件で始める</button>
+  </details>
 </div>
 
 <div class="card hidden" id="quizCard">
-  <div class="meta"><span id="qProgress"></span>　スコア：<span id="qScore">0</span> / <span id="qAnswered">0</span></div>
+  <div class="meta"><span id="qProgress"></span></div>
   <div class="progress"><i id="qBar"></i></div>
-  <div id="qTags"></div>
+  <div id="qTags" class="q-meta-line"></div>
   <p class="stem" id="qStem"></p>
   <div class="choices" id="qChoices"></div>
   <div class="result" id="qResult"></div>
-  <div class="row">
-    <button class="btn hidden" id="nextBtn">次の問題へ</button>
-    <button class="btn sub" id="quitBtn">やめて結果を見る</button>
+  <div class="quiz-actions" id="quizActions">
+    <button type="button" class="btn pressable hidden" id="nextBtn">次の問題へ</button>
+    <div class="quiz-quit-wrap">
+      <button type="button" class="text-link-btn" id="quitBtn">やめて結果を見る</button>
+    </div>
   </div>
 </div>
 
 <div class="card hidden" id="resultCard">
-  <h2 style="margin-top:0">結果</h2>
-  <ul class="unit-summary-list" id="rUnitSummary"></ul>
-  <p><span class="big" id="rScore"></span>　<span id="rMsg"></span></p>
-  <div class="row" id="rPrimaryActions" style="margin-top:0;margin-bottom:12px"></div>
-  <div id="rWrong"></div>
-  <div class="sync-box" id="rSyncBox">
-    <p id="rSyncDesc"><strong>つづくノートへ反映：</strong><span id="rSyncBadgeWrap"></span></p>
-    <div class="row" style="margin-top:0">
-      <button type="button" class="btn sub" id="copySyncBtn">つづくノートへ送る</button>
-    </div>
+  <p class="result-score-line"><span class="big" id="rScore"></span></p>
+  <div id="rUnitSummaryWrap"></div>
+  <div class="row" id="rPrimaryActions" style="margin-top:0;margin-bottom:4px"></div>
+  <div id="rWrong" class="r-wrong-block hidden"></div>
+  <div class="result-sub-links" id="rSubLinks">
+    <button type="button" class="text-link-btn" id="againBtn">もう一度</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" class="text-link-btn" id="copySyncBtn">別の端末へ送る</button>
+    <span aria-hidden="true">·</span>
+    <a href="learn.html">解説を読む</a>
+  </div>
+  <p class="sync-auto-note hidden" id="rAutoSyncNote">ノートに反映済み ✓</p>
+  <div class="sync-panel hidden" id="rSyncPanel">
     <p class="sync-status hidden" id="copySyncStatus" role="status"></p>
     <textarea class="sync-code-out hidden" id="copySyncOut" rows="3" readonly aria-label="つづくノート取り込みコード"></textarea>
-  </div>
-  <h3>分野別の累計成績（この端末の全履歴）</h3>
-  <div id="rStats"></div>
-  <div id="rNext"></div>
-  <div class="row">
-    <button class="btn sub" id="againBtn">もう一度設定に戻る</button>
-    <a class="btn sub" href="learn.html" style="text-decoration:none">解説を読む</a>
   </div>
 </div>
 
 <div class="card" id="statsCard">
-  <details class="stats-fold">
-  <summary>分野別の累計成績を見る（この端末の全履歴）</summary>
-  <div id="sStats"></div>
-  <div id="sNext"></div>
+  <details class="stats-fold" id="statsFold">
+    <summary>累計の成績</summary>
+    <div id="sStats"></div>
+    <div id="sNext"></div>
+    <div class="stats-reset-row">
+      <button type="button" class="text-link-btn" id="resetBtn">履歴をリセット</button>
+      <span id="resetConfirmWrap" class="reset-confirm hidden">本当に消しますか？ <button type="button" class="text-link-btn is-danger" id="resetDoBtn">消去する</button> · <button type="button" class="text-link-btn" id="resetCancelBtn">キャンセル</button></span>
+    </div>
   </details>
 </div>
 
@@ -181,11 +212,51 @@ const CHAPTERS = Object.keys(ANCHOR);
 const LS_STATS = "fequiz_stats_v1", LS_WRONG = "fequiz_wrong_v1", LS_LOG = "fequiz_log_v1", SS_SESSION = "fequiz_session_v1";
 const MAX_QUIZ_LOG = 5000;
 const loadStats = () => { try { return JSON.parse(localStorage.getItem(LS_STATS)) || {}; } catch(e){ return {}; } };
-const loadWrong = () => { try { return JSON.parse(localStorage.getItem(LS_WRONG)) || []; } catch(e){ return []; } };
 const loadQuizLog = () => { try { const a = JSON.parse(localStorage.getItem(LS_LOG)); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
 const saveStats = s => localStorage.setItem(LS_STATS, JSON.stringify(s));
 const saveWrong = w => localStorage.setItem(LS_WRONG, JSON.stringify(w));
 const saveQuizLog = l => localStorage.setItem(LS_LOG, JSON.stringify(l.slice(-MAX_QUIZ_LOG)));
+
+function parseLogQuestionId(rawQ) {
+  if (typeof rawQ === "number" && Number.isInteger(rawQ)) return rawQ;
+  if (typeof rawQ === "string") {
+    const m = /^(?:fe-site:)?(\d+)$/.exec(rawQ.trim());
+    if (m) return parseInt(m[1], 10);
+  }
+  return null;
+}
+
+function getUnresolvedWrongIds(logList) {
+  const list = Array.isArray(logList) ? logList : loadQuizLog();
+  const latestByQ = new Map();
+  for (const it of list) {
+    if (!it) continue;
+    const qId = parseLogQuestionId(it.q);
+    if (qId === null || !BANK_BY_ID.has(qId)) continue;
+    latestByQ.set(qId, !!it.ok);
+  }
+  const wrongIds = [];
+  for (const [qId, ok] of latestByQ.entries()) {
+    if (!ok) wrongIds.push(qId);
+  }
+  return wrongIds;
+}
+
+function getUnresolvedWrongCountInUnit(logList, unitId) {
+  const list = Array.isArray(logList) ? logList : loadQuizLog();
+  const latestByQ = new Map();
+  for (const it of list) {
+    if (!it || it.u !== unitId) continue;
+    const qId = parseLogQuestionId(it.q);
+    if (qId === null) continue;
+    latestByQ.set(qId, !!it.ok);
+  }
+  let count = 0;
+  for (const ok of latestByQ.values()) {
+    if (!ok) count++;
+  }
+  return count;
+}
 
 function formatLocalIso(d) {
   const pad = n => String(n).padStart(2, "0");
@@ -280,7 +351,7 @@ function resolveAnimForQuestion(q) {
 function animLinkHtml(q) {
   const anim = resolveAnimForQuestion(q);
   if (!anim) return "";
-  return "<a class='anim-inline-link' href='" + esc(anim.href) + "'>▶ 動きで確かめる</a>";
+  return "<a class='anim-inline-link pressable' href='" + esc(anim.href) + "'>▶ 動きで確かめる</a>";
 }
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -355,6 +426,7 @@ function saveSession() {
       score: session.score,
       answered: session.answered,
       wrongIds: session.wrong.map(q => q.id),
+      attempts: Array.isArray(session.attempts) ? session.attempts : [],
       fromWrong: !!session.fromWrong,
       currentAnswered: !!session.currentAnswered,
       chosen: typeof session.chosen === "number" ? session.chosen : null,
@@ -372,6 +444,60 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 let session = null;
 let activeMultiUnits = null;
+let selectedCount = 5;
+
+function showSetupNotice(msg) {
+  const el = $("setupNotice");
+  if (!el) return;
+  if (!msg) {
+    el.textContent = "";
+    el.classList.add("hidden");
+    return;
+  }
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+function pickWeakPool(count) {
+  const wrongIds = getUnresolvedWrongIds();
+  const picked = shuffle(BANK.filter(q => wrongIds.includes(q.id)));
+  const pickedIds = new Set(picked.map(q => q.id));
+  if (picked.length >= count) return picked.slice(0, count);
+
+  const stats = loadStats();
+  const attempted = [];
+  const unattempted = [];
+  for (const ch of CHAPTERS) {
+    const s = stats[ch];
+    if (s && s.a > 0) {
+      attempted.push({ ch, rate: s.c / s.a });
+    } else {
+      unattempted.push(ch);
+    }
+  }
+  attempted.sort((a, b) => a.rate - b.rate);
+  const chapterOrder = attempted.map(x => x.ch).concat(shuffle(unattempted));
+
+  for (const ch of chapterOrder) {
+    if (picked.length >= count) break;
+    const candidates = shuffle(BANK.filter(q => q.chapter === ch && !pickedIds.has(q.id)));
+    for (const q of candidates) {
+      if (picked.length >= count) break;
+      picked.push(q);
+      pickedIds.add(q.id);
+    }
+  }
+  return picked;
+}
+
+function updateStartPrimaryButton() {
+  const btn = $("primaryStartBtn");
+  if (!btn) return;
+  const wrongCount = getUnresolvedWrongIds().length;
+  btn.textContent = wrongCount > 0
+    ? ("▶ 間違えた" + wrongCount + "問を解き直す")
+    : "▶ 5問解く（苦手から）";
+}
 
 function populateUnitSel(ch, multiUnits) {
   activeMultiUnits = Array.isArray(multiUnits) && multiUnits.length >= 2 ? multiUnits.slice() : null;
@@ -420,7 +546,6 @@ function renderStats(targetStats, targetNext) {
     return "<tr><td>" + esc(ch) + "</td><td>" + s.a + "問</td><td>" + (rate === null ? "—" : rate + "%") + "</td></tr>";
   }).join("");
   $(targetStats).innerHTML = "<table><tr><th>分野</th><th>解答数</th><th>正答率</th></tr>" + rows + "</table>";
-  // 次に学ぶべき範囲: 解答数が1以上の分野で正答率が最も低い分野
   let worst = null;
   for (const ch of CHAPTERS) {
     const s = stats[ch];
@@ -430,21 +555,26 @@ function renderStats(targetStats, targetNext) {
     }
   }
   if (worst) {
-    $(targetNext).innerHTML = "<p>� <b>次に学ぶべき範囲：</b> " + esc(worst.ch) + "（正答率 " + Math.round(worst.rate * 100) + "%）　<a href='learn.html#" + ANCHOR[worst.ch] + "'>解説で復習する →</a></p>";
+    $(targetNext).innerHTML = "<p><b>次に学ぶべき範囲：</b> " + esc(worst.ch) + "（正答率 " + Math.round(worst.rate * 100) + "%）　<a href='learn.html#" + ANCHOR[worst.ch] + "'>解説で復習する →</a></p>";
   } else {
     $(targetNext).innerHTML = "<p class='note'>まだ履歴がありません。クイズを解くと、ここに弱点分野が出ます。</p>";
   }
-  $("wrongCount").textContent = loadWrong().length;
+  updateStartPrimaryButton();
 }
 
 function startQuiz(list, fromWrong) {
-  if (!list.length) { alert("対象の問題がありません。"); return; }
+  if (!list.length) {
+    showSetupNotice("対象の問題がありません。");
+    return;
+  }
+  showSetupNotice("");
   session = {
     list,
     idx: 0,
     score: 0,
     answered: 0,
     wrong: [],
+    attempts: [],
     fromWrong: !!fromWrong,
     currentAnswered: false,
     chosen: null
@@ -459,17 +589,16 @@ function startQuiz(list, fromWrong) {
 
 function showQuestion() {
   const q = session.list[session.idx];
-  $("qProgress").textContent = (session.idx + 1) + " / " + session.list.length + " 問目";
-  $("qScore").textContent = session.score;
-  $("qAnswered").textContent = session.answered;
+  $("quizCard").classList.remove("is-answered");
+  $("qProgress").textContent = (session.idx + 1) + " / " + session.list.length;
   $("qBar").style.width = (session.idx / session.list.length * 100) + "%";
-  $("qTags").innerHTML = "<span class='tag'>科目" + esc(q.subject) + "</span><span class='tag'>" + esc(q.chapter) + "</span><span class='tag'>" + esc(q.unit) + "</span><span class='tag'>難易度 " + "★".repeat(q.difficulty) + "</span>";
+  $("qTags").textContent = q.unit + " · " + "★".repeat(q.difficulty || 1);
   $("qStem").textContent = q.stem;
   const box = $("qChoices");
   box.innerHTML = "";
   q.choices.forEach((c, i) => {
     const b = document.createElement("button");
-    b.className = "choice";
+    b.className = "choice pressable";
     b.textContent = "アイウエ"[i] + ". " + c;
     b.onclick = () => answer(i);
     box.appendChild(b);
@@ -499,11 +628,10 @@ function renderAnsweredState(q, chosenIdx) {
   }
   r.innerHTML = "<b>" + (ok ? "✓ 正解" : "× 不正解 — 正解は「" + "アイウエ"[q.answer] + "」") + "</b><br>" +
     esc(q.explanation) + "<div class='result-links'><span class='meta'>" + learnLinkHtml(q) + "</span>" + animBtn + "</div>";
-  $("qScore").textContent = session.score;
-  $("qAnswered").textContent = session.answered;
   $("qBar").style.width = ((session.idx + 1) / session.list.length * 100) + "%";
   $("nextBtn").textContent = (session.idx + 1 >= session.list.length) ? "結果を見る" : "次の問題へ";
   $("nextBtn").classList.remove("hidden");
+  $("quizCard").classList.add("is-answered");
 }
 
 function answer(i) {
@@ -519,10 +647,6 @@ function answer(i) {
   const s = stats[q.chapter] || { a: 0, c: 0 };
   s.a++; if (ok) s.c++;
   stats[q.chapter] = s; saveStats(stats);
-  // 間違えた問題の蓄積
-  let wrong = loadWrong();
-  if (!ok && !wrong.includes(q.id)) { wrong.push(q.id); saveWrong(wrong); }
-  if (ok && wrong.includes(q.id) && session.fromWrong) { wrong = wrong.filter(id => id !== q.id); saveWrong(wrong); }
   if (!ok) session.wrong.push(q);
   // つづくノート連携用ログ（fequiz_log_v1：問題ID・単元ID・正誤・日時のみ）
   const logRec = appendQuizLog(q, ok);
@@ -530,6 +654,8 @@ function answer(i) {
     if (!Array.isArray(session.attempts)) session.attempts = [];
     session.attempts.push(logRec);
   }
+  // 互換のために fequiz_wrong_v1 へも最新状態を書き出す（読み込みは fequiz_log_v1 のみ）
+  saveWrong(getUnresolvedWrongIds());
   saveSession();
   renderAnsweredState(q, i);
 }
@@ -557,6 +683,7 @@ function restoreSession(opts) {
     score: typeof data.score === "number" ? data.score : 0,
     answered: typeof data.answered === "number" ? data.answered : 0,
     wrong: wrongIds.map(id => BANK_BY_ID.get(id)).filter(Boolean),
+    attempts: Array.isArray(data.attempts) ? data.attempts : [],
     fromWrong: !!data.fromWrong,
     currentAnswered: !!data.currentAnswered,
     chosen: typeof data.chosen === "number" ? data.chosen : null
@@ -597,24 +724,6 @@ function goBackToOrigin() {
   location.href = "index.html";
 }
 
-function classifyUnitLogStatus(logList, unitId) {
-  const items = (logList || []).filter(it => it && it.u === unitId);
-  if (!items.length) return { status: "unanswered", rank: 0, label: "未着手" };
-  let correct = 0;
-  const latestByQ = new Map();
-  for (const it of items) {
-    if (it.ok) correct++;
-    latestByQ.set(it.q, it.ok);
-  }
-  let unresolvedWrong = 0;
-  for (const ok of latestByQ.values()) { if (!ok) unresolvedWrong++; }
-  const acc = Math.round(correct / items.length * 100);
-  const last3Ok = items.length >= 3 && items.slice(-3).every(it => it.ok);
-  if (unresolvedWrong > 0 || acc < 60) return { status: "needs_review", rank: 1, label: "要復習" };
-  if (acc >= 80 && items.length >= 5 && last3Ok) return { status: "stable", rank: 3, label: "安定" };
-  return { status: "almost", rank: 2, label: "あと一歩" };
-}
-
 function detectSyncEnvironment() {
   const ua = navigator.userAgent || "";
   const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -629,15 +738,23 @@ function detectSyncEnvironment() {
   return "auto";
 }
 
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch(e) {}
+  }
+  return false;
+}
+
 function finishQuiz() {
   lastFinishedAttempts = Array.isArray(session.attempts) && session.attempts.length
     ? session.attempts.slice()
-    : loadQuizLog().slice(-Math.max(1, session.answered || 20));
+    : (session.answered ? loadQuizLog().slice(-session.answered) : []);
   const fullLog = loadQuizLog();
-  const attemptIdSet = new Set(lastFinishedAttempts.map(a => a.id));
-  const priorLog = fullLog.filter(a => !attemptIdSet.has(a.id));
 
-  // P0-3a: Per-unit 1-line summary with ✓ on status upgrade
+  // Per-unit factual summary (single line if 1 unit, split only if 2+ units; ✓ only when 0 unresolved wrong)
   const byUnit = new Map();
   for (const att of lastFinishedAttempts) {
     if (!att || !att.u) continue;
@@ -646,78 +763,106 @@ function finishQuiz() {
     row.total++;
     if (att.ok) row.correct++;
   }
-  const summaryEl = $("rUnitSummary");
-  if (summaryEl) {
-    const rowsHtml = [];
-    for (const [uid, rec] of byUnit.entries()) {
+  const summaryWrap = $("rUnitSummaryWrap");
+  if (summaryWrap) {
+    const unitEntries = Array.from(byUnit.entries());
+    const buildUnitContent = (uid, rec) => {
       const unitTitle = (typeof UNIT_MAP !== "undefined" && UNIT_MAP[uid]) ? UNIT_MAP[uid].title : uid;
-      const beforeSt = classifyUnitLogStatus(priorLog, uid);
-      const afterSt = classifyUnitLogStatus(fullLog, uid);
-      const upgraded = afterSt.rank > beforeSt.rank;
-      const checkSvg = upgraded
+      const unresolvedWrong = getUnresolvedWrongCountInUnit(fullLog, uid);
+      const checkSvg = unresolvedWrong === 0
         ? "<svg class='unit-check-svg' viewBox='0 0 20 20' aria-hidden='true'><path d='M4 10.5l4 4 8-9' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"
         : "";
-      rowsHtml.push(
-        "<li class='unit-summary-row" + (upgraded ? " is-upgraded" : "") + "'>" +
-        checkSvg + "<span>" + esc(unitTitle) + " " + rec.correct + "/" + rec.total + " → " + esc(afterSt.label) + "</span></li>"
-      );
+      const wrongNote = unresolvedWrong > 0 ? (" · 誤答" + unresolvedWrong + "問は明日の復習へ") : "";
+      return {
+        zeroWrong: unresolvedWrong === 0,
+        html: checkSvg + "<span>" + esc(unitTitle) + " " + rec.correct + "/" + rec.total + esc(wrongNote) + "</span>"
+      };
+    };
+    if (unitEntries.length === 0) {
+      summaryWrap.innerHTML = "";
+    } else if (unitEntries.length === 1) {
+      const item = buildUnitContent(unitEntries[0][0], unitEntries[0][1]);
+      summaryWrap.innerHTML = "<p class='unit-summary-single'>" + item.html + "</p>";
+    } else {
+      const itemsHtml = unitEntries.map(([uid, rec]) => {
+        const item = buildUnitContent(uid, rec);
+        return "<li class='unit-summary-row" + (item.zeroWrong ? " is-upgraded" : "") + "'>" + item.html + "</li>";
+      }).join("");
+      summaryWrap.innerHTML = "<ul class='unit-summary-list'>" + itemsHtml + "</ul>";
     }
-    summaryEl.innerHTML = rowsHtml.join("");
   }
 
-  // P0-3b & P0-3c: Sync status & primary return/send CTA
+  // Context-dependent single solid black primary button
   const ctx = getQueryContext();
   const envMode = detectSyncEnvironment();
-  const badgeWrap = $("rSyncBadgeWrap");
-  const copyBtn = $("copySyncBtn");
+  const sessionWrongList = Array.isArray(session.wrong) ? session.wrong.slice() : [];
   const primaryActions = $("rPrimaryActions");
   if (primaryActions) {
     primaryActions.innerHTML = "";
-    if (ctx.from === "note") {
-      const retBtn = document.createElement("button");
-      retBtn.type = "button";
-      retBtn.className = "btn";
-      retBtn.textContent = "つづくノートに戻る";
-      retBtn.onclick = goBackToOrigin;
-      primaryActions.appendChild(retBtn);
-    }
-  }
-  if (badgeWrap && copyBtn) {
-    if (envMode === "auto") {
-      badgeWrap.innerHTML = "<span class='sync-badge'>✓ 反映済み</span> 同じブラウザのつづくノートへ自動反映されます。";
-      copyBtn.className = "btn sub";
-      copyBtn.textContent = "別端末・別ブラウザへ送る（コードコピー）";
-    } else if (envMode === "manual") {
-      badgeWrap.textContent = "ホーム画面版や別ブラウザには自動反映されません。下のボタンから送ってください。";
-      copyBtn.className = ctx.from === "note" ? "btn sub" : "btn";
-      copyBtn.textContent = "つづくノートへ送る";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn pressable";
+    btn.style.width = "100%";
+    if (ctx.from === "note" && envMode !== "manual") {
+      btn.textContent = "つづくノートに戻る";
+      btn.onclick = goBackToOrigin;
+    } else if (ctx.from === "note" && envMode === "manual") {
+      btn.textContent = "結果をコピーしてノートへ戻る";
+      btn.onclick = async () => {
+        const items = lastFinishedAttempts.length ? lastFinishedAttempts : loadQuizLog();
+        if (items.length) {
+          const code = encodeTqr1Code(items);
+          const copied = await copyTextToClipboard(code);
+          if (!copied) {
+            const outEl = $("copySyncOut");
+            if (outEl) {
+              outEl.value = code;
+              outEl.classList.remove("hidden");
+              outEl.select();
+              try { document.execCommand("copy"); } catch(e) {}
+            }
+          }
+        }
+        goBackToOrigin();
+      };
+    } else if (sessionWrongList.length > 0) {
+      btn.textContent = "間違えた" + sessionWrongList.length + "問を解き直す";
+      btn.onclick = () => startQuiz(shuffle(sessionWrongList), true);
     } else {
-      badgeWrap.innerHTML = "<span class='sync-badge'>反映済み</span> 同じSafariタブは自動反映されます。ホーム画面版へは下から送れます。";
-      copyBtn.className = "btn sub";
-      copyBtn.textContent = "つづくノートへ送る";
+      btn.textContent = "もう5問";
+      btn.onclick = () => startQuiz(pickWeakPool(5), false);
     }
+    primaryActions.appendChild(btn);
+  }
+
+  const autoSyncNote = $("rAutoSyncNote");
+  if (autoSyncNote) {
+    autoSyncNote.classList.toggle("hidden", envMode === "manual");
   }
 
   clearSession();
   $("quizCard").classList.add("hidden");
   $("resultCard").classList.remove("hidden");
-  $("statsCard").classList.remove("hidden");
+  $("statsCard").classList.add("hidden");
+  $("rSyncPanel").classList.add("hidden");
   $("copySyncStatus").classList.add("hidden");
   $("copySyncOut").classList.add("hidden");
-  const pct = session.answered ? Math.round(session.score / session.answered * 100) : 0;
-  $("rScore").textContent = session.score + " / " + session.answered + " 問（" + pct + "%）";
-  $("rMsg").textContent = pct >= 80 ? "好調です。この調子で範囲を広げましょう。" : pct >= 60 ? "合格ライン（60%）相当。間違えた分野を解説で固めましょう。" : "まずは間違えた分野の解説を図から読み直すのが近道です。";
-  if (session.wrong.length) {
-    $("rWrong").innerHTML = "<h3>今回間違えた問題（" + session.wrong.length + "問）</h3>" + session.wrong.map(q =>
-      "<p>・[" + esc(q.chapter) + "] " + esc(q.stem.slice(0, 60)) + "…　" + learnLinkHtml(q) + "</p>").join("");
+  $("rScore").textContent = session.answered + "問中 " + session.score + "問 正解";
+  const wrongBlock = $("rWrong");
+  if (sessionWrongList.length > 0) {
+    wrongBlock.classList.remove("hidden");
+    wrongBlock.innerHTML = "<h3>今回間違えた問題（" + sessionWrongList.length + "）</h3><ul class='r-wrong-list'>" +
+      sessionWrongList.map(q =>
+        "<li>・" + esc(q.stem.slice(0, 48)) + "… <a href='" + esc(learnHref(q)) + "'>解説 ›</a></li>"
+      ).join("") + "</ul>";
   } else {
-    $("rWrong").innerHTML = "<p>今回は間違えた問題がありません。</p>";
+    wrongBlock.innerHTML = "";
+    wrongBlock.classList.add("hidden");
   }
-  renderStats("rStats", "rNext");
   session = null;
 }
 
-// P0-4c: Common 44px return bar when ?from=note|learn|anim
+// Common 44px return bar when ?from=note|learn|anim
 (function initReturnBar() {
   const ctx = getQueryContext();
   if (!ctx.from) return;
@@ -728,23 +873,36 @@ function finishQuiz() {
   if (!left) return;
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "return-bar-btn";
+  btn.className = "return-bar-btn pressable";
   btn.textContent = label;
   btn.onclick = goBackToOrigin;
   left.innerHTML = "";
   left.appendChild(btn);
 })();
 
-$("startBtn").onclick = () => {
-  let pool = shuffle(getFilteredPool());
-  const n = parseInt($("countSel").value, 10);
-  if (n > 0) pool = pool.slice(0, n);
-  session = null; startQuiz(pool, false);
+$("primaryStartBtn").onclick = () => {
+  const wrongIds = getUnresolvedWrongIds();
+  if (wrongIds.length > 0) {
+    startQuiz(shuffle(BANK.filter(q => wrongIds.includes(q.id))), true);
+  } else {
+    startQuiz(pickWeakPool(5), false);
+  }
 };
-$("wrongBtn").onclick = () => {
-  const ids = loadWrong();
-  const pool = shuffle(BANK.filter(q => ids.includes(q.id)));
-  startQuiz(pool, true);
+$("countChips").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip-btn");
+  if (!btn) return;
+  const n = parseInt(btn.getAttribute("data-count"), 10);
+  if (!Number.isInteger(n) || n <= 0) return;
+  selectedCount = n;
+  $("countChips").querySelectorAll(".chip-btn").forEach(b => {
+    b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+  });
+});
+$("startFilteredBtn").onclick = () => {
+  let pool = shuffle(getFilteredPool());
+  pool = pool.slice(0, Math.min(selectedCount, pool.length));
+  session = null;
+  startQuiz(pool, false);
 };
 $("nextBtn").onclick = () => {
   session.idx++;
@@ -762,12 +920,15 @@ $("againBtn").onclick = () => {
   clearSession();
   $("resultCard").classList.add("hidden");
   $("setupCard").classList.remove("hidden");
+  $("statsCard").classList.remove("hidden");
   renderStats("sStats", "sNext");
 };
 $("copySyncBtn").onclick = async () => {
   const items = lastFinishedAttempts.length ? lastFinishedAttempts : loadQuizLog();
+  const panelEl = $("rSyncPanel");
   const statusEl = $("copySyncStatus");
   const outEl = $("copySyncOut");
+  panelEl.classList.remove("hidden");
   if (!items.length) {
     statusEl.textContent = "送る解答履歴がありません。";
     statusEl.classList.remove("hidden");
@@ -775,28 +936,30 @@ $("copySyncBtn").onclick = async () => {
   }
   const code = encodeTqr1Code(items);
   outEl.value = code;
-  let copied = false;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    try {
-      await navigator.clipboard.writeText(code);
-      copied = true;
-    } catch(e) {}
-  }
+  let copied = await copyTextToClipboard(code);
   if (!copied) {
     outEl.classList.remove("hidden");
     outEl.select();
     try { copied = document.execCommand("copy"); } catch(e) {}
   }
   statusEl.textContent = copied
-    ? "コピーしました（" + items.length + "件）。つづくノートの「貼り付けて取り込む」に貼り付けてください。"
-    : "下のコードをコピーして、つづくノートの「貼り付けて取り込む」に貼り付けてください。";
+    ? "コピーしました（" + items.length + "件）。つづくノートの「読み込む」から貼り付けてください。"
+    : "下のコードをコピーして、つづくノートの「読み込む」から貼り付けてください。";
   statusEl.classList.remove("hidden");
 };
 $("resetBtn").onclick = () => {
-  if (confirm("この端末に保存された解答履歴と間違えた問題を全て消します。よろしいですか？")) {
-    localStorage.removeItem(LS_STATS); localStorage.removeItem(LS_WRONG); localStorage.removeItem(LS_LOG); clearSession();
-    renderStats("sStats", "sNext");
-  }
+  $("resetConfirmWrap").classList.remove("hidden");
+};
+$("resetCancelBtn").onclick = () => {
+  $("resetConfirmWrap").classList.add("hidden");
+};
+$("resetDoBtn").onclick = () => {
+  localStorage.removeItem(LS_STATS);
+  localStorage.removeItem(LS_WRONG);
+  localStorage.removeItem(LS_LOG);
+  clearSession();
+  $("resetConfirmWrap").classList.add("hidden");
+  renderStats("sStats", "sNext");
 };
 
 // 初期化
@@ -848,6 +1011,8 @@ renderStats("sStats", "sNext");
     }
     banner.classList.remove("hidden");
   }
+  const filterFold = $("filterFold");
+  if (filterFold) filterFold.open = true;
 })();
 
 // ?ids=15,108 または ?n=5 自動開始対応（つづくノート・図解からの出題）

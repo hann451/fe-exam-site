@@ -8,67 +8,53 @@
 <title>動きで分かる解説｜FE学習サイト</title>
 <style>
 :root{
-  --bg:#f7f5f0; --paper:#fffdf8; --ink:#1c2430; --muted:#525c69; --line:#ddd6c8;
-  --navy:#16324f; --navy2:#1f4a73; --accent:#c2410c; --accent-soft:#fdeee3;
-  --teal:#0f766e; --teal-soft:#e0f2f0; --gold:#9a4708; --gold-soft:#fdf3d7;
-  --blue-soft:#e6eef7; --radius:14px; --shadow:0 2px 14px rgba(22,50,79,.08);
+  color-scheme:light dark;
+  --bg:#f6f6f3; --surface:#ffffff; --ink:#222222; --muted:#595959; --line:#d8d8d2;
+  --focus:#e06a00; --btn:#222222; --btn-ink:#ffffff; --radius:14px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#12161d; --paper:#1a2029; --ink:#eef1f5; --muted:#b0b9c6; --line:#333d4b;
-    --navy:#7fb0dd; --navy2:#a8c8ea; --accent:#fb923c; --accent-soft:#3a2417;
-    --teal:#2dd4bf; --teal-soft:#123330; --gold:#fbbf24; --gold-soft:#332a10;
-    --blue-soft:#1d2c40; --shadow:0 2px 14px rgba(0,0,0,.4);
+    --bg:#111111; --surface:#1d1d1d; --ink:#ededed; --muted:#a6a6a6; --line:#343434;
+    --focus:#ff9a3d; --btn:#ededed; --btn-ink:#111111;
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7;font-size:16px}
-.topbar{position:sticky;top:0;z-index:25;min-height:44px;background:var(--navy);color:#fff;padding:4px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-@media (prefers-color-scheme: dark){.topbar{background:#0d1622;border-bottom:1px solid var(--line)}}
-.topbar-nav{display:flex;align-items:center;gap:12px}
-.topbar a{color:#ffd9a8;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.back-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none}
-.wrap{max-width:940px;margin:0 auto;padding:18px 14px 56px}
-h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
-.lead{color:var(--muted);margin:0 0 16px;font-size:15px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
-.field-head{margin:16px 0 8px;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-.field-head:first-of-type{margin-top:0}
-.published-grid{display:grid;gap:10px}
-.published-link{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:transform 80ms ease,border-color 120ms ease}
-.published-link:hover{border-color:var(--navy)}
-.published-link:active{transform:scale(.99)}
-.published-link b{display:block;font-size:16.5px;color:var(--ink)}
-.published-link .pub-meta{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
-.published-link p{margin:4px 0 0;font-size:14px;color:var(--muted)}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-variant-numeric:tabular-nums}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.topbar{height:48px;background:var(--surface);border-bottom:1px solid var(--line);padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.topbar-nav{display:flex;align-items:center;gap:14px}
+.topbar a{color:var(--ink);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.back-btn{min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 48px}
+h1{font-size:22px;margin:4px 0 6px;line-height:1.35}
+.lead{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.field-head{margin:18px 0 8px;font-size:13px;font-weight:700;color:var(--muted)}
+.published-grid{display:flex;flex-direction:column;gap:10px}
+.published-link{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.published-link:hover{border-color:var(--focus)}
+.published-link b{display:block;font-size:16.5px}
+.published-link p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .stat-label{font-size:12px;color:var(--muted);font-weight:700;display:block}
-.stat-val{font-size:22px;font-weight:900;color:var(--ink)}
+.stat-val{font-size:20px;font-weight:700}
 .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
-.bar>i{display:block;height:100%;background:var(--teal)}
+.bar>i{display:block;height:100%;background:var(--focus)}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#0d1622}}
+.chip{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 .unit-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .unit-row{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.unit-row.is-pub{border-color:var(--teal);background:var(--paper)}
-.unit-main{min-width:0;flex:1 1 220px}
-.unit-title{font-weight:700;font-size:15px}
+.unit-title{font-weight:700;font-size:14.5px}
 .unit-sub{font-size:13px;color:var(--muted);margin-top:2px}
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--blue-soft);color:var(--navy)}
-.badge.is-req{background:var(--accent-soft);color:var(--accent)}
-.badge.is-pub{background:var(--teal-soft);color:var(--teal)}
-.badge.is-draft{background:var(--gold-soft);color:var(--gold)}
-.open-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
-@media (prefers-color-scheme: dark){.open-btn{color:#12161d}}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+.open-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;background:var(--btn);color:var(--btn-ink);font-size:13px;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div id="topbarLeft"><strong>FE学習サイト</strong></div>
+  <div id="topbarLeft"><strong>動きで分かる解説</strong></div>
   <nav class="topbar-nav" aria-label="サイト移動">
     <a href="../index.html">トップ</a>
     <a href="../learn.html">解説</a>
@@ -77,15 +63,12 @@ h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
 </div>
 <main class="wrap">
   <h1>動きで分かる解説</h1>
-  <p class="lead">基本情報技術者試験のアルゴリズムやデータ構造を、1ステップずつ動かしながら確認できます。</p>
+  <p class="lead">基本情報技術者試験のアルゴリズムとデータ構造を、1ステップずつ見ます。</p>
 
-  <section class="card" aria-label="公開済みのアニメーション">
-    <h2 style="margin:0 0 10px;font-size:18px">いま使える図解アニメーション</h2>
-    <div class="published-grid" id="publishedList"></div>
-  </section>
+  <div class="published-grid" id="publishedList"></div>
 
   <section class="card" id="devCoverageCard" aria-label="55単元の網羅状況" hidden>
-    <h2 style="margin:0 0 10px;font-size:18px">55単元の視覚資料割り当て表（開発用・網羅率）</h2>
+    <h2 style="margin:0 0 10px;font-size:17px">55単元の視覚資料割り当て表（開発用）</h2>
     <div class="stats-grid" id="covStats"></div>
     <div class="filters" id="covFilters" role="group" aria-label="絞り込み">
       <button type="button" class="chip" data-filter="all" aria-pressed="true">すべて (55)</button>
@@ -101,7 +84,18 @@ h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
   </section>
 </main>
 <script src="../anim-map.js"></script>
-<script>
+<script type="module">
+const STORY_META = {
+  'bubble-sort': { title: 'バブルソート', goal: '隣同士を比べて並べ替える動きを順に見ます。' },
+  'search-sort': { title: '探す・並べ替える', goal: '探し方と並べ替え方の基本を1つずつ見ます。' },
+  'array-scan': { title: '配列の番号と走査', goal: '並んだ箱を番号で呼び、1つずつ調べる動きを見ます。' },
+  'pseudo-trace': { title: '擬似言語を1行ずつ追う', goal: '命令を上から1行ずつ読み、箱の値がどう変わるか見ます。' },
+  'call-stack': { title: '関数を呼ぶとどうなるか', goal: '別の部屋で仕事をして、答えを持ち帰る動きを見ます。' },
+  'stack-queue-list': { title: 'スタック・キュー・連結リスト', goal: 'データの出し入れと、つなぎ方の違いを見ます。' },
+  'ds-basics': { title: '配列とリスト・逆ポーランド記法', goal: '途中に1つ入れる手順と、式の計算手順を見ます。' },
+  'recursion-tree': { title: '再帰と木のたどり方', goal: '自分を呼ぶ動きと、木をたどる3つの順番を見ます。' },
+};
+
 (async function () {
   const params = new URLSearchParams(location.search);
   const isDev = params.get('dev') === '1';
@@ -135,10 +129,8 @@ h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
   const res = await fetch('../visual/manifest.json', { cache: 'no-cache' });
   const manifest = await res.json();
   const units = manifest.units || [];
-  // Order matches visual/manifest.json (same order as fe-sample.json Unit Map)
   const published = units.filter((u) => u.status === 'published' && u.href);
 
-  // Group published animations by subject/field in Unit Map order
   const pubEl = document.getElementById('publishedList');
   const groups = new Map();
   for (const u of published) {
@@ -151,19 +143,18 @@ h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
   for (const [groupLabel, list] of groups.entries()) {
     pubHtml += `<div class="field-head">${esc(groupLabel)}</div>`;
     for (const u of list) {
-      const animEntry = typeof ANIM_MAP !== 'undefined' && u.slug ? ANIM_MAP[u.slug] : null;
-      const title = animEntry ? animEntry.title : u.title;
+      const meta = STORY_META[u.slug] || {};
+      const title = meta.title || u.title;
+      const goal = meta.goal || u.summary;
       const href = '../' + u.href + passQuery;
       pubHtml += `<a class="published-link" href="${esc(href)}">
-        <div class="pub-meta">${esc(u.unitId)}｜${esc(u.title)}</div>
         <b>▶ ${esc(title)}</b>
-        <p>${esc(u.summary)}</p>
+        <p>${esc(goal)}</p>
       </a>`;
     }
   }
   pubEl.innerHTML = pubHtml;
 
-  // Show 55-unit coverage table only with ?dev=1 (P1-6a)
   if (!isDev) return;
 
   const devCard = document.getElementById('devCoverageCard');
@@ -195,14 +186,14 @@ h1{font-size:clamp(22px,5.5vw,28px);margin:4px 0 6px;line-height:1.35}
     listEl.innerHTML = filtered.map((u) => {
       const formLabel = manifest.forms?.[u.form]?.label || u.form;
       const statusBadge = u.status === 'published'
-        ? '<span class="badge is-pub">公開済み</span>'
+        ? '<span class="badge">公開済み</span>'
         : u.status === 'draft'
-          ? '<span class="badge is-draft">先行連携</span>'
+          ? '<span class="badge">先行連携</span>'
           : '<span class="badge">計画中</span>';
-      const reqBadge = u.required ? '<span class="badge is-req">必須</span>' : '';
+      const reqBadge = u.required ? '<span class="badge">必須</span>' : '';
       const openHref = u.href ? '../' + u.href : null;
-      return `<li class="unit-row ${u.status === 'published' ? 'is-pub' : ''}">
-        <div class="unit-main">
+      return `<li class="unit-row">
+        <div>
           <div class="unit-title">${esc(u.unitId)} ${esc(u.title)}</div>
           <div class="unit-sub">${esc(u.summary)}</div>
           <div class="badges">

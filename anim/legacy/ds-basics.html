@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>配列とリストの挿入・削除／逆ポーランド記法｜動きで分かる解説｜FE学習サイト</title>
+<link rel="stylesheet" href="./player.css">
+</head>
+<body>
+<div id="animApp"></div>
+<script src="../../unit-map.js"></script>
+<script src="../../ref-map.js"></script>
+<script src="../../anim-map.js"></script>
+<script type="module">
+  import { mountPlayer } from './player.js';
+  import { dsBasicsScene } from '../scenes/ds-basics.js';
+  mountPlayer(document.getElementById('animApp'), dsBasicsScene);
+</script>
+</body>
+</html>

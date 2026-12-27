@@ -1,0 +1,250 @@
+#!/usr/bin/env node
+/**
+ * Check all v2 beginner stories against P1-P8, glossary, state consistency,
+ * anim-map.js alignment, and HTML purity (no tabs/sliders/legends/counters).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { VALID_OPS, createInitialState, applyStep, computeState } from '../anim/core/story.js';
+import { validateChapterGlossary } from '../anim/core/glossary.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const siteDir = path.resolve(__dirname, '..');
+
+const SLUGS = [
+  'bubble-sort',
+  'search-sort',
+  'array-scan',
+  'pseudo-trace',
+  'call-stack',
+  'stack-queue-list',
+  'ds-basics',
+  'recursion-tree',
+];
+
+const VALID_LAYOUTS = new Set(['row', 'stack', 'tree', 'rooms', 'grid', 'code+boxes']);
+
+const errors = [];
+function fail(scope, msg) {
+  errors.push(`[${scope}] ${msg}`);
+}
+
+export function measureSayWidth(str) {
+  let w = 0;
+  for (const ch of str) {
+    const code = ch.codePointAt(0);
+    w += code <= 0x7e || (code >= 0xff61 && code <= 0xff9f) ? 0.5 : 1;
+  }
+  return w;
+}
+
+function serializeState(s) {
+  return JSON.stringify({
+    order: s.order,
+    hidden: [...s.hidden].sort(),
+    done: [...s.done].sort(),
+    values: s.values,
+    badges: s.badges,
+    links: s.links,
+    tubes: s.tubes,
+    focus: s.focus,
+    cursor: s.cursor,
+  });
+}
+
+// Load ANIM_MAP
+const animCtx = {};
+vm.runInNewContext(
+  `${fs.readFileSync(path.join(siteDir, 'anim-map.js'), 'utf8')}\nthis.__ANIM_MAP__ = ANIM_MAP;`,
+  animCtx
+);
+const animMap = animCtx.__ANIM_MAP__;
+
+let totalChapters = 0;
+let totalSteps = 0;
+
+for (const slug of SLUGS) {
+  const storyPath = path.join(siteDir, 'anim/stories', `${slug}.js`);
+  const htmlPath = path.join(siteDir, 'anim', `${slug}.html`);
+  const legacyHtmlPath = path.join(siteDir, 'anim/legacy', `${slug}.html`);
+
+  if (!fs.existsSync(storyPath)) {
+    fail(slug, `missing story file: ${storyPath}`);
+    continue;
+  }
+  if (!fs.existsSync(htmlPath)) fail(slug, `missing html file: ${htmlPath}`);
+  if (!fs.existsSync(legacyHtmlPath)) fail(slug, `missing legacy html file: ${legacyHtmlPath}`);
+
+  // Check 10: HTML & core purity (no tabs, sliders, speed, legends, counters, tables)
+  if (fs.existsSync(htmlPath)) {
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    const forbidden = [
+      'role="tablist"',
+      'data-mode',
+      'type="range"',
+      'anim-legend',
+      'anim-counters',
+      'anim-vars',
+      'anim-think',
+      'anim-focus-chip',
+      '<table',
+      'btnSpeed',
+    ];
+    for (const tok of forbidden) {
+      if (html.includes(tok)) {
+        fail(`${slug}.html`, `forbidden v1 UI token found: ${tok}`);
+      }
+    }
+    if (!html.includes(`stories/${slug}.js`) || !html.includes('core/story.js')) {
+      fail(`${slug}.html`, 'must import core/story.js and stories/<slug>.js');
+    }
+  }
+
+  const mod = await import(pathToFileURL(storyPath).href);
+  const story = mod.default;
+  if (!story || story.slug !== slug) {
+    fail(slug, 'story default export missing or slug mismatch');
+    continue;
+  }
+
+  const chapters = story.chapters || [];
+  const basicCount = chapters.filter((c) => c.level === 'basic').length;
+  const advCount = chapters.filter((c) => c.level === 'advanced').length;
+  if (basicCount < 2 || basicCount > 4) {
+    fail(slug, `P7: basic chapters count must be 2..4 (got ${basicCount})`);
+  }
+  if (advCount > 2) {
+    fail(slug, `P7: advanced chapters count must be 0..2 (got ${advCount})`);
+  }
+
+  const chapterIds = new Set(chapters.map((c) => c.id));
+
+  // Check 9: quizChapter matches ANIM_MAP[slug].cases
+  const mapEntry = animMap[slug];
+  if (!mapEntry) {
+    fail(slug, 'missing entry in ANIM_MAP');
+  } else {
+    const expectedQIds = Object.keys(mapEntry.cases || {})
+      .map((k) => Number(k.replace(/^q/, '')))
+      .sort((a, b) => a - b);
+    const actualQIds = Object.keys(story.quizChapter || {})
+      .map(Number)
+      .sort((a, b) => a - b);
+    if (JSON.stringify(expectedQIds) !== JSON.stringify(actualQIds)) {
+      fail(
+        slug,
+        `Check 9: quizChapter keys [${actualQIds}] do not match ANIM_MAP cases [${expectedQIds}]`
+      );
+    }
+    for (const [qNum, chId] of Object.entries(story.quizChapter || {})) {
+      if (!chapterIds.has(chId)) {
+        fail(slug, `Check 9: quizChapter[${qNum}] points to unknown chapter "${chId}"`);
+      }
+    }
+  }
+
+  for (const ch of chapters) {
+    totalChapters += 1;
+    const scope = `${slug}/${ch.id}`;
+    if (!VALID_LAYOUTS.has(ch.layout)) {
+      fail(scope, `invalid layout: ${ch.layout}`);
+    }
+
+    // Check 5: max 8 items (9 for grid)
+    const maxItems = ch.layout === 'grid' ? 9 : 8;
+    const itemCount = (ch.items || []).length;
+    if (itemCount > maxItems) {
+      fail(scope, `P6: items count ${itemCount} exceeds max ${maxItems}`);
+    }
+
+    // Check 6: step count 5..12 basic, 3..12 advanced
+    const steps = ch.steps || [];
+    const minSteps = ch.level === 'advanced' ? 3 : 5;
+    if (steps.length < minSteps || steps.length > 12) {
+      fail(scope, `P7: steps count ${steps.length} outside ${minSteps}..12 (${ch.level})`);
+    }
+
+    // Check 1 & 3: 1 op per step, note <= 2, say <= 22 full-width
+    let noteCount = 0;
+    for (let i = 0; i < steps.length; i += 1) {
+      totalSteps += 1;
+      const st = steps[i];
+      if (!VALID_OPS.has(st.op)) {
+        fail(scope, `step ${i}: invalid op "${st.op}"`);
+      }
+      if (st.op === 'note') noteCount += 1;
+      if (typeof st.say !== 'string' || st.say.length === 0) {
+        fail(scope, `step ${i}: missing say`);
+      } else {
+        const w = measureSayWidth(st.say);
+        if (w > 22) {
+          fail(scope, `P3 step ${i}: say width ${w} > 22 ("${st.say}")`);
+        }
+      }
+    }
+    if (noteCount > 2) {
+      fail(scope, `P2: note count ${noteCount} exceeds max 2`);
+    }
+
+    // Check 4: glossary paraphrase on first occurrence
+    const gViolations = validateChapterGlossary(ch);
+    for (const v of gViolations) {
+      fail(scope, `P4 glossary: "${v.term}" missing paraphrase "${v.paraphrase}" in "${v.text}"`);
+    }
+
+    // Check 2 & 8: focus <= 1 (or 2 adjacent in row) & state incremental consistency
+    let prev = createInitialState(ch);
+    for (let i = 0; i < steps.length; i += 1) {
+      const nextIncremental = applyStep(prev, steps[i]);
+      const nextFromZero = computeState(ch, i);
+      if (serializeState(nextIncremental) !== serializeState(nextFromZero)) {
+        fail(scope, `Check 8 step ${i}: computeState(0..${i}) differs from incremental applyStep`);
+        break;
+      }
+
+      if (Array.isArray(nextIncremental.focus)) {
+        if (nextIncremental.focus.length !== 2) {
+          fail(scope, `P1 step ${i}: focus array must have length 2`);
+        } else if (ch.layout !== 'row') {
+          fail(scope, `P1 step ${i}: 2-item focus only allowed in row layout`);
+        } else {
+          const [a, b] = nextIncremental.focus;
+          const ia = nextIncremental.order.indexOf(a);
+          const ib = nextIncremental.order.indexOf(b);
+          if (ia === -1 || ib === -1 || Math.abs(ia - ib) !== 1) {
+            fail(scope, `P1 step ${i}: focused pair [${a}, ${b}] are not adjacent in row`);
+          }
+        }
+      }
+      prev = nextIncremental;
+    }
+
+    // Check 7: expectEnd
+    const finalState = computeState(ch, steps.length - 1);
+    if (typeof ch.expectEnd !== 'function') {
+      fail(scope, 'Check 7: missing expectEnd function');
+    } else if (!ch.expectEnd(finalState)) {
+      fail(scope, 'Check 7: expectEnd(finalState) returned false');
+    }
+  }
+}
+
+// Check story.js and story.css for forbidden v1 UI tokens
+for (const coreFile of ['anim/core/story.js', 'anim/core/story.css']) {
+  const txt = fs.readFileSync(path.join(siteDir, coreFile), 'utf8');
+  for (const tok of ['role="tablist"', 'type="range"', 'anim-legend', 'anim-counters', 'anim-vars', 'anim-think']) {
+    if (txt.includes(tok)) fail(coreFile, `Check 10: forbidden v1 token "${tok}"`);
+  }
+}
+
+if (errors.length > 0) {
+  console.error(`check-stories FAILED (${errors.length} error(s)):`);
+  for (const e of errors) console.error('  -', e);
+  process.exit(1);
+}
+
+console.log(
+  `check-stories PASSED: ${SLUGS.length} stories, ${totalChapters} chapters, ${totalSteps} steps, 0 errors.`
+);

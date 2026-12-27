@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>再帰と木の走査｜動きで分かる解説｜FE学習サイト</title>
+<link rel="stylesheet" href="./player.css">
+</head>
+<body>
+<div id="animApp"></div>
+<script src="../../unit-map.js"></script>
+<script src="../../ref-map.js"></script>
+<script src="../../anim-map.js"></script>
+<script type="module">
+  import { mountPlayer } from './player.js';
+  import { recursionTreeScene } from '../scenes/recursion-tree.js';
+  mountPlayer(document.getElementById('animApp'), recursionTreeScene);
+</script>
+</body>
+</html>
