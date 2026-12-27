@@ -7,7 +7,8 @@ const UNIT_MAP = {
     chapter: "第1章 基礎理論",
     units: ["数値表現と基数変換"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-radix"
   },
   "fe-a-0102": {
     title: "論理演算と集合",
@@ -15,7 +16,8 @@ const UNIT_MAP = {
     chapter: "第1章 基礎理論",
     units: ["論理演算と集合"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-logic"
   },
   "fe-a-0201": {
     title: "基本のデータ構造",
@@ -31,7 +33,8 @@ const UNIT_MAP = {
     chapter: "第1章 基礎理論",
     units: ["計算量とアルゴリズム基礎"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-complexity"
   },
   "fe-b-0101": {
     title: "擬似言語の読み方と値の追跡",
@@ -47,7 +50,8 @@ const UNIT_MAP = {
     chapter: "第1章 基礎理論",
     units: ["確率と統計"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-prob"
   },
   "fe-a-0104": {
     title: "情報量・符号化・誤り検出",
@@ -71,7 +75,8 @@ const UNIT_MAP = {
     chapter: "第2章 コンピュータシステム",
     units: ["CPUと命令実行"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-cpu-perf"
   },
   "fe-a-0302": {
     title: "記憶階層とキャッシュ",
@@ -79,7 +84,8 @@ const UNIT_MAP = {
     chapter: "第2章 コンピュータシステム",
     units: ["キャッシュとメモリ","補助記憶とRAID"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-mem-hierarchy"
   },
   "fe-a-0303": {
     title: "入出力装置とインタフェース",
@@ -87,7 +93,8 @@ const UNIT_MAP = {
     chapter: "第2章 コンピュータシステム",
     units: ["CPUと命令実行"],
     learnCover: "partial",
-    quizCover: "partial"
+    quizCover: "partial",
+    learnSpot: "r-interrupt"
   },
   "fe-b-2001": {
     title: "関数と引数の受け渡し",
@@ -167,7 +174,8 @@ const UNIT_MAP = {
     chapter: "第5章 セキュリティ",
     units: ["攻撃手法"],
     learnCover: "partial",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-attacks"
   },
   "fe-a-0701": {
     title: "暗号と認証の技術",
@@ -175,7 +183,8 @@ const UNIT_MAP = {
     chapter: "第5章 セキュリティ",
     units: ["暗号と認証"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-pki-sign"
   },
   "fe-a-0702": {
     title: "技術的・組織的なセキュリティ対策",
@@ -183,7 +192,8 @@ const UNIT_MAP = {
     chapter: "第5章 セキュリティ",
     units: ["対策技術とセキュリティ管理"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-auth"
   },
   "fe-b-0201": {
     title: "事例で読む脆弱性とインシデント対応",
@@ -199,7 +209,8 @@ const UNIT_MAP = {
     chapter: "第4章 データベース",
     units: ["関係モデルと正規化"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-norm"
   },
   "fe-a-0502": {
     title: "SQLによるデータ操作",
@@ -207,7 +218,8 @@ const UNIT_MAP = {
     chapter: "第4章 データベース",
     units: ["SQL"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-sql-basic"
   },
   "fe-a-2006": {
     title: "トランザクションと障害回復",
@@ -215,7 +227,8 @@ const UNIT_MAP = {
     chapter: "第4章 データベース",
     units: ["トランザクションと障害回復"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-acid"
   },
   "fe-b-0105": {
     title: "探索・整列の手順追跡",
@@ -231,7 +244,8 @@ const UNIT_MAP = {
     chapter: "第3章 ネットワーク",
     units: ["TCP/IPとプロトコル","LANとネットワーク機器","伝送時間の計算"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-net-device"
   },
   "fe-a-0602": {
     title: "アドレス設計と応用プロトコル",
@@ -239,7 +253,8 @@ const UNIT_MAP = {
     chapter: "第3章 ネットワーク",
     units: ["IPアドレスとサブネット","TCP/IPとプロトコル"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-subnet"
   },
   "fe-b-0202": {
     title: "認証・アクセス制御の設計判断",
@@ -311,7 +326,8 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["プロジェクトマネジメント"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-wbs"
   },
   "fe-a-0902": {
     title: "スケジュール管理と日程計算",
@@ -319,7 +335,8 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["プロジェクトマネジメント"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-arrow"
   },
   "fe-a-0903": {
     title: "コスト・品質・リスクの管理",
@@ -327,7 +344,8 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["プロジェクトマネジメント"],
     learnCover: "partial",
-    quizCover: "partial"
+    quizCover: "partial",
+    learnSpot: "r-fp"
   },
   "fe-b-2003": {
     title: "リスク評価と組織の対応",
@@ -343,7 +361,8 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["サービスマネジメントと監査"],
     learnCover: "partial",
-    quizCover: "partial"
+    quizCover: "partial",
+    learnSpot: "r-sla"
   },
   "fe-a-2011": {
     title: "サービス運用と設備管理",
@@ -351,7 +370,8 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["サービスマネジメントと監査"],
     learnCover: "partial",
-    quizCover: "partial"
+    quizCover: "partial",
+    learnSpot: "r-incident"
   },
   "fe-a-1002": {
     title: "システム監査",
@@ -375,7 +395,8 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["経営戦略とシステム戦略"],
     learnCover: "partial",
-    quizCover: "partial"
+    quizCover: "partial",
+    learnSpot: "r-erp"
   },
   "fe-a-1302": {
     title: "システム企画と調達",
@@ -391,7 +412,8 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["経営戦略とシステム戦略"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-swot"
   },
   "fe-a-2012": {
     title: "マーケティングの考え方",
@@ -431,7 +453,8 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["法務と標準化"],
     learnCover: "full",
-    quizCover: "full"
+    quizCover: "full",
+    learnSpot: "r-ip-law"
   },
   "fe-a-2014": {
     title: "セキュリティ・取引関連の法規と標準化",
@@ -439,6 +462,7 @@ const UNIT_MAP = {
     chapter: "第6章 マネジメント・ストラテジ",
     units: ["法務と標準化"],
     learnCover: "partial",
-    quizCover: "partial"
+    quizCover: "partial",
+    learnSpot: "r-trade-secret"
   }
 };

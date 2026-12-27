@@ -56,8 +56,60 @@ section[id], .card, .warn{scroll-margin-top:var(--sticky-offset, 120px)}
 .unit-anchor{display:block;scroll-margin-top:var(--sticky-offset, 120px)}
 .unit-cover-notice{background:var(--gold-soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 14px;color:var(--ink)}
 .unit-cover-notice.is-info{background:var(--teal-soft);border-left-color:var(--teal)}
-.is-unit-highlight{outline:3px solid var(--teal);outline-offset:3px;transition:outline-color .4s ease}
-@media (prefers-reduced-motion: reduce){.is-unit-highlight{transition:none}}
+.unit-cover-notice .notice-note{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:4px;line-height:1.5}
+.spot-block{margin:10px 0;border-radius:10px;max-width:100%;overflow-x:auto}
+@media(max-width:560px){
+  td{overflow-wrap:anywhere}
+  tr td:first-child{white-space:normal}
+}
+.is-landing-card{outline:2px solid var(--teal);outline-offset:2px}
+.sec-head.is-landing-card{border-radius:8px;padding:6px 10px}
+.is-answer-spot:not(tr){position:relative;background:var(--gold-soft)!important;border-left:4px solid var(--accent)!important;border-radius:10px;padding-top:38px;box-shadow:0 0 0 1px var(--accent-soft),var(--shadow)}
+.spot-block.is-answer-spot{padding:38px 10px 10px 12px}
+.is-answer-spot:not(tr)::before{content:"👉 答えはここ";position:absolute;top:8px;left:10px;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.02em}
+.is-answer-spot.is-unit-spot:not(tr)::before{content:"👉 この単元のポイント"}
+tr.is-answer-spot{background:var(--gold-soft)}
+tr.is-answer-spot td{background:var(--gold-soft)}
+tr.is-answer-spot>td:first-child{border-left:4px solid var(--accent);white-space:normal}
+tr.is-answer-spot>td:first-child::before{content:"👉 答えはここ";display:inline-block;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;line-height:1.35;white-space:nowrap}
+tr.is-answer-spot.is-unit-spot>td:first-child::before{content:"👉 この単元のポイント"}
+@media (prefers-color-scheme: dark){
+  .is-answer-spot:not(tr)::before,tr.is-answer-spot>td:first-child::before{color:#12161d}
+}
+.is-answer-spot:focus{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes spotPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(194,65,12,0)}
+  25%,75%{box-shadow:0 0 0 5px rgba(194,65,12,.38)}
+  50%{box-shadow:0 0 0 1px rgba(194,65,12,.12)}
+}
+@media (prefers-color-scheme: dark){
+  @keyframes spotPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(251,146,60,0)}
+    25%,75%{box-shadow:0 0 0 5px rgba(251,146,60,.42)}
+    50%{box-shadow:0 0 0 1px rgba(251,146,60,.16)}
+  }
+}
+.is-answer-spot.is-spot-pulse{animation:spotPulse 1.2s ease-in-out 1}
+@media (prefers-reduced-motion: reduce){.is-answer-spot.is-spot-pulse{animation:none!important}}
+/* bottom fixed landing bar */
+.landing-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);color:#fff;border-top:2px solid var(--accent);box-shadow:0 -4px 18px rgba(0,0,0,.2);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.landing-bar[hidden]{display:none}
+.landing-bar-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.landing-bar-label{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.landing-bar-actions{flex:none;display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.landing-bar-btn{font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:0 9px;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.2}
+.landing-bar-btn:hover{background:rgba(255,255,255,.24)}
+.landing-bar-btn:focus-visible{outline:3px solid #ffd9a8;outline-offset:1px}
+.landing-bar-btn.is-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.landing-bar-btn.is-close{min-width:44px;padding:0;font-size:18px}
+.landing-bar-btn[hidden]{display:none}
+@media (prefers-color-scheme: dark){
+  .landing-bar{background:#111a26;color:#eef1f5;border-top-color:var(--accent)}
+  .landing-bar-btn{background:rgba(255,255,255,.1);color:#eef1f5;border-color:rgba(255,255,255,.25)}
+  .landing-bar-btn.is-primary{background:var(--accent);border-color:var(--accent);color:#12161d}
+}
+body.has-landing-bar .scorebar{bottom:calc(var(--landing-bar-h,64px) + 10px)}
+body.has-landing-bar .wrap{padding-bottom:calc(72px + var(--landing-bar-h,64px))}
 /* hero */
 .hero{padding:34px 0 8px}
 .kicker{display:inline-block;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:999px}
@@ -245,7 +297,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-a-0101" class="unit-anchor" data-cover="full"></span><span id="fe-a-0102" class="unit-anchor" data-cover="full"></span><span id="fe-a-0103" class="unit-anchor" data-cover="full"></span>
 <h3>コンピュータは「0と1」だけで計算する</h3>
 <p class="onesum">2進数の変換は「桁の重み」の足し算。負の数は2の補数で表します。</p>
-<figure class="fig">
+<figure class="fig" data-spot="r-radix">
 <svg viewBox="0 0 640 150" role="img" aria-label="2進数1011の重みの図">
 <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2進数 1011 を10進数に直す</text>
 <g font-family="IBM Plex Mono,monospace">
@@ -268,12 +320,12 @@ details.acc[open]>summary::after{content:"\25B4"}
 <table>
 <tr><th style="width:32%">覚えること</th><th>中身</th></tr>
 <tr><td>単位</td><td>1バイト = 8ビット。KB・MB・GB は試験では原則 10³ ではなく文脈で判断（容量計算では 2¹⁰=1024 を使う問題が多い）</td></tr>
-<tr><td>負の数</td><td>2の補数で表す。8ビットで −1 は <code>11111111</code>。ビットを反転して1を足すと絶対値に戻る</td></tr>
-<tr><td>小数</td><td>浮動小数点数（IEEE 754）は「符号・指数部・仮数部」。桁落ち・情報落ちなどの誤差が頻出</td></tr>
-<tr><td>論理演算</td><td>AND（両方1で1）／OR（どちらか1で1）／XOR（異なれば1）／NOT（反転）。ベン図で考えると速い</td></tr>
+<tr data-spot="r-twos-range"><td>負の数</td><td>2の補数で表す。8ビットで −1 は <code>11111111</code>。ビットを反転して1を足すと絶対値に戻る</td></tr>
+<tr data-spot="r-float"><td>小数</td><td>浮動小数点数（IEEE 754）は「符号・指数部・仮数部」。桁落ち・情報落ちなどの誤差が頻出</td></tr>
+<tr data-spot="r-logic r-logic-basic r-set-logic"><td>論理演算</td><td>AND（両方1で1）／OR（どちらか1で1）／XOR（異なれば1）／NOT（反転）。ベン図で考えると速い</td></tr>
 <tr><td>シフト演算</td><td>左シフト1回＝2倍、右シフト1回＝1/2（算術シフトは符号を保持）</td></tr>
 </table>
-<div class="keybox">💡 <b>確率・統計の要点：</b>期待値は「値×確率」の合計。標準偏差はばらつきの指標。順列 nPr と組合せ nCr の使い分け（並べる＝順列、選ぶだけ＝組合せ）が計算問題の入口です。</div>
+<div class="keybox" data-spot="r-set-prob r-prob r-stats">💡 <b>確率・統計の要点：</b>期待値は「値×確率」の合計。標準偏差はばらつきの指標。順列 nPr と組合せ nCr の使い分け（並べる＝順列、選ぶだけ＝組合せ）が計算問題の入口です。</div>
 </details>
 </div>
 <div class="card">
@@ -299,13 +351,15 @@ details.acc[open]>summary::after{content:"\25B4"}
 </figure>
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 
+<div class="spot-block" data-spot="r-complexity">
 <table>
 <tr><th style="width:32%">探索の計算量</th><th>ポイント</th></tr>
-<tr><td>線形探索 O(n)</td><td>先頭から順に探す。平均 n/2 回の比較</td></tr>
+<tr data-spot="r-linear-search"><td>線形探索 O(n)</td><td>先頭から順に探す。平均 n/2 回の比較</td></tr>
 <tr><td>2分探索 O(log n)</td><td><strong>整列済み</strong>が前提。真ん中と比較して半分に絞る。n=1024 なら最大10回程度</td></tr>
 <tr><td>ハッシュ探索 O(1)</td><td>ハッシュ関数で格納位置を決める。衝突（シノニム）の対処が論点</td></tr>
 <tr><td>整列</td><td>バブル／選択／挿入は O(n²)、クイック／マージ／ヒープは O(n log n)</td></tr>
 </table>
+</div>
 </details>
 </div>
 </section>
@@ -319,7 +373,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-a-0301" class="unit-anchor" data-cover="full"></span><span id="fe-a-0302" class="unit-anchor" data-cover="full"></span><span id="fe-a-0303" class="unit-anchor" data-cover="partial"></span>
 <h3>メモリ階層：速いものは小さく、高くつく</h3>
 <p class="onesum">CPUに近いほど速くて小さい。要点表でCPU性能・RAIDまで確認します。</p>
-<figure class="fig">
+<figure class="fig" data-spot="r-cpu-arch r-cache-eat r-cache-write r-mem-hierarchy">
 <svg viewBox="0 0 640 240" role="img" aria-label="メモリ階層のピラミッド図">
 <polygon points="320,18 392,74 248,74" fill="#c2410c"/><text x="320" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">レジスタ</text>
 <polygon points="248,78 392,78 420,128 220,128" fill="#1f4a73"/><text x="320" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">キャッシュメモリ（SRAM）</text>
@@ -334,11 +388,11 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <table>
 <tr><th style="width:32%">用語</th><th>中身</th></tr>
-<tr><td>CPUの性能</td><td>MIPS（1秒間の命令実行数・百万単位）／クロック周波数。実行時間 ＝ 命令数 × CPI ÷ クロック周波数</td></tr>
-<tr><td>パイプライン</td><td>命令を「取出し→解読→実行…」に分け、流し込むことで並行処理。分岐で乱れる（分岐ハザード）</td></tr>
-<tr><td>DRAM / SRAM</td><td>DRAMは主記憶用・リフレッシュ必要・安い。SRAMはキャッシュ用・リフレッシュ不要・速い・高い</td></tr>
-<tr><td>割込み</td><td>処理を一時中断して優先処理へ。I/O完了・タイマ・例外（0除算など）が原因になる</td></tr>
-<tr><td>RAID</td><td>RAID0=高速化（冗長性なし）／RAID1=ミラーリング／RAID5=パリティ分散（1台故障まで耐える）</td></tr>
+<tr data-spot="r-cpu-perf"><td>CPUの性能</td><td>MIPS（1秒間の命令実行数・百万単位）／クロック周波数。実行時間 ＝ 命令数 × CPI ÷ クロック周波数</td></tr>
+<tr data-spot="r-pipeline"><td>パイプライン</td><td>命令を「取出し→解読→実行…」に分け、流し込むことで並行処理。分岐で乱れる（分岐ハザード）</td></tr>
+<tr data-spot="r-mem-type"><td>DRAM / SRAM</td><td>DRAMは主記憶用・リフレッシュ必要・安い。SRAMはキャッシュ用・リフレッシュ不要・速い・高い</td></tr>
+<tr data-spot="r-interrupt"><td>割込み</td><td>処理を一時中断して優先処理へ。I/O完了・タイマ・例外（0除算など）が原因になる</td></tr>
+<tr data-spot="r-raid r-raid-exact"><td>RAID</td><td>RAID0=高速化（冗長性なし）／RAID1=ミラーリング／RAID5=パリティ分散（1台故障まで耐える）</td></tr>
 </table>
 </details>
 </div>
@@ -346,7 +400,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-a-0401" class="unit-anchor" data-cover="full"></span><span id="fe-a-2002" class="unit-anchor" data-cover="partial"></span>
 <h3>稼働率の計算 — 直列は掛け算、並列は「両方壊れる確率」</h3>
 <p class="onesum">直列は掛け算、並列は「両方壊れる確率」から考える。公式セットもここです。</p>
-<figure class="fig">
+<figure class="fig" data-spot="r-availability">
 <svg viewBox="0 0 640 150" role="img" aria-label="直列と並列の稼働率の図">
 <text x="160" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">直列：両方が必要</text>
 <rect x="60" y="36" width="80" height="36" rx="8" fill="#1f4a73"/><text x="100" y="59" text-anchor="middle" font-size="13" fill="#fff">A 0.9</text>
@@ -362,7 +416,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 <p><span class="tag a">計算・頻出</span></p>
 
-<div class="keybox">📐 <b>公式セット：</b>稼働率 ＝ MTBF ÷ (MTBF ＋ MTTR)。MTBF=平均故障間隔（長いほど信頼性◎）、MTTR=平均修復時間（短いほど保守性◎）。応答時間・スループット・ターンアラウンドタイムの区別も頻出です。</div>
+<div class="keybox" data-spot="r-mtbf-mttr">📐 <b>公式セット：</b>稼働率 ＝ MTBF ÷ (MTBF ＋ MTTR)。MTBF=平均故障間隔（長いほど信頼性◎）、MTTR=平均修復時間（短いほど保守性◎）。応答時間・スループット・ターンアラウンドタイムの区別も頻出です。</div>
 </details>
 </div>
 </section>
@@ -374,7 +428,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-a-0601" class="unit-anchor" data-cover="full"></span><span id="fe-a-0602" class="unit-anchor" data-cover="full"></span>
 <h3>OSI基本参照モデル：7階層を「役割」で覚える</h3>
 <p class="onesum">7階層は役割で覚えるのが近道。プロトコルとサブネットの要点表つき。</p>
-<figure class="fig">
+<figure class="fig" data-spot="r-net-device">
 <svg viewBox="0 0 640 300" role="img" aria-label="OSI7階層とTCP/IPの対応図">
 <text x="170" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">OSI 7階層</text>
 <text x="470" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">TCP/IP 4階層・代表例</text>
@@ -398,14 +452,14 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <table>
 <tr><th style="width:32%">プロトコル</th><th>押さえる点</th></tr>
-<tr><td>TCP / UDP</td><td>TCP=信頼性あり（再送・順序制御・コネクション型）／UDP=高速・信頼性なし（DNS・VoIP・配信）</td></tr>
+<tr data-spot="r-tcp-udp"><td>TCP / UDP</td><td>TCP=信頼性あり（再送・順序制御・コネクション型）／UDP=高速・信頼性なし（DNS・VoIP・配信）</td></tr>
 <tr><td>IP / サブネット</td><td>IPv4は32ビット。ネットワーク部＋ホスト部。サブネットマスクで分割する</td></tr>
-<tr><td>DNS</td><td>ドメイン名⇔IPアドレスの変換。ポート53。再帰問合せと反復問合せ</td></tr>
-<tr><td>DHCP / NAT</td><td>DHCP=IPアドレス等の自動配布。NAT=プライベート⇔グローバル変換（NAPTはポート番号も変換し複数台同時接続可）</td></tr>
-<tr><td>ポート番号</td><td>HTTP 80／HTTPS 443／SMTP 25／POP3 110／DNS 53／FTP 20・21</td></tr>
-<tr><td>伝送時間</td><td>伝送時間 ＝ データ量 ÷ 回線速度 × 伝送効率を忘れずに（例：効率80%なら÷0.8）</td></tr>
+<tr data-spot="r-dns"><td>DNS</td><td>ドメイン名⇔IPアドレスの変換。ポート53。再帰問合せと反復問合せ</td></tr>
+<tr data-spot="r-dhcp r-private-ip"><td>DHCP / NAT</td><td>DHCP=IPアドレス等の自動配布。NAT=プライベート⇔グローバル変換（NAPTはポート番号も変換し複数台同時接続可）</td></tr>
+<tr data-spot="r-ports"><td>ポート番号</td><td>HTTP 80／HTTPS 443／SMTP 25／POP3 110／DNS 53／FTP 20・21</td></tr>
+<tr data-spot="r-trans-time"><td>伝送時間</td><td>伝送時間 ＝ データ量 ÷（回線速度 × 伝送効率）を忘れずに（例：効率80%なら÷0.8）</td></tr>
 </table>
-<div class="keybox">📐 <b>サブネット計算の型：</b>/26 ならホスト部は 32−26＝6ビット → アドレス総数 2⁶＝64個、実際に使えるのは先頭（ネットワークアドレス）と末尾（ブロードキャスト）を除く <b>62個</b>。この「−2」を落とさないことが得点差になります。下の計算ラボで練習できます。</div>
+<div class="keybox" data-spot="r-subnet">📐 <b>サブネット計算の型：</b>/26 ならホスト部は 32−26＝6ビット → アドレス総数 2⁶＝64個、実際に使えるのは先頭（ネットワークアドレス）と末尾（ブロードキャスト）を除く <b>62個</b>。この「−2」を落とさないことが得点差になります。下の計算ラボで練習できます。</div>
 </details>
 </div>
 </section>
@@ -418,7 +472,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-a-0501" class="unit-anchor" data-cover="full"></span><span id="fe-a-0502" class="unit-anchor" data-cover="full"></span><span id="fe-a-2006" class="unit-anchor" data-cover="full"></span>
 <h3>関係データベースは「表のつながり」で考える</h3>
 <p class="onesum">表は主キーと外部キーでつながる。SQLの型は要点表で確認します。</p>
-<figure class="fig">
+<figure class="fig" data-spot="r-db-keys">
 <svg viewBox="0 0 640 170" role="img" aria-label="主キーと外部キーの図">
 <rect x="30" y="30" width="250" height="110" rx="10" fill="#1f4a73" opacity=".1" stroke="#1f4a73"/>
 <text x="155" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">顧客表</text>
@@ -436,12 +490,13 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <table>
 <tr><th style="width:32%">SQL</th><th>型</th></tr>
-<tr><td>SELECT</td><td><code>SELECT 列 FROM 表 WHERE 条件 GROUP BY 列 HAVING 条件 ORDER BY 列</code>。WHEREは集計前、HAVINGは集計後の絞り込み</td></tr>
-<tr><td>JOIN</td><td>内部結合（INNER JOIN）は両表に一致する行だけ。左外部結合（LEFT JOIN）は左表の全行を残す</td></tr>
+<tr data-spot="r-sql-basic r-sql-distinct"><td>SELECT</td><td><code>SELECT 列 FROM 表 WHERE 条件 GROUP BY 列 HAVING 条件 ORDER BY 列</code>。WHEREは集計前、HAVINGは集計後の絞り込み</td></tr>
+<tr data-spot="r-sql-join"><td>JOIN</td><td>内部結合（INNER JOIN）は両表に一致する行だけ。左外部結合（LEFT JOIN）は左表の全行を残す</td></tr>
 <tr><td>集約関数</td><td>COUNT / SUM / AVG / MAX / MIN。COUNT(*)はNULL行も数え、COUNT(列)はNULLを除く</td></tr>
 <tr><td>副問合せ</td><td>WHERE の中に SELECT を入れる。IN・EXISTS・比較演算子と組み合わせる</td></tr>
 </table>
 </details>
+<div class="spot-block" data-spot="r-norm">
 <h3 style="margin-top:18px">正規化 — 「繰り返し」と「従属」をほどく3ステップ</h3>
 <p class="onesum">繰り返しと従属をほどく3ステップ。目的は更新時の不整合を防ぐことです。</p>
 <figure class="fig">
@@ -454,9 +509,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 </svg>
 <figcaption>第2正規形＝主キーの一部に依存する列を分離。第3正規形＝主キー以外に依存する列（推移的従属）を分離。目的は更新時の不整合（更新異常）を防ぐことです。</figcaption>
 </figure>
+</div>
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 
-<div class="keybox">🔒 <b>トランザクションとACID：</b>原子性（全部やるか全部やらない）・一貫性・独立性（隔離性）・耐久性。障害時はロールバック、正常終了でコミット。排他制御は「デッドロック」「ロストアップデート」とセットで覚えます。障害回復はチェックポイント＋ログ（更新前／更新後）で前進復帰（ロールフォワード）・後退復帰（ロールバック）。</div>
+<div class="keybox" data-spot="r-acid r-lock r-recovery">🔒 <b>トランザクションとACID：</b>原子性（全部やるか全部やらない）・一貫性・独立性（隔離性）・耐久性。障害時はロールバック、正常終了でコミット。排他制御は「デッドロック」「ロストアップデート」とセットで覚えます。障害回復はチェックポイント＋ログ（更新前／更新後）で前進復帰（ロールフォワード）・後退復帰（ロールバック）。</div>
 </details>
 </div>
 </section>
@@ -469,7 +525,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-a-0701" class="unit-anchor" data-cover="full"></span><span id="fe-a-0702" class="unit-anchor" data-cover="full"></span><span id="fe-a-2005" class="unit-anchor" data-cover="partial"></span>
 <h3>共通鍵と公開鍵 — 2つの暗号を混同しない</h3>
 <p class="onesum">暗号は「誰の鍵で何をするか」が全て。攻撃と対策の表もここです。</p>
-<figure class="fig">
+<figure class="fig" data-spot="r-crypto r-pki-sign">
 <svg viewBox="0 0 640 222" role="img" aria-label="公開鍵暗号とディジタル署名の図">
 <text x="160" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">公開鍵暗号（秘匿）</text>
 <rect x="30" y="36" width="110" height="40" rx="8" fill="#1f4a73"/><text x="85" y="61" text-anchor="middle" font-size="13" fill="#fff">送信者</text>
@@ -492,6 +548,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 <p><span class="tag a">最頻出</span></p>
 
+<div class="spot-block" data-spot="r-attacks">
 <table>
 <tr><th style="width:32%">攻撃</th><th>手口と対策</th></tr>
 <tr><td>SQLインジェクション</td><td>入力にSQL断片を混入 → 対策はプレースホルダ（バインド機構）・入力検証</td></tr>
@@ -499,9 +556,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>CSRF</td><td>ログイン済み利用者に意図しないリクエストを送信させる → ワンタイムトークン確認</td></tr>
 <tr><td>フィッシング／標的型</td><td>偽サイト・偽メールで認証情報を窃取 → 送信ドメイン認証（SPF・DKIM・DMARC）</td></tr>
 <tr><td>DoS / DDoS</td><td>大量リクエストでサービス停止 → レート制限・分散対策</td></tr>
-<tr><td>ランサムウェア</td><td>データを暗号化し身代金を要求 → オフライン含むバックアップと早期隔離</td></tr>
+<tr data-spot="r-malware"><td>ランサムウェア</td><td>データを暗号化し身代金を要求 → オフライン含むバックアップと早期隔離</td></tr>
 </table>
-<div class="keybox">🛡 <b>認証の3要素：</b>知識（パスワード）・所持（ICカード／スマホ）・生体（指紋・顔）。2つ以上を組み合わせるのが多要素認証。ハッシュ関数（SHA-256など）は一方向で元に戻せない——パスワード保存や改ざん検知に使う。ソルトはレインボーテーブル対策。ISMS・リスクアセスメント（特定→分析→評価）も第6章とあわせて頻出です。</div>
+</div>
+<div class="keybox" data-spot="r-hash r-auth r-sec-mgmt">🛡 <b>認証の3要素：</b>知識（パスワード）・所持（ICカード／スマホ）・生体（指紋・顔）。2つ以上を組み合わせるのが多要素認証。ハッシュ関数（SHA-256など）は一方向で元に戻せない——パスワード保存や改ざん検知に使う。ソルトはレインボーテーブル対策。ISMS・リスクアセスメント（特定→分析→評価）も第6章とあわせて頻出です。</div>
 </details>
 </div>
 </section>
@@ -517,10 +575,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 <h3>プロジェクトマネジメント</h3>
 <p class="onesum">WBS・クリティカルパス・EVMなど、プロジェクト管理の用語表です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
-<tr><td>WBS</td><td>作業を階層的に分解したもの。スコープ定義の成果物</td></tr>
-<tr><td>アローダイアグラム</td><td>作業の順序と所要日数からクリティカルパス（最長経路＝遅延できない作業列）を求める</td></tr>
+<tr data-spot="r-pm-method r-wbs"><td>WBS</td><td>作業を階層的に分解したもの。スコープ定義の成果物</td></tr>
+<tr data-spot="r-arrow"><td>アローダイアグラム</td><td>作業の順序と所要日数からクリティカルパス（最長経路＝遅延できない作業列）を求める</td></tr>
 <tr><td>EVM</td><td>PV（計画価値）・EV（出来高）・AC（実コスト）。コスト効率 CPI＝EV÷AC、1未満はコスト超過</td></tr>
-<tr><td>ファンクションポイント法</td><td>機能の数と複雑さから規模を見積もる</td></tr>
+<tr data-spot="r-fp"><td>ファンクションポイント法</td><td>機能の数と複雑さから規模を見積もる</td></tr>
 <tr><td>テスト工程</td><td>単体→結合→システム→運用（受入）テスト。V字モデルで対応する設計工程と対になる</td></tr>
 </table></details>
 </div>
@@ -529,11 +587,11 @@ details.acc[open]>summary::after{content:"\25B4"}
 <h3>経営戦略・法務</h3>
 <p class="onesum">SWOT・PPMから著作権まで、経営と法務の用語表です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
-<tr><td>SWOT分析</td><td>内部の強み・弱み × 外部の機会・脅威</td></tr>
-<tr><td>PPM</td><td>市場成長率×市場占有率で「花形・金のなる木・問題児・負け犬」</td></tr>
-<tr><td>CRM / SCM / ERP</td><td>顧客関係／供給連鎖／基幹業務の統合管理</td></tr>
-<tr><td>著作権</td><td>プログラムは著作物。著作者人格権は譲渡不可。職務著作の要件も頻出</td></tr>
-<tr><td>不正競争防止法・個人情報保護法</td><td>営業秘密の3要件（秘密管理性・有用性・非公知性）。要配慮個人情報の扱い</td></tr>
+<tr data-spot="r-swot"><td>SWOT分析</td><td>内部の強み・弱み × 外部の機会・脅威</td></tr>
+<tr data-spot="r-ppm"><td>PPM</td><td>市場成長率×市場占有率で「花形・金のなる木・問題児・負け犬」</td></tr>
+<tr data-spot="r-sys-strategy r-erp"><td>CRM / SCM / ERP</td><td>顧客関係／供給連鎖／基幹業務の統合管理</td></tr>
+<tr data-spot="r-ip-law"><td>著作権</td><td>プログラムは著作物。著作者人格権は譲渡不可。職務著作の要件も頻出</td></tr>
+<tr data-spot="r-trade-secret"><td>不正競争防止法・個人情報保護法</td><td>営業秘密の3要件（秘密管理性・有用性・非公知性）。要配慮個人情報の扱い</td></tr>
 <tr><td>労働関連</td><td>労働者派遣（指揮命令は派遣先）と請負（指揮命令は請負側）の区別＝偽装請負問題</td></tr>
 </table></details>
 </div>
@@ -545,8 +603,8 @@ details.acc[open]>summary::after{content:"\25B4"}
 <p class="onesum">ITIL・SLA/SLO・インシデント管理など、ITサービス運用の基本用語です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
 <tr><td>ITIL</td><td>ITサービスマネジメントのベストプラクティス集。サービスデスクやインシデント管理などの枠組みを整理</td></tr>
-<tr><td>SLA / SLO</td><td>SLA（サービスレベル合意書）は提供者と利用者で合意する品質基準（稼働率・応答時間など）。SLOはその目標値</td></tr>
-<tr><td>インシデント管理と問題管理</td><td>インシデント管理は「まずサービスを迅速に復旧」、問題管理は「根本原因を究明して再発防止」</td></tr>
+<tr data-spot="r-sla"><td>SLA / SLO</td><td>SLA（サービスレベル合意書）は提供者と利用者で合意する品質基準（稼働率・応答時間など）。SLOはその目標値</td></tr>
+<tr data-spot="r-incident"><td>インシデント管理と問題管理</td><td>インシデント管理は「まずサービスを迅速に復旧」、問題管理は「根本原因を究明して再発防止」</td></tr>
 <tr><td>サービスデスク（SPOC）</td><td>利用者からの問い合わせを一元的に受け付ける単一窓口（Single Point of Contact）</td></tr>
 </table></details>
 </div>
@@ -555,7 +613,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <h3>システム監査</h3>
 <p class="onesum">監査人の独立性・監査手順・監査報告書など、システム監査の基本要点です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
-<tr><td>システム監査の目的</td><td>独立かつ専門的な立場から情報システムを点検・評価し、助言・勧告して信頼性・安全性・効率性を高める</td></tr>
+<tr data-spot="r-audit"><td>システム監査の目的</td><td>独立かつ専門的な立場から情報システムを点検・評価し、助言・勧告して信頼性・安全性・効率性を高める</td></tr>
 <tr><td>監査人の独立性</td><td>被監査部門から独立した立場を保つ。開発・運用に関与した本人は監査人にならない</td></tr>
 <tr><td>監査の手順</td><td>監査計画の立案 → 予備調査・本調査（監査証拠の収集・評価） → 監査報告書の提出 → フォローアップ（改善確認）</td></tr>
 <tr><td>監査報告書と改善命令</td><td>監査人は経営者へ報告・助言・勧告を行う。実際の改善指示・実施は経営者・被監査部門の責任</td></tr>
@@ -577,12 +635,12 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>1</td><td>稼働率計算</td><td>直列（掛け算）、並列（1−(1−R)²）、MTBF/MTTR、迂回回線の追加で目標稼働率を満たす条件 → 第2章・計算ラボ③</td></tr>
 <tr><td>2</td><td>キャッシュメモリ</td><td>ヒット率とアクセス時間から実効アクセス時間、ミス時のブロック転送、LRU置換え → 第2章</td></tr>
 <tr><td>3</td><td>プロセッサ性能</td><td>MIPS・CPI・命令ミックス・平均命令実行時間の換算 → 第2章</td></tr>
-<tr><td>4</td><td>仮想記憶</td><td>ページング、ページフォールトの原因、スラッシングの定義 → 第2章</td></tr>
+<tr data-spot="r-virtual-mem"><td>4</td><td>仮想記憶</td><td>ページング、ページフォールトの原因、スラッシングの定義 → 第2章</td></tr>
 <tr><td>5</td><td>関係データベース</td><td>正規化（第1〜第3正規形）、主キー制約（一意性＋非NULL）、SQL（GROUP BY、COUNT、結合）、関係代数の射影 → 第4章</td></tr>
 <tr><td>6</td><td>IPアドレス計算</td><td>サブネットマスク／プレフィックスからネットワークアドレス、ブロードキャスト、同一サブネット判定 → 第3章・計算ラボ②</td></tr>
 <tr><td>7</td><td>伝送時間計算</td><td>データ量・回線速度・伝送効率から所要時間、バッファリング時間 → 第3章</td></tr>
 <tr><td>8</td><td>公開鍵暗号・署名・ハッシュ</td><td>誰のどの鍵で暗号化／署名／検証するか、ハッシュの不可逆性と改ざん検知 → 第5章</td></tr>
-<tr><td>9</td><td>セキュリティ攻撃と防御</td><td>SQLインジェクションと対策、パスワードリスト攻撃、WAF、2要素認証（知識・所有・生体の組合せ）、CSIRT → 第5章</td></tr>
+<tr data-spot="r-sec-defense"><td>9</td><td>セキュリティ攻撃と防御</td><td>SQLインジェクションと対策、パスワードリスト攻撃、WAF、2要素認証（知識・所有・生体の組合せ）、CSIRT → 第5章</td></tr>
 <tr><td>10</td><td>プロジェクト管理</td><td>アローダイアグラムのクリティカルパスと最短完了日数、クラッシング → 第6章</td></tr>
 </table>
 <div class="keybox">🎯 <b>読み方：</b>10テーマのうち計算系（1・2・3・6・7・10）は「型」を覚えれば安定して得点できます。まず第2章と第3章の計算を計算ラボで反復し、次に第4・5章の概念系を固めるのが費用対効果の高い順序です。</div>
@@ -637,6 +695,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <details class="acc"><summary>くわしく読む（記法・トレース表の例）</summary>
 <p><span class="tag t">2027年1月から少しずつ</span><span class="tag t">3月から本格化</span></p>
 <p>科目Bの中心は、IPA独自の<strong>擬似言語</strong>を読んで変数の変化を追う「トレース」問題です。文法を覚えるより、<strong>変数表を書く習慣</strong>が合格を分けます。</p>
+<div class="spot-block" data-spot="r-subb-trace">
 <table>
 <tr><th style="width:30%">出題形式（ノートブック確認）</th><th>中身</th></tr>
 <tr><td>構成</td><td>100分・全20問必須。<strong>問1〜16が擬似言語のアルゴリズム（約8割）</strong>、<strong>問17〜20が情報セキュリティの事例文（約2割）</strong></td></tr>
@@ -644,6 +703,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>条件分岐とトレース</td><td>縦＝行・横＝変数で書き、条件分岐は「真／偽」どちらを通ったか印を付けながら追う</td></tr>
 <tr><td>近年の出題</td><td>クラス／メソッド呼び出し（prev.next、prioQueue.enqueue など）も出る</td></tr>
 </table>
+</div>
 <pre>整数型: 合計 ← 0
 整数型の配列: 点数 ← {70, 85, 60}
 点数の要素数 に対して 繰り返し
@@ -664,21 +724,21 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-b-0102" class="unit-anchor" data-cover="full"></span>
 <h3>② 配列・文字列の操作と走査</h3>
 <p class="onesum">1始まり添字・境界値（オフバイワン）・配列シフトの要点です。</p>
-<details class="acc"><summary>くわしく読む（添字とループの鉄則）</summary><table>
+<details class="acc"><summary>くわしく読む（添字とループの鉄則）</summary><div class="spot-block" data-spot="r-subb-array"><table>
 <tr><td>1始まり添字</td><td>擬似言語の配列は原則<strong>要素番号1から始まる</strong>（先頭は <code>data[1]</code>、末尾の要素番号＝要素数）</td></tr>
 <tr><td>オフバイワン対策</td><td>ループの開始値・終了条件（<code>&lt;</code> と <code>&lt;=</code>）と末尾位置を最初に確認する</td></tr>
 <tr><td>配列シフト</td><td>要素の挿入で右へずらすときは<strong>末尾から先頭へ</strong>コピーしないと値が上書きされる</td></tr>
-</table></details>
+</table></div></details>
 </div>
 <div class="card">
 <span id="fe-b-0103" class="unit-anchor" data-cover="full"></span>
 <h3>③ スタック・キュー・連結リスト</h3>
 <p class="onesum">LIFO／FIFOとポインタ（prev.next）のつなぎ替えを追う要点です。</p>
-<details class="acc"><summary>くわしく読む（データ構造の要点）</summary><table>
+<details class="acc"><summary>くわしく読む（データ構造の要点）</summary><div class="spot-block" data-spot="r-subb-ds"><table>
 <tr><td>スタック（LIFO）</td><td>後入れ先出し（push / pop）。関数呼び出しや再帰・括弧対応の検証で頻出</td></tr>
 <tr><td>キュー（FIFO）</td><td>先入れ先出し（enqueue / dequeue）。優先度付きキュー（<code>prioQueue.enqueue</code>）も出題される</td></tr>
 <tr><td>連結リスト</td><td>ノード挿入・削除はポインタ（<code>prev.next</code>）を書き換える順序を図に描いて確認する</td></tr>
-</table></details>
+</table></div></details>
 </div>
 </div>
 <div class="grid2">
@@ -686,21 +746,21 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-b-0104" class="unit-anchor" data-cover="full"></span>
 <h3>④ 再帰処理と木・グラフ探索</h3>
 <p class="onesum">再帰の停止条件と呼び出しごとの変数表の書き方です。</p>
-<details class="acc"><summary>くわしく読む（再帰トレースの要点）</summary><table>
+<details class="acc"><summary>くわしく読む（再帰トレースの要点）</summary><div class="spot-block" data-spot="r-subb-recursion"><table>
 <tr><td>再帰の停止条件</td><td>終了条件（ベースケース）に到達するまで自分自身を呼び出し、戻りながら結果を組み立てる</td></tr>
 <tr><td>呼び出しごとの行</td><td>再帰は呼び出しのたびに新しい行（または枠）を作り、引数と戻り値を別々に記録する</td></tr>
-<tr><td>木・グラフ走査</td><td>深さ優先探索（再帰／スタック）と幅優先探索（キュー）の訪問順を区別して追う</td></tr>
-</table></details>
+<tr data-spot="r-subb-tree"><td>木・グラフ走査</td><td>深さ優先探索（再帰／スタック）と幅優先探索（キュー）の訪問順を区別して追う</td></tr>
+</table></div></details>
 </div>
 <div class="card">
 <span id="fe-b-0105" class="unit-anchor" data-cover="full"></span>
 <h3>⑤ 探索・整列アルゴリズムの応用</h3>
 <p class="onesum">二分探索（middle±1）と定番整列アルゴリズムの骨格です。</p>
-<details class="acc"><summary>くわしく読む（探索・整列の要点）</summary><table>
+<details class="acc"><summary>くわしく読む（探索・整列の要点）</summary><div class="spot-block" data-spot="r-subb-search-sort"><table>
 <tr><td>二分探索</td><td>整列済み配列の中央 <code>middle</code> と比較し、範囲を <code>middle + 1</code>／<code>middle - 1</code> で絞り込む</td></tr>
 <tr><td>終了条件</td><td><code>low &lt;= high</code> の間だけ繰り返し、見つからない場合の返却値も確認する</td></tr>
 <tr><td>整列の比較</td><td>交換・選択・挿入・マージ・クイックなど、1パス後の配列の変化をトレースで追う</td></tr>
-</table></details>
+</table></div></details>
 </div>
 </div>
 <div class="grid2">
@@ -708,11 +768,11 @@ details.acc[open]>summary::after{content:"\25B4"}
 <span id="fe-b-0201" class="unit-anchor" data-cover="full"></span>
 <h3>⑥ 情報セキュリティ事例：脆弱性対策とインシデント対応</h3>
 <p class="onesum">問17〜20の事例文から脆弱性の原因と対策・対応手順を照合します。</p>
-<details class="acc"><summary>くわしく読む（事例問題の解き方）</summary><table>
+<details class="acc"><summary>くわしく読む（事例問題の解き方）</summary><div class="spot-block" data-spot="r-subb-sec"><table>
 <tr><td>出題の特徴</td><td>問17〜20はルール・システム構成と運用状況の照合問題。科目A第5章の知識がそのまま効く</td></tr>
 <tr><td>脆弱性と対策</td><td>SQLインジェクション・XSS・CSRF・設定不備などの原因を事例文の記述から特定する</td></tr>
-<tr><td>インシデント対応</td><td>検知→初動隔離→原因調査→復旧→再発防止の流れとCSIRTの役割を整理しておく</td></tr>
-</table></details>
+<tr data-spot="r-subb-incident"><td>インシデント対応</td><td>検知→初動隔離→原因調査→復旧→再発防止の流れとCSIRTの役割を整理しておく</td></tr>
+</table></div></details>
 </div>
 <div class="card">
 <span id="fe-b-0202" class="unit-anchor" data-cover="full"></span><span id="fe-b-2003" class="unit-anchor" data-cover="partial"></span>
@@ -876,18 +936,77 @@ QUIZ.forEach(function(item,qi){
 })();
 </script>
 
+<div class="landing-bar" id="landingBar" role="region" aria-label="解説の案内バー" hidden>
+<div class="landing-bar-in">
+<div class="landing-bar-label" id="landingBarLabel"></div>
+<div class="landing-bar-actions">
+<button type="button" class="landing-bar-btn is-primary" id="landingJumpBtn">答えへ戻る</button>
+<button type="button" class="landing-bar-btn" id="landingQuizBtn" hidden>↩ クイズに戻る</button>
+<button type="button" class="landing-bar-btn is-close" id="landingCloseBtn" aria-label="ハイライトを閉じる">×</button>
+</div>
+</div>
+</div>
+
 <script src="unit-map.js"></script>
+<script src="ref-map.js"></script>
 <script>
 (function(){
   "use strict";
-  function updateStickyOffset(){
+  var currentLanding=null;
+  var pendingScrollTarget=null;
+  var pendingSecId=null;
+  var initialRealignActive=false;
+  var loadScrollBound=false;
+  var fontsScrollBound=false;
+
+  // --- Track navigation depth from quiz.html for reliable history.go(-n) ---
+  var initParams=new URLSearchParams(location.search);
+  var cameFromQuiz=initParams.get('from')==='quiz';
+  var initQId=initParams.get('q')||'';
+  var hasQuizReferrer=/quiz\.html(?:[?#]|$)/i.test(document.referrer||'');
+  var quizBackStep=0;
+  if(cameFromQuiz&&hasQuizReferrer&&window.history.length>1){
+    var st=window.history.state;
+    if(st&&typeof st.feQuizBack==='number'){
+      quizBackStep=st.feQuizBack;
+    }else{
+      quizBackStep=1;
+      try{
+        window.history.replaceState(Object.assign({},st||{},{feQuizBack:1}),'');
+      }catch(e){}
+    }
+  }
+  function syncQuizBackOnHash(){
+    if(!cameFromQuiz||!hasQuizReferrer)return;
+    var st=window.history.state;
+    if(st&&typeof st.feQuizBack==='number'){
+      quizBackStep=st.feQuizBack;
+    }else if(quizBackStep>0){
+      quizBackStep+=1;
+      try{
+        window.history.replaceState(Object.assign({},st||{},{feQuizBack:quizBackStep}),'');
+      }catch(e){}
+    }
+  }
+
+  function getStickyHeight(){
     var topNav=document.getElementById('topNav');
     var chapNav=document.querySelector('.chapnav');
     var topH=topNav?topNav.offsetHeight:54;
     var chapTop=chapNav?(parseInt(getComputedStyle(chapNav).top,10)||topH):0;
     var chapH=chapNav?chapNav.offsetHeight:0;
-    var h=Math.max(topH,chapNav?(chapTop+chapH):topH)+8;
+    return Math.max(topH,chapNav?(chapTop+chapH):topH);
+  }
+  function updateStickyOffset(){
+    var h=getStickyHeight()+24;
     document.documentElement.style.setProperty('--sticky-offset',h+'px');
+    updateLandingBarHeight();
+  }
+  function updateLandingBarHeight(){
+    var bar=document.getElementById('landingBar');
+    if(bar&&!bar.hidden){
+      document.documentElement.style.setProperty('--landing-bar-h',(bar.offsetHeight||62)+'px');
+    }
   }
   function setNavCurrentBySectionId(secId){
     if(!secId)return;
@@ -911,94 +1030,53 @@ QUIZ.forEach(function(item,qi){
     }
   }
   function shortChapterLabel(secId, unitId){
-    if(typeof UNIT_MAP!=='undefined'&&UNIT_MAP[unitId]&&UNIT_MAP[unitId].chapter){
+    if(unitId&&typeof UNIT_MAP!=='undefined'&&UNIT_MAP[unitId]&&UNIT_MAP[unitId].chapter){
       return UNIT_MAP[unitId].chapter.split(' ')[0];
     }
     var m=/^ch(\d+)$/.exec(secId||'');
     if(m)return '第'+m[1]+'章';
     if(secId==='subjectb')return '科目B';
+    if(secId==='top10')return '頻出テーマ10';
     return 'この章';
   }
-  var loadScrollBound=false;
-  var pendingScrollTarget=null;
-  var pendingSecId=null;
-  function performScroll(){
+  function findSpotElement(key){
+    if(!key)return null;
+    var safe=(typeof CSS!=='undefined'&&CSS.escape)?CSS.escape(key):key.replace(/[^a-zA-Z0-9_-]/g,'');
+    return document.querySelector('[data-spot~="'+safe+'"]');
+  }
+  function performScroll(targetOverride){
     updateStickyOffset();
-    if(pendingScrollTarget){
-      var root=document.documentElement;
-      var prev=root.style.scrollBehavior;
-      root.style.scrollBehavior='auto';
-      var offset=parseFloat(getComputedStyle(root).getPropertyValue('--sticky-offset'))||124;
-      var top=pendingScrollTarget.getBoundingClientRect().top+window.scrollY-offset;
-      window.scrollTo(0,Math.max(0,top));
-      root.style.scrollBehavior=prev;
+    var target=targetOverride||pendingScrollTarget;
+    if(target){
+      var offset=getStickyHeight()+24;
+      var rect=target.getBoundingClientRect();
+      var top=Math.max(0,rect.top+window.scrollY-offset);
+      try{
+        window.scrollTo({top:top,left:0,behavior:'instant'});
+      }catch(e){
+        var root=document.documentElement;
+        var prev=root.style.scrollBehavior;
+        root.style.scrollBehavior='auto';
+        window.scrollTo(0,top);
+        root.style.scrollBehavior=prev;
+      }
     }
     if(pendingSecId){
       setNavCurrentBySectionId(pendingSecId);
     }
   }
-  var highlightTimer=null;
-  function openFromHash(){
-    updateStickyOffset();
-    document.querySelectorAll('.unit-cover-notice').forEach(function(n){n.remove();});
-    document.querySelectorAll('.is-unit-highlight').forEach(function(el){el.classList.remove('is-unit-highlight');});
-    if(highlightTimer){clearTimeout(highlightTimer);highlightTimer=null;}
-    var id=(location.hash||'').replace(/^#/,'');
-    if(!id)return;
-    var target=document.getElementById(id);
-    if(!target)return;
-    var sec=target.tagName==='SECTION'?target:target.closest('section');
-    var card=target.closest('.card, .warn');
-    var cover=target.getAttribute('data-cover');
-    var mapEntry=(typeof UNIT_MAP!=='undefined'&&UNIT_MAP[id])?UNIT_MAP[id]:null;
-    if(card){
-      card.querySelectorAll('details.acc').forEach(function(d){d.open=true;});
-      card.classList.add('is-unit-highlight');
-      highlightTimer=setTimeout(function(){card.classList.remove('is-unit-highlight');},2800);
-    }else if(sec){
-      var firstCard=sec.querySelector('.card');
-      if(firstCard&&cover!=='none'){
-        firstCard.querySelectorAll('details.acc').forEach(function(d){d.open=true;});
-      }else{
-        var firstAcc=sec.querySelector('details.acc');
-        if(firstAcc)firstAcc.open=true;
-      }
-    }
-    if(mapEntry||cover){
-      var notice=document.createElement('div');
-      notice.className='unit-cover-notice'+(cover==='full'?' is-info':'');
-      notice.setAttribute('role','status');
-      var chName=shortChapterLabel(sec?sec.id:'',id);
-      var unitTitle=mapEntry?mapEntry.title:id;
-      if(cover==='none'){
-        notice.textContent='つづくノート『'+unitTitle+'』の解説はまだありません。'+chName+'の内容を表示しています';
-      }else if(cover==='partial'){
-        notice.textContent='つづくノート『'+unitTitle+'』に関連する解説を表示しています';
-      }else{
-        notice.textContent='つづくノート『'+unitTitle+'』の解説を表示しています';
-      }
-      if(card&&card.parentNode){
-        card.insertBefore(notice,card.firstChild);
-      }else{
-        var secHead=sec?sec.querySelector('.sec-head'):null;
-        if(secHead&&secHead.parentNode){
-          secHead.parentNode.insertBefore(notice,secHead.nextSibling);
-        }else if(target.parentNode){
-          target.parentNode.insertBefore(notice,target.nextSibling);
-        }
-      }
-    }
-    pendingScrollTarget=card||target;
-    pendingSecId=sec?sec.id:null;
-    if(pendingSecId)setNavCurrentBySectionId(pendingSecId);
+  function scheduleRealign(){
+    initialRealignActive=true;
     requestAnimationFrame(function(){
-      performScroll();
+      if(initialRealignActive)performScroll();
     });
     if(!loadScrollBound){
       loadScrollBound=true;
       var onLoaded=function(){
         setTimeout(function(){
-          requestAnimationFrame(performScroll);
+          requestAnimationFrame(function(){
+            if(initialRealignActive)performScroll();
+          });
         },0);
       };
       if(document.readyState==='complete'){
@@ -1007,10 +1085,282 @@ QUIZ.forEach(function(item,qi){
         window.addEventListener('load',onLoaded,{once:true});
       }
     }
+    if(!fontsScrollBound&&document.fonts&&document.fonts.ready){
+      fontsScrollBound=true;
+      document.fonts.ready.then(function(){
+        requestAnimationFrame(function(){
+          if(initialRealignActive)performScroll();
+        });
+      });
+    }
   }
+  function clearLanding(closeAutoOpened){
+    document.querySelectorAll('.unit-cover-notice').forEach(function(n){n.remove();});
+    document.querySelectorAll('.is-landing-card').forEach(function(el){el.classList.remove('is-landing-card');});
+    document.querySelectorAll('.is-answer-spot').forEach(function(el){
+      el.classList.remove('is-answer-spot','is-unit-spot','is-spot-pulse');
+    });
+    document.querySelectorAll('[data-landing-tabindex="1"]').forEach(function(el){
+      el.removeAttribute('tabindex');
+      el.removeAttribute('data-landing-tabindex');
+    });
+    if(closeAutoOpened){
+      document.querySelectorAll('details[data-landing-opened="1"]').forEach(function(d){
+        d.open=false;
+        d.removeAttribute('data-landing-opened');
+      });
+    }else{
+      document.querySelectorAll('details[data-landing-opened="1"]').forEach(function(d){
+        d.removeAttribute('data-landing-opened');
+      });
+    }
+    var bar=document.getElementById('landingBar');
+    if(bar)bar.hidden=true;
+    document.body.classList.remove('has-landing-bar');
+    currentLanding=null;
+    pendingScrollTarget=null;
+    pendingSecId=null;
+    initialRealignActive=false;
+  }
+  function resolveLanding(rawId){
+    if(!rawId)return null;
+    var params=new URLSearchParams(location.search);
+    var fromQuiz=params.get('from')==='quiz';
+    var qId=params.get('q')||initQId||'';
+
+    if(/^r-/.test(rawId)){
+      var entry=(typeof REF_MAP!=='undefined'&&REF_MAP[rawId])?REF_MAP[rawId]:null;
+      var spot=findSpotElement(rawId);
+      var card=null;
+      var section=null;
+      var unitId=entry?entry.unit:null;
+      if(spot){
+        card=spot.closest('.card, .warn');
+        section=spot.closest('section');
+      }else{
+        var unitEl=unitId?document.getElementById(unitId):null;
+        if(unitEl){
+          card=unitEl.closest('.card, .warn');
+          section=unitEl.tagName==='SECTION'?unitEl:unitEl.closest('section');
+        }else if(unitId&&typeof UNIT_MAP!=='undefined'&&UNIT_MAP[unitId]){
+          section=document.getElementById(UNIT_MAP[unitId].anchor);
+        }
+      }
+      if(!spot&&!card&&!section)return null;
+      return {
+        source:'quiz',
+        key:rawId,
+        spot:spot,
+        card:card,
+        section:section,
+        cover:entry?entry.cover:(spot?'exact':'none'),
+        label:entry?entry.label:rawId,
+        note:(entry&&entry.note)?entry.note:'',
+        unitId:unitId,
+        qId:qId
+      };
+    }
+
+    if(/^fe-[ab]-\d{4}$/.test(rawId)){
+      var target=document.getElementById(rawId);
+      var mapEntry=(typeof UNIT_MAP!=='undefined'&&UNIT_MAP[rawId])?UNIT_MAP[rawId]:null;
+      if(!target&&!mapEntry)return null;
+      var cover=(target&&target.getAttribute('data-cover'))||(mapEntry&&mapEntry.learnCover)||'full';
+      var learnSpotKey=(mapEntry&&mapEntry.learnSpot)?mapEntry.learnSpot:null;
+      var spotEl=learnSpotKey?findSpotElement(learnSpotKey):null;
+      var cardEl=(spotEl&&spotEl.closest('.card, .warn'))||(target&&target.closest('.card, .warn'))||null;
+      var secEl=(spotEl&&spotEl.closest('section'))||(target&&(target.tagName==='SECTION'?target:target.closest('section')))||(mapEntry?document.getElementById(mapEntry.anchor):null);
+      return {
+        source:fromQuiz?'quiz':'note',
+        key:rawId,
+        spot:spotEl,
+        card:cardEl,
+        section:secEl,
+        cover:cover,
+        label:mapEntry?mapEntry.title:rawId,
+        note:'',
+        unitId:rawId,
+        qId:fromQuiz?qId:''
+      };
+    }
+
+    return null;
+  }
+  function openDetailsEl(d){
+    if(!d)return;
+    if(!d.open){
+      d.open=true;
+      d.setAttribute('data-landing-opened','1');
+    }
+  }
+  function openAncestorDetails(el){
+    var p=el?el.parentElement:null;
+    while(p){
+      if(p.tagName==='DETAILS')openDetailsEl(p);
+      p=p.parentElement;
+    }
+  }
+  function applyLanding(landing){
+    clearLanding(true);
+    if(!landing)return;
+    currentLanding=landing;
+
+    // 1. Open only enclosing details (or card details when landing without a spot)
+    if(landing.spot){
+      openAncestorDetails(landing.spot);
+    }else if(landing.card&&landing.cover!=='none'){
+      landing.card.querySelectorAll('details.acc').forEach(openDetailsEl);
+    }else if(!landing.card&&landing.section&&landing.cover!=='none'){
+      var firstAcc=landing.section.querySelector('details.acc');
+      if(firstAcc)openDetailsEl(firstAcc);
+    }
+
+    // 2. Weak card/section-head outline
+    var secHead=landing.section?landing.section.querySelector('.sec-head'):null;
+    if(landing.card){
+      landing.card.classList.add('is-landing-card');
+    }else if(secHead){
+      secHead.classList.add('is-landing-card');
+    }
+
+    // 3. Strong spot highlight
+    if(landing.spot){
+      landing.spot.classList.add('is-answer-spot','is-spot-pulse');
+      if(landing.source==='note'){
+        landing.spot.classList.add('is-unit-spot');
+      }
+    }
+
+    // 4. Card-top / section-top notice
+    var notice=document.createElement('div');
+    var isInfo=(landing.source==='quiz')?(landing.cover==='exact'):(landing.cover==='full');
+    notice.className='unit-cover-notice'+(isInfo?' is-info':'');
+    notice.setAttribute('role','status');
+    var chName=shortChapterLabel(landing.section?landing.section.id:'',landing.unitId);
+    if(landing.source==='quiz'){
+      if(landing.cover==='exact'){
+        notice.textContent='📍 クイズ「'+landing.label+'」の答えはここです（黄色の部分）';
+      }else if(landing.cover==='near'){
+        notice.textContent='📍 クイズ「'+landing.label+'」に近い解説です。黄色の部分を確認してください';
+      }else{
+        notice.textContent='この問題の詳しい解説はまだありません。'+chName+'の近い内容を表示しています';
+      }
+      if(landing.note){
+        var noteSpan=document.createElement('span');
+        noteSpan.className='notice-note';
+        noteSpan.textContent=landing.note;
+        notice.appendChild(noteSpan);
+      }
+    }else{
+      if(landing.cover==='none'){
+        notice.textContent='つづくノート『'+landing.label+'』の解説はまだありません。'+chName+'の内容を表示しています';
+      }else if(landing.cover==='partial'){
+        notice.textContent='つづくノート『'+landing.label+'』に関連する解説を表示しています';
+      }else{
+        notice.textContent='つづくノート『'+landing.label+'』の解説を表示しています';
+      }
+    }
+    if(landing.card&&landing.card.parentNode){
+      landing.card.insertBefore(notice,landing.card.firstChild);
+    }else if(secHead&&secHead.parentNode){
+      secHead.parentNode.insertBefore(notice,secHead.nextSibling);
+    }else if(landing.section){
+      landing.section.insertBefore(notice,landing.section.firstChild);
+    }
+
+    // 5. Bottom fixed #landingBar
+    var bar=document.getElementById('landingBar');
+    var barLabel=document.getElementById('landingBarLabel');
+    var jumpBtn=document.getElementById('landingJumpBtn');
+    var quizBtn=document.getElementById('landingQuizBtn');
+    if(bar&&barLabel&&jumpBtn&&quizBtn){
+      barLabel.textContent='📍'+landing.label;
+      barLabel.title=landing.label;
+      jumpBtn.textContent=(landing.source==='quiz')?'答えへ戻る':'ポイントへ戻る';
+      quizBtn.hidden=(landing.source!=='quiz');
+      bar.hidden=false;
+      document.body.classList.add('has-landing-bar');
+      updateLandingBarHeight();
+    }
+
+    // 6. Scroll target + focus({preventScroll:true})
+    var scrollTarget=landing.spot||landing.card||secHead||landing.section;
+    var focusTarget=landing.spot||landing.card||secHead||landing.section;
+    if(focusTarget){
+      if(!focusTarget.hasAttribute('tabindex')){
+        focusTarget.setAttribute('tabindex','-1');
+        focusTarget.setAttribute('data-landing-tabindex','1');
+      }
+      try{
+        focusTarget.focus({preventScroll:true});
+      }catch(e){}
+    }
+
+    pendingScrollTarget=scrollTarget;
+    pendingSecId=landing.section?landing.section.id:null;
+    if(pendingSecId)setNavCurrentBySectionId(pendingSecId);
+    scheduleRealign();
+  }
+  function handleHash(isHashChange){
+    updateStickyOffset();
+    if(isHashChange)syncQuizBackOnHash();
+    var id='';
+    try{id=decodeURIComponent((location.hash||'').replace(/^#/,''));}catch(e){id=(location.hash||'').replace(/^#/,'');}
+    if(!id)return;
+    var landing=resolveLanding(id);
+    if(landing){
+      applyLanding(landing);
+      return;
+    }
+    // Non-landing hash (#ch*, #top10, #lab, #subjectb, #quiz, etc.): keep existing highlight!
+    initialRealignActive=false;
+    var target=document.getElementById(id);
+    if(target){
+      var sec=target.tagName==='SECTION'?target:target.closest('section');
+      if(sec&&sec.id)setNavCurrentBySectionId(sec.id);
+    }
+  }
+
+  // Landing bar button handlers
+  var jumpBtn=document.getElementById('landingJumpBtn');
+  if(jumpBtn){
+    jumpBtn.addEventListener('click',function(){
+      if(!currentLanding)return;
+      if(currentLanding.spot)openAncestorDetails(currentLanding.spot);
+      var secHead=currentLanding.section?currentLanding.section.querySelector('.sec-head'):null;
+      var t=currentLanding.spot||currentLanding.card||secHead||currentLanding.section;
+      if(t){
+        performScroll(t);
+        try{t.focus({preventScroll:true});}catch(e){}
+      }
+    });
+  }
+  var quizBtn=document.getElementById('landingQuizBtn');
+  if(quizBtn){
+    quizBtn.addEventListener('click',function(){
+      var qId=(currentLanding&&currentLanding.qId)||initQId||'';
+      var fallbackUrl='quiz.html'+(qId?'?resume='+encodeURIComponent(qId):'');
+      if(cameFromQuiz&&hasQuizReferrer&&quizBackStep>0&&window.history.length>quizBackStep){
+        var fallbackTimer=setTimeout(function(){
+          location.href=fallbackUrl;
+        },350);
+        window.addEventListener('pagehide',function(){clearTimeout(fallbackTimer);},{once:true});
+        window.history.go(-quizBackStep);
+      }else{
+        location.href=fallbackUrl;
+      }
+    });
+  }
+  var closeBtn=document.getElementById('landingCloseBtn');
+  if(closeBtn){
+    closeBtn.addEventListener('click',function(){
+      clearLanding(false);
+    });
+  }
+
   window.addEventListener('resize',updateStickyOffset);
-  window.addEventListener('hashchange',openFromHash);
-  openFromHash();
+  window.addEventListener('hashchange',function(){handleHash(true);});
+  handleHash(false);
 })();
 </script>
 </body>
