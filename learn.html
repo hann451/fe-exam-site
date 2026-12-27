@@ -238,7 +238,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH1 -->
 <section id="ch1">
-<span id="fe-a-0104" class="unit-anchor" data-cover="none"></span>
+<span id="fe-a-0104" class="unit-anchor" data-cover="none"></span><span id="fe-a-2004" class="unit-anchor" data-cover="none"></span><span id="fe-a-2007" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.1</span><h2>基礎理論 — 2進数・論理・確率</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>2進数の変換は「桁の重み（1, 2, 4, 8…）の足し算」。負の数は2の補数で表す</li><li>論理演算は AND／OR／XOR／NOT。左シフト1回＝2倍、右シフト1回＝1/2</li><li>スタックはLIFO、キューはFIFO。2分探索は整列済みが前提で O(log n)</li></ul></div>
 <div class="card">
@@ -312,7 +312,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH2 -->
 <section id="ch2">
-<span id="fe-a-0402" class="unit-anchor" data-cover="none"></span>
+<span id="fe-a-0402" class="unit-anchor" data-cover="none"></span><span id="fe-a-2001" class="unit-anchor" data-cover="none"></span><span id="fe-a-2003" class="unit-anchor" data-cover="none"></span><span id="fe-a-2008" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.2</span><h2>コンピュータシステム — CPU・メモリ・稼働率</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>メモリはCPUに近いほど高速・小容量（レジスタ→キャッシュ→主記憶→補助記憶）</li><li>稼働率 ＝ MTBF ÷（MTBF＋MTTR）。直列は掛け算、並列は 1−(1−R)²</li><li>RAID0は高速化のみ、RAID1はミラーリング、RAID5はパリティで1台の故障に耐える</li></ul></div>
 <div class="card">
@@ -343,7 +343,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 </details>
 </div>
 <div class="card">
-<span id="fe-a-0401" class="unit-anchor" data-cover="full"></span>
+<span id="fe-a-0401" class="unit-anchor" data-cover="full"></span><span id="fe-a-2002" class="unit-anchor" data-cover="partial"></span>
 <h3>稼働率の計算 — 直列は掛け算、並列は「両方壊れる確率」</h3>
 <p class="onesum">直列は掛け算、並列は「両方壊れる確率」から考える。公式セットもここです。</p>
 <figure class="fig">
@@ -415,7 +415,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="sec-head"><span class="no">CH.4</span><h2>データベース — SQL・正規化・トランザクション</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>主キーで表の行を一意に決め、外部キーで表同士をつなぐ</li><li>WHEREは集計前の絞り込み、HAVINGは集計後。結合は INNER と LEFT の違いが要点</li><li>正規化は第1→第2（部分従属の排除）→第3（推移的従属の排除）の順に進める</li></ul></div>
 <div class="card">
-<span id="fe-a-0501" class="unit-anchor" data-cover="full"></span><span id="fe-a-0502" class="unit-anchor" data-cover="full"></span>
+<span id="fe-a-0501" class="unit-anchor" data-cover="full"></span><span id="fe-a-0502" class="unit-anchor" data-cover="full"></span><span id="fe-a-2006" class="unit-anchor" data-cover="full"></span>
 <h3>関係データベースは「表のつながり」で考える</h3>
 <p class="onesum">表は主キーと外部キーでつながる。SQLの型は要点表で確認します。</p>
 <figure class="fig">
@@ -466,7 +466,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="sec-head"><span class="no">CH.5</span><h2>情報セキュリティ — 暗号・認証・攻撃と対策</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>秘匿は「相手の公開鍵で暗号化」、署名は「自分の秘密鍵で署名し、相手は公開鍵で検証」</li><li>攻撃と対策はセットで覚える（SQLインジェクション→プレースホルダ、XSS→エスケープ、CSRF→ワンタイムトークン）</li><li>認証の3要素は知識・所持・生体。2つ以上の組合せが多要素認証</li></ul></div>
 <div class="card">
-<span id="fe-a-0701" class="unit-anchor" data-cover="full"></span><span id="fe-a-0702" class="unit-anchor" data-cover="full"></span>
+<span id="fe-a-0701" class="unit-anchor" data-cover="full"></span><span id="fe-a-0702" class="unit-anchor" data-cover="full"></span><span id="fe-a-2005" class="unit-anchor" data-cover="partial"></span>
 <h3>共通鍵と公開鍵 — 2つの暗号を混同しない</h3>
 <p class="onesum">暗号は「誰の鍵で何をするか」が全て。攻撃と対策の表もここです。</p>
 <figure class="fig">
@@ -508,12 +508,12 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH6 -->
 <section id="ch6">
-<span id="fe-a-1003" class="unit-anchor" data-cover="none"></span><span id="fe-a-1101" class="unit-anchor" data-cover="none"></span><span id="fe-a-1302" class="unit-anchor" data-cover="none"></span>
+<span id="fe-a-1003" class="unit-anchor" data-cover="none"></span><span id="fe-a-1101" class="unit-anchor" data-cover="none"></span><span id="fe-a-1302" class="unit-anchor" data-cover="none"></span><span id="fe-a-2010" class="unit-anchor" data-cover="none"></span><span id="fe-a-2012" class="unit-anchor" data-cover="none"></span><span id="fe-a-2013" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.6</span><h2>マネジメント／ストラテジ — 暗記分野を得点源に</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>プロジェクト管理の柱は WBS、アローダイアグラムのクリティカルパス、EVM（CPI＝EV÷AC）</li><li>経営は SWOT・PPM、法務は著作権と営業秘密の3要件が頻出</li><li>暗記分野は「用語を一言で説明できる」状態を目指して反復する</li></ul></div>
 <div class="grid2">
 <div class="card">
-<span id="fe-a-0801" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0901" class="unit-anchor" data-cover="full"></span><span id="fe-a-0902" class="unit-anchor" data-cover="full"></span><span id="fe-a-0903" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-a-0801" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0901" class="unit-anchor" data-cover="full"></span><span id="fe-a-0902" class="unit-anchor" data-cover="full"></span><span id="fe-a-0903" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2009" class="unit-anchor" data-cover="partial"></span>
 <h3>プロジェクトマネジメント</h3>
 <p class="onesum">WBS・クリティカルパス・EVMなど、プロジェクト管理の用語表です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
@@ -525,7 +525,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 </table></details>
 </div>
 <div class="card">
-<span id="fe-a-1102" class="unit-anchor" data-cover="full"></span><span id="fe-a-1201" class="unit-anchor" data-cover="full"></span><span id="fe-a-1202" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1301" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-a-1102" class="unit-anchor" data-cover="full"></span><span id="fe-a-1201" class="unit-anchor" data-cover="full"></span><span id="fe-a-1202" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1301" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2014" class="unit-anchor" data-cover="partial"></span>
 <h3>経営戦略・法務</h3>
 <p class="onesum">SWOT・PPMから著作権まで、経営と法務の用語表です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
@@ -540,7 +540,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 </div>
 <div class="grid2">
 <div class="card">
-<span id="fe-a-1001" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-a-1001" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2011" class="unit-anchor" data-cover="partial"></span>
 <h3>サービスマネジメントとSLA</h3>
 <p class="onesum">ITIL・SLA/SLO・インシデント管理など、ITサービス運用の基本用語です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
@@ -627,11 +627,11 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- SUBJECT B -->
 <section id="subjectb">
-<span id="fe-b-0106" class="unit-anchor" data-cover="none"></span>
+<span id="fe-b-0106" class="unit-anchor" data-cover="none"></span><span id="fe-b-2002" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.B</span><h2>科目B入門 — 擬似言語は「変数表」で追う</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>科目Bは全20問。問1〜16が擬似言語、問17〜20が情報セキュリティの事例</li><li>擬似言語の配列は添字が1始まり。トレースは変数表を書いて追う</li><li>セキュリティの4問は落としにくい得点源。1問5分のペース配分で解く</li></ul></div>
 <div class="card">
-<span id="fe-b-0101" class="unit-anchor" data-cover="full"></span>
+<span id="fe-b-0101" class="unit-anchor" data-cover="full"></span><span id="fe-b-2001" class="unit-anchor" data-cover="partial"></span>
 <h3>① 擬似言語の基本構造とトレース</h3>
 <p class="onesum">出題構成・擬似言語の記法・変数表を使ったトレースの基本です。</p>
 <details class="acc"><summary>くわしく読む（記法・トレース表の例）</summary>
@@ -683,7 +683,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 </div>
 <div class="grid2">
 <div class="card">
-<span id="fe-b-0104" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-b-0104" class="unit-anchor" data-cover="full"></span>
 <h3>④ 再帰処理と木・グラフ探索</h3>
 <p class="onesum">再帰の停止条件と呼び出しごとの変数表の書き方です。</p>
 <details class="acc"><summary>くわしく読む（再帰トレースの要点）</summary><table>
@@ -715,7 +715,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 </table></details>
 </div>
 <div class="card">
-<span id="fe-b-0202" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-b-0202" class="unit-anchor" data-cover="full"></span><span id="fe-b-2003" class="unit-anchor" data-cover="partial"></span>
 <h3>⑦ 情報セキュリティ事例：認証・アクセス制御とリスク評価</h3>
 <p class="onesum">最小権限の原則・多要素認証・リスク対応の判断ポイントです。</p>
 <details class="acc"><summary>くわしく読む（認証・権限・リスクの要点）</summary><table>
@@ -971,7 +971,7 @@ QUIZ.forEach(function(item,qi){
       var chName=shortChapterLabel(sec?sec.id:'',id);
       var unitTitle=mapEntry?mapEntry.title:id;
       if(cover==='none'){
-        notice.textContent='この単元の解説はまだありません。'+chName+'の内容を表示しています';
+        notice.textContent='つづくノート『'+unitTitle+'』の解説はまだありません。'+chName+'の内容を表示しています';
       }else if(cover==='partial'){
         notice.textContent='つづくノート『'+unitTitle+'』に関連する解説を表示しています';
       }else{

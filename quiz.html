@@ -358,7 +358,7 @@ renderStats("sStats", "sNext");
     populateUnitSel(entry.chapter, null);
     $("unitSel").value = "all";
     const chShort = entry.chapter.split(" ")[0];
-    banner.textContent = "この単元の問題はまだありません。" + chShort + "全体から出題します";
+    banner.textContent = "つづくノート『" + entry.title + "』の問題はまだありません。" + chShort + "全体から出題します";
     banner.classList.add("is-warn");
     banner.classList.remove("hidden");
   } else {

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Check all 38 units across fe-sample.json, unit-map.js, learn.html, and quiz.html.
+ * Check all 55 units across fe-sample.json, unit-map.js, learn.html, and quiz.html.
  * Verifies:
  * 1. Every pack unit exists in UNIT_MAP (with valid learnCover & quizCover)
  * 2. learn.html contains an anchor id="<unitId>" whose data-cover matches UNIT_MAP.learnCover
  * 3. Every unit name in UNIT_MAP.units exists in quiz.html's BANK under UNIT_MAP.chapter
- * 4. Pack guide/quiz link labels match UNIT_MAP chapter & unit names consistently
+ * 4. Pack guide/quiz link labels match UNIT_MAP coverage prefix, chapter, and unit names strictly
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,6 +46,9 @@ while ((am = anchorRe.exec(learnHtml)) !== null) {
   const tag = am[0];
   const id = am[1];
   const coverMatch = tag.match(/\bdata-cover="([^"]+)"/);
+  if (learnAnchors.has(id)) {
+    fail(id, 'duplicate anchor id in learn.html');
+  }
   learnAnchors.set(id, {
     cover: coverMatch ? coverMatch[1] : null,
     index: am.index,
@@ -86,7 +89,7 @@ for (const q of bank) {
   bankUnitsByChapter.get(q.chapter).add(q.unit);
 }
 
-const EXPECTED_UNIT_COUNT = 38;
+const EXPECTED_UNIT_COUNT = 55;
 const VALID_COVERS = new Set(['full', 'partial', 'none']);
 const packUnitIds = new Set();
 
@@ -107,10 +110,15 @@ for (const u of packUnits) {
   packUnitIds.add(u.id);
 }
 
-// Check for orphan entries in UNIT_MAP
+// Check for orphan entries in UNIT_MAP or learn.html
 for (const id of Object.keys(unitMap)) {
   if (!packUnitIds.has(id)) {
     fail(id, 'exists in unit-map.js but missing from pack');
+  }
+}
+for (const id of learnAnchors.keys()) {
+  if (!packUnitIds.has(id)) {
+    fail(id, 'exists as anchor in learn.html but missing from pack');
   }
 }
 
@@ -173,7 +181,8 @@ for (const unit of packUnits) {
   const links = Array.isArray(unit.links) ? unit.links : [];
   const guideLink = links.find((l) => l.type === 'guide');
   const quizLink = links.find((l) => l.type === 'quiz');
-  const chShort = entry.chapter.split(' ')[0];
+  const [chShort, ...chRest] = entry.chapter.split(' ');
+  const chBody = chRest.join(' ');
 
   if (!guideLink) {
     fail(id, 'missing guide link in pack');
@@ -187,7 +196,7 @@ for (const unit of packUnits) {
     } else if (entry.learnCover === 'partial') {
       expectedGuideLabel = `関連解説（${entry.chapter}）`;
     } else if (entry.learnCover === 'none') {
-      expectedGuideLabel = `${entry.chapter}を開く（この単元の解説はなし）`;
+      expectedGuideLabel = `${entry.chapter}を開く（単元の解説なし）`;
     }
     if (expectedGuideLabel && guideLink.label !== expectedGuideLabel) {
       fail(
@@ -209,7 +218,9 @@ for (const unit of packUnits) {
     } else if (entry.quizCover === 'partial') {
       expectedQuizLabel = `近い問題を出題（${entry.units.join('・')}）`;
     } else if (entry.quizCover === 'none') {
-      expectedQuizLabel = `${chShort}から出題`;
+      expectedQuizLabel = chBody
+        ? `${chShort}（${chBody}）全体から出題`
+        : `${chShort}全体から出題`;
     }
     if (expectedQuizLabel && quizLink.label !== expectedQuizLabel) {
       fail(
