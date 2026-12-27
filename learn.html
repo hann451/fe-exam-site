@@ -52,9 +52,12 @@ nav.top a:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 nav.top a[aria-current="true"]{background:var(--navy);color:#fff}
 @media (prefers-color-scheme: dark){nav.top a[aria-current="true"]{color:#0e1622}}
 @media(max-width:700px){nav.top .in{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav.top .in[hidden]{display:none}nav.top a{justify-content:flex-start}}
-section[id]{scroll-margin-top:var(--sticky-offset, 120px)}
+section[id], .card, .warn{scroll-margin-top:var(--sticky-offset, 120px)}
 .unit-anchor{display:block;scroll-margin-top:var(--sticky-offset, 120px)}
-.unit-cover-notice{background:var(--gold-soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 14px;color:var(--ink)}
+.unit-cover-notice{background:var(--gold-soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 14px;color:var(--ink)}
+.unit-cover-notice.is-info{background:var(--teal-soft);border-left-color:var(--teal)}
+.is-unit-highlight{outline:3px solid var(--teal);outline-offset:3px;transition:outline-color .4s ease}
+@media (prefers-reduced-motion: reduce){.is-unit-highlight{transition:none}}
 /* hero */
 .hero{padding:34px 0 8px}
 .kicker{display:inline-block;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:999px}
@@ -235,10 +238,11 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH1 -->
 <section id="ch1">
-<span id="fe-a-0101" class="unit-anchor" data-cover="full"></span><span id="fe-a-0102" class="unit-anchor" data-cover="full"></span><span id="fe-a-0103" class="unit-anchor" data-cover="full"></span><span id="fe-a-0104" class="unit-anchor" data-cover="none"></span>
+<span id="fe-a-0104" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.1</span><h2>基礎理論 — 2進数・論理・確率</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>2進数の変換は「桁の重み（1, 2, 4, 8…）の足し算」。負の数は2の補数で表す</li><li>論理演算は AND／OR／XOR／NOT。左シフト1回＝2倍、右シフト1回＝1/2</li><li>スタックはLIFO、キューはFIFO。2分探索は整列済みが前提で O(log n)</li></ul></div>
 <div class="card">
+<span id="fe-a-0101" class="unit-anchor" data-cover="full"></span><span id="fe-a-0102" class="unit-anchor" data-cover="full"></span><span id="fe-a-0103" class="unit-anchor" data-cover="full"></span>
 <h3>コンピュータは「0と1」だけで計算する</h3>
 <p class="onesum">2進数の変換は「桁の重み」の足し算。負の数は2の補数で表します。</p>
 <figure class="fig">
@@ -308,10 +312,11 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH2 -->
 <section id="ch2">
-<span id="fe-a-0301" class="unit-anchor" data-cover="full"></span><span id="fe-a-0302" class="unit-anchor" data-cover="full"></span><span id="fe-a-0303" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0402" class="unit-anchor" data-cover="none"></span>
+<span id="fe-a-0402" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.2</span><h2>コンピュータシステム — CPU・メモリ・稼働率</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>メモリはCPUに近いほど高速・小容量（レジスタ→キャッシュ→主記憶→補助記憶）</li><li>稼働率 ＝ MTBF ÷（MTBF＋MTTR）。直列は掛け算、並列は 1−(1−R)²</li><li>RAID0は高速化のみ、RAID1はミラーリング、RAID5はパリティで1台の故障に耐える</li></ul></div>
 <div class="card">
+<span id="fe-a-0301" class="unit-anchor" data-cover="full"></span><span id="fe-a-0302" class="unit-anchor" data-cover="full"></span><span id="fe-a-0303" class="unit-anchor" data-cover="partial"></span>
 <h3>メモリ階層：速いものは小さく、高くつく</h3>
 <p class="onesum">CPUに近いほど速くて小さい。要点表でCPU性能・RAIDまで確認します。</p>
 <figure class="fig">
@@ -363,10 +368,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 </section>
 <!-- CH3 -->
 <section id="ch3">
-<span id="fe-a-0601" class="unit-anchor" data-cover="full"></span><span id="fe-a-0602" class="unit-anchor" data-cover="full"></span>
 <div class="sec-head"><span class="no">CH.3</span><h2>ネットワーク — OSI・TCP/IP・サブネット</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>OSI7階層は役割で覚える。機器の対応はリピータ＝L1、スイッチ＝L2、ルータ＝L3</li><li>TCPは信頼性重視、UDPは高速性重視。代表ポート番号（80／443／53など）もセットで覚える</li><li>サブネットは「アドレス総数−2」が使用可能数（/26 なら 62）</li></ul></div>
 <div class="card">
+<span id="fe-a-0601" class="unit-anchor" data-cover="full"></span><span id="fe-a-0602" class="unit-anchor" data-cover="full"></span>
 <h3>OSI基本参照モデル：7階層を「役割」で覚える</h3>
 <p class="onesum">7階層は役割で覚えるのが近道。プロトコルとサブネットの要点表つき。</p>
 <figure class="fig">
@@ -407,10 +412,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH4 -->
 <section id="ch4">
-<span id="fe-a-0501" class="unit-anchor" data-cover="full"></span><span id="fe-a-0502" class="unit-anchor" data-cover="full"></span>
 <div class="sec-head"><span class="no">CH.4</span><h2>データベース — SQL・正規化・トランザクション</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>主キーで表の行を一意に決め、外部キーで表同士をつなぐ</li><li>WHEREは集計前の絞り込み、HAVINGは集計後。結合は INNER と LEFT の違いが要点</li><li>正規化は第1→第2（部分従属の排除）→第3（推移的従属の排除）の順に進める</li></ul></div>
 <div class="card">
+<span id="fe-a-0501" class="unit-anchor" data-cover="full"></span><span id="fe-a-0502" class="unit-anchor" data-cover="full"></span>
 <h3>関係データベースは「表のつながり」で考える</h3>
 <p class="onesum">表は主キーと外部キーでつながる。SQLの型は要点表で確認します。</p>
 <figure class="fig">
@@ -458,10 +463,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH5 -->
 <section id="ch5">
-<span id="fe-a-0701" class="unit-anchor" data-cover="full"></span><span id="fe-a-0702" class="unit-anchor" data-cover="full"></span>
 <div class="sec-head"><span class="no">CH.5</span><h2>情報セキュリティ — 暗号・認証・攻撃と対策</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>秘匿は「相手の公開鍵で暗号化」、署名は「自分の秘密鍵で署名し、相手は公開鍵で検証」</li><li>攻撃と対策はセットで覚える（SQLインジェクション→プレースホルダ、XSS→エスケープ、CSRF→ワンタイムトークン）</li><li>認証の3要素は知識・所持・生体。2つ以上の組合せが多要素認証</li></ul></div>
 <div class="card">
+<span id="fe-a-0701" class="unit-anchor" data-cover="full"></span><span id="fe-a-0702" class="unit-anchor" data-cover="full"></span>
 <h3>共通鍵と公開鍵 — 2つの暗号を混同しない</h3>
 <p class="onesum">暗号は「誰の鍵で何をするか」が全て。攻撃と対策の表もここです。</p>
 <figure class="fig">
@@ -503,11 +508,12 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH6 -->
 <section id="ch6">
-<span id="fe-a-0801" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0901" class="unit-anchor" data-cover="full"></span><span id="fe-a-0902" class="unit-anchor" data-cover="full"></span><span id="fe-a-0903" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1003" class="unit-anchor" data-cover="none"></span><span id="fe-a-1101" class="unit-anchor" data-cover="none"></span><span id="fe-a-1302" class="unit-anchor" data-cover="none"></span>
+<span id="fe-a-1003" class="unit-anchor" data-cover="none"></span><span id="fe-a-1101" class="unit-anchor" data-cover="none"></span><span id="fe-a-1302" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.6</span><h2>マネジメント／ストラテジ — 暗記分野を得点源に</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>プロジェクト管理の柱は WBS、アローダイアグラムのクリティカルパス、EVM（CPI＝EV÷AC）</li><li>経営は SWOT・PPM、法務は著作権と営業秘密の3要件が頻出</li><li>暗記分野は「用語を一言で説明できる」状態を目指して反復する</li></ul></div>
 <div class="grid2">
 <div class="card">
+<span id="fe-a-0801" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0901" class="unit-anchor" data-cover="full"></span><span id="fe-a-0902" class="unit-anchor" data-cover="full"></span><span id="fe-a-0903" class="unit-anchor" data-cover="partial"></span>
 <h3>プロジェクトマネジメント</h3>
 <p class="onesum">WBS・クリティカルパス・EVMなど、プロジェクト管理の用語表です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
@@ -532,8 +538,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 </table></details>
 </div>
 </div>
-<span id="fe-a-1001" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1002" class="unit-anchor" data-cover="partial"></span>
-<div class="warn">⚠️ <strong>この分野のコツ：</strong>用語を「一言で説明できる」状態にするのが目標。単語カード的に反復し、過去問の選択肢に出てくる言い回しごと覚えると効率的です。システム監査・ITIL（サービスマネジメント）・SLA/SLOの区別も直前に再確認を。</div>
+<div class="warn"><span id="fe-a-1001" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1002" class="unit-anchor" data-cover="partial"></span>⚠️ <strong>この分野のコツ：</strong>用語を「一言で説明できる」状態にするのが目標。単語カード的に反復し、過去問の選択肢に出てくる言い回しごと覚えると効率的です。システム監査・ITIL（サービスマネジメント）・SLA/SLOの区別も直前に再確認を。</div>
 </section>
 
 <!-- TOP10 -->
@@ -598,10 +603,11 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- SUBJECT B -->
 <section id="subjectb">
-<span id="fe-b-0101" class="unit-anchor" data-cover="full"></span><span id="fe-b-0102" class="unit-anchor" data-cover="full"></span><span id="fe-b-0103" class="unit-anchor" data-cover="full"></span><span id="fe-b-0104" class="unit-anchor" data-cover="partial"></span><span id="fe-b-0105" class="unit-anchor" data-cover="full"></span><span id="fe-b-0106" class="unit-anchor" data-cover="none"></span><span id="fe-b-0201" class="unit-anchor" data-cover="full"></span><span id="fe-b-0202" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-b-0106" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.B</span><h2>科目B入門 — 擬似言語は「変数表」で追う</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>科目Bは全20問。問1〜16が擬似言語、問17〜20が情報セキュリティの事例</li><li>擬似言語の配列は添字が1始まり。トレースは変数表を書いて追う</li><li>セキュリティの4問は落としにくい得点源。1問5分のペース配分で解く</li></ul></div>
 <div class="card">
+<span id="fe-b-0101" class="unit-anchor" data-cover="full"></span><span id="fe-b-0102" class="unit-anchor" data-cover="full"></span><span id="fe-b-0103" class="unit-anchor" data-cover="full"></span><span id="fe-b-0104" class="unit-anchor" data-cover="partial"></span><span id="fe-b-0105" class="unit-anchor" data-cover="full"></span><span id="fe-b-0201" class="unit-anchor" data-cover="full"></span><span id="fe-b-0202" class="unit-anchor" data-cover="partial"></span>
 <p class="onesum">擬似言語の記法とトレース表の例。配列の添字は1始まりです。</p>
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 <p><span class="tag t">2027年1月から少しずつ</span><span class="tag t">3月から本格化</span></p>
@@ -829,47 +835,67 @@ QUIZ.forEach(function(item,qi){
       var root=document.documentElement;
       var prev=root.style.scrollBehavior;
       root.style.scrollBehavior='auto';
-      pendingScrollTarget.scrollIntoView({block:'start'});
+      var offset=parseFloat(getComputedStyle(root).getPropertyValue('--sticky-offset'))||124;
+      var top=pendingScrollTarget.getBoundingClientRect().top+window.scrollY-offset;
+      window.scrollTo(0,Math.max(0,top));
       root.style.scrollBehavior=prev;
     }
     if(pendingSecId){
       setNavCurrentBySectionId(pendingSecId);
     }
   }
+  var highlightTimer=null;
   function openFromHash(){
     updateStickyOffset();
     document.querySelectorAll('.unit-cover-notice').forEach(function(n){n.remove();});
+    document.querySelectorAll('.is-unit-highlight').forEach(function(el){el.classList.remove('is-unit-highlight');});
+    if(highlightTimer){clearTimeout(highlightTimer);highlightTimer=null;}
     var id=(location.hash||'').replace(/^#/,'');
     if(!id)return;
     var target=document.getElementById(id);
     if(!target)return;
     var sec=target.tagName==='SECTION'?target:target.closest('section');
-    var card=target.closest('.card');
+    var card=target.closest('.card, .warn');
+    var cover=target.getAttribute('data-cover');
+    var mapEntry=(typeof UNIT_MAP!=='undefined'&&UNIT_MAP[id])?UNIT_MAP[id]:null;
     if(card){
       card.querySelectorAll('details.acc').forEach(function(d){d.open=true;});
+      card.classList.add('is-unit-highlight');
+      highlightTimer=setTimeout(function(){card.classList.remove('is-unit-highlight');},2800);
     }else if(sec){
       var firstCard=sec.querySelector('.card');
-      if(firstCard&&target.getAttribute('data-cover')!=='none'){
+      if(firstCard&&cover!=='none'){
         firstCard.querySelectorAll('details.acc').forEach(function(d){d.open=true;});
       }else{
         var firstAcc=sec.querySelector('details.acc');
         if(firstAcc)firstAcc.open=true;
       }
     }
-    if(target.getAttribute('data-cover')==='none'){
+    if(mapEntry||cover){
       var notice=document.createElement('div');
-      notice.className='unit-cover-notice';
+      notice.className='unit-cover-notice'+(cover==='full'?' is-info':'');
       notice.setAttribute('role','status');
       var chName=shortChapterLabel(sec?sec.id:'',id);
-      notice.textContent='この単元の解説はまだありません。'+chName+'の内容を表示しています';
-      var secHead=sec&&!card?sec.querySelector('.sec-head'):null;
-      if(secHead&&secHead.parentNode){
-        secHead.parentNode.insertBefore(notice,secHead.nextSibling);
-      }else if(target.parentNode){
-        target.parentNode.insertBefore(notice,target.nextSibling);
+      var unitTitle=mapEntry?mapEntry.title:id;
+      if(cover==='none'){
+        notice.textContent='この単元の解説はまだありません。'+chName+'の内容を表示しています';
+      }else if(cover==='partial'){
+        notice.textContent='つづくノート『'+unitTitle+'』に関連する解説を表示しています';
+      }else{
+        notice.textContent='つづくノート『'+unitTitle+'』の解説を表示しています';
+      }
+      if(card&&card.parentNode){
+        card.insertBefore(notice,card.firstChild);
+      }else{
+        var secHead=sec?sec.querySelector('.sec-head'):null;
+        if(secHead&&secHead.parentNode){
+          secHead.parentNode.insertBefore(notice,secHead.nextSibling);
+        }else if(target.parentNode){
+          target.parentNode.insertBefore(notice,target.nextSibling);
+        }
       }
     }
-    pendingScrollTarget=target;
+    pendingScrollTarget=card||target;
     pendingSecId=sec?sec.id:null;
     if(pendingSecId)setNavCurrentBySectionId(pendingSecId);
     requestAnimationFrame(function(){

@@ -156,7 +156,7 @@ let activeMultiUnits = null;
 function populateUnitSel(ch, multiUnits) {
   activeMultiUnits = Array.isArray(multiUnits) && multiUnits.length >= 2 ? multiUnits.slice() : null;
   if (ch === "all") {
-    $("unitSel").innerHTML = "<option value='all'>この章のすべて（全" + BANK.length + "問）</option>";
+    $("unitSel").innerHTML = "<option value='all'>すべて（全" + BANK.length + "問）</option>";
     return;
   }
   const chQuestions = BANK.filter(q => q.chapter === ch);
@@ -352,25 +352,30 @@ renderStats("sStats", "sNext");
   if (!CHAPTERS.includes(entry.chapter)) return;
   $("chapterSel").value = entry.chapter;
   const units = Array.isArray(entry.units) ? entry.units : [];
+  const quizCover = entry.quizCover || entry.cover || (units.length === 0 ? "none" : "full");
   const banner = $("unitBanner");
-  if (entry.cover === "none" || units.length === 0) {
+  if (quizCover === "none" || units.length === 0) {
     populateUnitSel(entry.chapter, null);
     $("unitSel").value = "all";
     const chShort = entry.chapter.split(" ")[0];
     banner.textContent = "この単元の問題はまだありません。" + chShort + "全体から出題します";
     banner.classList.add("is-warn");
     banner.classList.remove("hidden");
-  } else if (units.length === 1) {
-    populateUnitSel(entry.chapter, null);
-    $("unitSel").value = units[0];
-    banner.textContent = "つづくノート『" + entry.title + "』に合わせて選びました";
-    banner.classList.remove("is-warn");
-    banner.classList.remove("hidden");
   } else {
-    populateUnitSel(entry.chapter, units);
-    $("unitSel").value = "__multi__";
-    banner.textContent = "つづくノート『" + entry.title + "』に合わせて選びました";
-    banner.classList.remove("is-warn");
+    if (units.length === 1) {
+      populateUnitSel(entry.chapter, null);
+      $("unitSel").value = units[0];
+    } else {
+      populateUnitSel(entry.chapter, units);
+      $("unitSel").value = "__multi__";
+    }
+    if (quizCover === "partial") {
+      banner.textContent = "つづくノート『" + entry.title + "』に近い問題から出題します";
+      banner.classList.add("is-warn");
+    } else {
+      banner.textContent = "つづくノート『" + entry.title + "』に合わせて選びました";
+      banner.classList.remove("is-warn");
+    }
     banner.classList.remove("hidden");
   }
 })();
