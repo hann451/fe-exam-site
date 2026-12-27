@@ -86,8 +86,26 @@ for (const q of bank) {
   bankUnitsByChapter.get(q.chapter).add(q.unit);
 }
 
+const EXPECTED_UNIT_COUNT = 38;
 const VALID_COVERS = new Set(['full', 'partial', 'none']);
-const packUnitIds = new Set(packUnits.map((u) => u.id));
+const packUnitIds = new Set();
+
+// Check total unit counts (P2: detect dropped/extra units across pack, unit-map, and learn.html)
+if (packUnits.length !== EXPECTED_UNIT_COUNT) {
+  fail('COUNT', `expected ${EXPECTED_UNIT_COUNT} units in pack, got ${packUnits.length}`);
+}
+if (Object.keys(unitMap).length !== EXPECTED_UNIT_COUNT) {
+  fail('COUNT', `expected ${EXPECTED_UNIT_COUNT} entries in unit-map.js, got ${Object.keys(unitMap).length}`);
+}
+if (learnAnchors.size !== EXPECTED_UNIT_COUNT) {
+  fail('COUNT', `expected ${EXPECTED_UNIT_COUNT} unit anchors in learn.html, got ${learnAnchors.size}`);
+}
+for (const u of packUnits) {
+  if (packUnitIds.has(u.id)) {
+    fail(u.id, 'duplicate unit id in pack');
+  }
+  packUnitIds.add(u.id);
+}
 
 // Check for orphan entries in UNIT_MAP
 for (const id of Object.keys(unitMap)) {
@@ -151,7 +169,7 @@ for (const unit of packUnits) {
     }
   }
 
-  // Check 4: Pack link labels match UNIT_MAP chapter & quiz units
+  // Check 4: Pack link labels match UNIT_MAP coverage prefix, chapter, and quiz units strictly (P2)
   const links = Array.isArray(unit.links) ? unit.links : [];
   const guideLink = links.find((l) => l.type === 'guide');
   const quizLink = links.find((l) => l.type === 'quiz');
@@ -163,10 +181,18 @@ for (const unit of packUnits) {
     if (!guideLink.href.endsWith(`#${id}`)) {
       fail(id, `guide link href "${guideLink.href}" does not end with #${id}`);
     }
-    if (!guideLink.label.includes(entry.chapter)) {
+    let expectedGuideLabel = null;
+    if (entry.learnCover === 'full') {
+      expectedGuideLabel = `解説（${entry.chapter}）`;
+    } else if (entry.learnCover === 'partial') {
+      expectedGuideLabel = `関連解説（${entry.chapter}）`;
+    } else if (entry.learnCover === 'none') {
+      expectedGuideLabel = `${entry.chapter}を開く（この単元の解説はなし）`;
+    }
+    if (expectedGuideLabel && guideLink.label !== expectedGuideLabel) {
       fail(
         id,
-        `guide link label "${guideLink.label}" does not include chapter "${entry.chapter}"`
+        `guide link label "${guideLink.label}" does not match learnCover="${entry.learnCover}" (expected "${expectedGuideLabel}")`
       );
     }
   }
@@ -177,22 +203,19 @@ for (const unit of packUnits) {
     if (!quizLink.href.includes(`unit=${id}`)) {
       fail(id, `quiz link href "${quizLink.href}" does not include unit=${id}`);
     }
-    if (entry.quizCover === 'none') {
-      if (!quizLink.label.includes(chShort)) {
-        fail(
-          id,
-          `quiz link label "${quizLink.label}" (quizCover=none) does not include "${chShort}"`
-        );
-      }
-    } else {
-      for (const uName of entry.units) {
-        if (!quizLink.label.includes(uName)) {
-          fail(
-            id,
-            `quiz link label "${quizLink.label}" does not include mapped quiz unit "${uName}"`
-          );
-        }
-      }
+    let expectedQuizLabel = null;
+    if (entry.quizCover === 'full') {
+      expectedQuizLabel = `出題（${entry.units.join('・')}）`;
+    } else if (entry.quizCover === 'partial') {
+      expectedQuizLabel = `近い問題を出題（${entry.units.join('・')}）`;
+    } else if (entry.quizCover === 'none') {
+      expectedQuizLabel = `${chShort}から出題`;
+    }
+    if (expectedQuizLabel && quizLink.label !== expectedQuizLabel) {
+      fail(
+        id,
+        `quiz link label "${quizLink.label}" does not match quizCover="${entry.quizCover}" (expected "${expectedQuizLabel}")`
+      );
     }
   }
 }

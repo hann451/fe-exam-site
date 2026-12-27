@@ -538,7 +538,31 @@ details.acc[open]>summary::after{content:"\25B4"}
 </table></details>
 </div>
 </div>
-<div class="warn"><span id="fe-a-1001" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1002" class="unit-anchor" data-cover="partial"></span>⚠️ <strong>この分野のコツ：</strong>用語を「一言で説明できる」状態にするのが目標。単語カード的に反復し、過去問の選択肢に出てくる言い回しごと覚えると効率的です。システム監査・ITIL（サービスマネジメント）・SLA/SLOの区別も直前に再確認を。</div>
+<div class="grid2">
+<div class="card">
+<span id="fe-a-1001" class="unit-anchor" data-cover="partial"></span>
+<h3>サービスマネジメントとSLA</h3>
+<p class="onesum">ITIL・SLA/SLO・インシデント管理など、ITサービス運用の基本用語です。</p>
+<details class="acc"><summary>用語表を開く</summary><table>
+<tr><td>ITIL</td><td>ITサービスマネジメントのベストプラクティス集。サービスデスクやインシデント管理などの枠組みを整理</td></tr>
+<tr><td>SLA / SLO</td><td>SLA（サービスレベル合意書）は提供者と利用者で合意する品質基準（稼働率・応答時間など）。SLOはその目標値</td></tr>
+<tr><td>インシデント管理と問題管理</td><td>インシデント管理は「まずサービスを迅速に復旧」、問題管理は「根本原因を究明して再発防止」</td></tr>
+<tr><td>サービスデスク（SPOC）</td><td>利用者からの問い合わせを一元的に受け付ける単一窓口（Single Point of Contact）</td></tr>
+</table></details>
+</div>
+<div class="card">
+<span id="fe-a-1002" class="unit-anchor" data-cover="partial"></span>
+<h3>システム監査</h3>
+<p class="onesum">監査人の独立性・監査手順・監査報告書など、システム監査の基本要点です。</p>
+<details class="acc"><summary>用語表を開く</summary><table>
+<tr><td>システム監査の目的</td><td>独立かつ専門的な立場から情報システムを点検・評価し、助言・勧告して信頼性・安全性・効率性を高める</td></tr>
+<tr><td>監査人の独立性</td><td>被監査部門から独立した立場を保つ。開発・運用に関与した本人は監査人にならない</td></tr>
+<tr><td>監査の手順</td><td>監査計画の立案 → 予備調査・本調査（監査証拠の収集・評価） → 監査報告書の提出 → フォローアップ（改善確認）</td></tr>
+<tr><td>監査報告書と改善命令</td><td>監査人は経営者へ報告・助言・勧告を行う。実際の改善指示・実施は経営者・被監査部門の責任</td></tr>
+</table></details>
+</div>
+</div>
+<div class="warn">⚠️ <strong>この分野のコツ：</strong>用語を「一言で説明できる」状態にするのが目標。単語カード的に反復し、過去問の選択肢に出てくる言い回しごと覚えると効率的です。システム監査・ITIL（サービスマネジメント）・SLA/SLOの区別も直前に再確認を。</div>
 </section>
 
 <!-- TOP10 -->
@@ -607,16 +631,17 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="sec-head"><span class="no">CH.B</span><h2>科目B入門 — 擬似言語は「変数表」で追う</h2></div>
 <div class="keypoints"><h3>📌 この章の要点</h3><ul><li>科目Bは全20問。問1〜16が擬似言語、問17〜20が情報セキュリティの事例</li><li>擬似言語の配列は添字が1始まり。トレースは変数表を書いて追う</li><li>セキュリティの4問は落としにくい得点源。1問5分のペース配分で解く</li></ul></div>
 <div class="card">
-<span id="fe-b-0101" class="unit-anchor" data-cover="full"></span><span id="fe-b-0102" class="unit-anchor" data-cover="full"></span><span id="fe-b-0103" class="unit-anchor" data-cover="full"></span><span id="fe-b-0104" class="unit-anchor" data-cover="partial"></span><span id="fe-b-0105" class="unit-anchor" data-cover="full"></span><span id="fe-b-0201" class="unit-anchor" data-cover="full"></span><span id="fe-b-0202" class="unit-anchor" data-cover="partial"></span>
-<p class="onesum">擬似言語の記法とトレース表の例。配列の添字は1始まりです。</p>
-<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
+<span id="fe-b-0101" class="unit-anchor" data-cover="full"></span>
+<h3>① 擬似言語の基本構造とトレース</h3>
+<p class="onesum">出題構成・擬似言語の記法・変数表を使ったトレースの基本です。</p>
+<details class="acc"><summary>くわしく読む（記法・トレース表の例）</summary>
 <p><span class="tag t">2027年1月から少しずつ</span><span class="tag t">3月から本格化</span></p>
 <p>科目Bの中心は、IPA独自の<strong>擬似言語</strong>を読んで変数の変化を追う「トレース」問題です。文法を覚えるより、<strong>変数表を書く習慣</strong>が合格を分けます。</p>
 <table>
 <tr><th style="width:30%">出題形式（ノートブック確認）</th><th>中身</th></tr>
 <tr><td>構成</td><td>100分・全20問必須。<strong>問1〜16が擬似言語のアルゴリズム（約8割）</strong>、<strong>問17〜20が情報セキュリティの事例文（約2割）</strong></td></tr>
 <tr><td>擬似言語の記法</td><td>試験専用の共通記法。代入は <code>←</code>、手続・関数は <code>○</code> から始める。制御は if〜endif／while〜endwhile／for〜endfor</td></tr>
-<tr><td>配列の添字</td><td><strong>要素番号は1から始まる</strong>（先頭は data[1]、末尾の要素番号＝要素数）。1ズレ（オフバイワン）を狙う選択肢が頻出</td></tr>
+<tr><td>条件分岐とトレース</td><td>縦＝行・横＝変数で書き、条件分岐は「真／偽」どちらを通ったか印を付けながら追う</td></tr>
 <tr><td>近年の出題</td><td>クラス／メソッド呼び出し（prev.next、prioQueue.enqueue など）も出る</td></tr>
 </table>
 <pre>整数型: 合計 ← 0
@@ -632,9 +657,76 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>2周目</td><td>2</td><td>85</td><td>155</td></tr>
 <tr><td>3周目</td><td>3</td><td>60</td><td>215</td></tr>
 </table>
-<div class="keybox">✍️ <b>鉄則3つ：</b>① 配列の添字が1始まりか確認する（擬似言語は原則1始まり）② 条件分岐は「真／偽」どちらを通ったか印を付ける ③ 再帰は呼び出しのたびに新しい行を作る。科目Bは20問中、アルゴリズム・プログラミングが大半、残りが情報セキュリティです（科目A第5章の知識がそのまま効きます）。</div>
 </details>
-<h3 style="margin-top:18px">対策5点（ノートブックの分析から）</h3>
+</div>
+<div class="grid2">
+<div class="card">
+<span id="fe-b-0102" class="unit-anchor" data-cover="full"></span>
+<h3>② 配列・文字列の操作と走査</h3>
+<p class="onesum">1始まり添字・境界値（オフバイワン）・配列シフトの要点です。</p>
+<details class="acc"><summary>くわしく読む（添字とループの鉄則）</summary><table>
+<tr><td>1始まり添字</td><td>擬似言語の配列は原則<strong>要素番号1から始まる</strong>（先頭は <code>data[1]</code>、末尾の要素番号＝要素数）</td></tr>
+<tr><td>オフバイワン対策</td><td>ループの開始値・終了条件（<code>&lt;</code> と <code>&lt;=</code>）と末尾位置を最初に確認する</td></tr>
+<tr><td>配列シフト</td><td>要素の挿入で右へずらすときは<strong>末尾から先頭へ</strong>コピーしないと値が上書きされる</td></tr>
+</table></details>
+</div>
+<div class="card">
+<span id="fe-b-0103" class="unit-anchor" data-cover="full"></span>
+<h3>③ スタック・キュー・連結リスト</h3>
+<p class="onesum">LIFO／FIFOとポインタ（prev.next）のつなぎ替えを追う要点です。</p>
+<details class="acc"><summary>くわしく読む（データ構造の要点）</summary><table>
+<tr><td>スタック（LIFO）</td><td>後入れ先出し（push / pop）。関数呼び出しや再帰・括弧対応の検証で頻出</td></tr>
+<tr><td>キュー（FIFO）</td><td>先入れ先出し（enqueue / dequeue）。優先度付きキュー（<code>prioQueue.enqueue</code>）も出題される</td></tr>
+<tr><td>連結リスト</td><td>ノード挿入・削除はポインタ（<code>prev.next</code>）を書き換える順序を図に描いて確認する</td></tr>
+</table></details>
+</div>
+</div>
+<div class="grid2">
+<div class="card">
+<span id="fe-b-0104" class="unit-anchor" data-cover="partial"></span>
+<h3>④ 再帰処理と木・グラフ探索</h3>
+<p class="onesum">再帰の停止条件と呼び出しごとの変数表の書き方です。</p>
+<details class="acc"><summary>くわしく読む（再帰トレースの要点）</summary><table>
+<tr><td>再帰の停止条件</td><td>終了条件（ベースケース）に到達するまで自分自身を呼び出し、戻りながら結果を組み立てる</td></tr>
+<tr><td>呼び出しごとの行</td><td>再帰は呼び出しのたびに新しい行（または枠）を作り、引数と戻り値を別々に記録する</td></tr>
+<tr><td>木・グラフ走査</td><td>深さ優先探索（再帰／スタック）と幅優先探索（キュー）の訪問順を区別して追う</td></tr>
+</table></details>
+</div>
+<div class="card">
+<span id="fe-b-0105" class="unit-anchor" data-cover="full"></span>
+<h3>⑤ 探索・整列アルゴリズムの応用</h3>
+<p class="onesum">二分探索（middle±1）と定番整列アルゴリズムの骨格です。</p>
+<details class="acc"><summary>くわしく読む（探索・整列の要点）</summary><table>
+<tr><td>二分探索</td><td>整列済み配列の中央 <code>middle</code> と比較し、範囲を <code>middle + 1</code>／<code>middle - 1</code> で絞り込む</td></tr>
+<tr><td>終了条件</td><td><code>low &lt;= high</code> の間だけ繰り返し、見つからない場合の返却値も確認する</td></tr>
+<tr><td>整列の比較</td><td>交換・選択・挿入・マージ・クイックなど、1パス後の配列の変化をトレースで追う</td></tr>
+</table></details>
+</div>
+</div>
+<div class="grid2">
+<div class="card">
+<span id="fe-b-0201" class="unit-anchor" data-cover="full"></span>
+<h3>⑥ 情報セキュリティ事例：脆弱性対策とインシデント対応</h3>
+<p class="onesum">問17〜20の事例文から脆弱性の原因と対策・対応手順を照合します。</p>
+<details class="acc"><summary>くわしく読む（事例問題の解き方）</summary><table>
+<tr><td>出題の特徴</td><td>問17〜20はルール・システム構成と運用状況の照合問題。科目A第5章の知識がそのまま効く</td></tr>
+<tr><td>脆弱性と対策</td><td>SQLインジェクション・XSS・CSRF・設定不備などの原因を事例文の記述から特定する</td></tr>
+<tr><td>インシデント対応</td><td>検知→初動隔離→原因調査→復旧→再発防止の流れとCSIRTの役割を整理しておく</td></tr>
+</table></details>
+</div>
+<div class="card">
+<span id="fe-b-0202" class="unit-anchor" data-cover="partial"></span>
+<h3>⑦ 情報セキュリティ事例：認証・アクセス制御とリスク評価</h3>
+<p class="onesum">最小権限の原則・多要素認証・リスク対応の判断ポイントです。</p>
+<details class="acc"><summary>くわしく読む（認証・権限・リスクの要点）</summary><table>
+<tr><td>認証とセッション管理</td><td>多要素認証の導入、アカウントロック、セッションID固定化対策など運用不備を見抜く</td></tr>
+<tr><td>アクセス制御</td><td>必要最小限の権限（最小権限の原則）や職務分離が守られているかを構成図と照合する</td></tr>
+<tr><td>リスク評価・対応</td><td>回避・低減・移転・保有の4分類と、事例文の制約（コスト・業務影響）に合う対策を選ぶ</td></tr>
+</table></details>
+</div>
+</div>
+<div class="card">
+<h3>対策5点（ノートブックの分析から）</h3>
 <p class="onesum">トレースで落とさないための5つの対策です。</p>
 <details class="acc"><summary>対策の一覧を開く</summary>
 <table>
@@ -644,6 +736,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>④ セキュリティ4問を先に満点源にする</td><td>問17〜20はルールと運用状況の照合問題なので、落としにくい得点源</td></tr>
 <tr><td>⑤ ペース配分</td><td>1問5分ペース、難問は後回し。セキュリティは15〜20分で解き切る</td></tr>
 </table>
+<div class="keybox">✍️ <b>鉄則3つ：</b>① 配列の添字が1始まりか確認する（擬似言語は原則1始まり）② 条件分岐は「真／偽」どちらを通ったか印を付ける ③ 再帰は呼び出しのたびに新しい行を作る。</div>
 </details>
 </div>
 </section>
