@@ -11,7 +11,7 @@ for (const f of files) {
   const h = readFileSync(f, 'utf8');
   for (const m of h.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
     blocks++;
-    try { new Function(m[1]); }
+    try { new Function(m[1].replace(/^\s*import[\s\S]*?;$/gm,'').replace(/^\s*export\s+/gm,'')); }
     catch (e) { errors++; console.error(`${f}: inline script parse error: ${e.message}`); }
   }
 }
