@@ -448,7 +448,38 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 let session = null;
 let activeMultiUnits = null;
+let activeUnitId = null;
 let selectedCount = 5;
+
+function getUnitPoolById(unitId) {
+  if (!unitId || typeof Q_UNIT_MAP === "undefined") return [];
+  return BANK.filter(q => Q_UNIT_MAP[q.id] === unitId);
+}
+
+function formatUnitBannerText(unitId, count) {
+  const title = (typeof UNIT_MAP !== "undefined" && UNIT_MAP[unitId]) ? UNIT_MAP[unitId].title : unitId;
+  return count <= 5
+    ? "『" + title + "』の問題（全" + count + "問）を出題します"
+    : "『" + title + "』の問題（全" + count + "問）から出題します";
+}
+
+function pickFromUnitPool(unitPool, count) {
+  if (!Array.isArray(unitPool) || !unitPool.length) return [];
+  const target = Math.min(count, unitPool.length);
+  if (unitPool.length <= target) return shuffle(unitPool);
+  const log = loadQuizLog();
+  const wrongSet = new Set(getUnresolvedWrongIds(log));
+  const attemptedSet = new Set();
+  for (const it of log) {
+    if (!it) continue;
+    const qId = parseLogQuestionId(it.q);
+    if (qId !== null) attemptedSet.add(qId);
+  }
+  const wrong = shuffle(unitPool.filter(q => wrongSet.has(q.id)));
+  const unattempted = shuffle(unitPool.filter(q => !wrongSet.has(q.id) && !attemptedSet.has(q.id)));
+  const rest = shuffle(unitPool.filter(q => !wrongSet.has(q.id) && attemptedSet.has(q.id)));
+  return wrong.concat(unattempted, rest).slice(0, target);
+}
 
 function showSetupNotice(msg) {
   const el = $("setupNotice");
@@ -497,6 +528,15 @@ function pickWeakPool(count) {
 function updateStartPrimaryButton() {
   const btn = $("primaryStartBtn");
   if (!btn) return;
+  if (activeUnitId) {
+    const unitPool = getUnitPoolById(activeUnitId);
+    if (unitPool.length > 0) {
+      btn.textContent = unitPool.length <= 5
+        ? "▶ 全" + unitPool.length + "問を解く"
+        : "▶ 5問解く（全" + unitPool.length + "問から）";
+      return;
+    }
+  }
   const wrongCount = getUnresolvedWrongIds().length;
   if (wrongCount > 0) {
     btn.textContent = "▶ 間違えた" + wrongCount + "問を解き直す";
@@ -507,10 +547,13 @@ function updateStartPrimaryButton() {
   btn.textContent = hasHistory ? "▶ 5問解く（苦手から）" : "▶ 5問解く";
 }
 
-function populateUnitSel(ch, multiUnits) {
+function populateUnitSel(ch, multiUnits, exactUnit) {
   activeMultiUnits = Array.isArray(multiUnits) && multiUnits.length >= 2 ? multiUnits.slice() : null;
+  const exactOpt = exactUnit && exactUnit.id && exactUnit.count > 0
+    ? "<option value='__unit__'>『" + esc(exactUnit.title) + "』（全" + exactUnit.count + "問）</option>"
+    : "";
   if (ch === "all") {
-    $("unitSel").innerHTML = "<option value='all'>すべて（全" + BANK.length + "問）</option>";
+    $("unitSel").innerHTML = exactOpt + "<option value='all'>すべて（全" + BANK.length + "問）</option>";
     return;
   }
   const chQuestions = BANK.filter(q => q.chapter === ch);
@@ -523,7 +566,7 @@ function populateUnitSel(ch, multiUnits) {
     }
     seen.set(q.unit, seen.get(q.unit) + 1);
   }
-  let html = "<option value='all'>この章のすべて（" + chQuestions.length + "問）</option>";
+  let html = exactOpt + "<option value='all'>この章のすべて（" + chQuestions.length + "問）</option>";
   if (activeMultiUnits) {
     const multiCount = chQuestions.filter(q => activeMultiUnits.includes(q.unit)).length;
     html += "<option value='__multi__'>つづくノートの単元に合わせる（" + multiCount + "問）</option>";
@@ -533,9 +576,13 @@ function populateUnitSel(ch, multiUnits) {
 }
 
 function getFilteredPool() {
+  const u = $("unitSel").value;
+  if (u === "__unit__" && activeUnitId) {
+    const exact = getUnitPoolById(activeUnitId);
+    if (exact.length) return exact;
+  }
   const ch = $("chapterSel").value;
   let pool = ch === "all" ? BANK : BANK.filter(q => q.chapter === ch);
-  const u = $("unitSel").value;
   if (ch !== "all" && u !== "all") {
     if (u === "__multi__" && activeMultiUnits && activeMultiUnits.length) {
       pool = pool.filter(q => activeMultiUnits.includes(q.unit));
@@ -852,6 +899,11 @@ function finishQuiz() {
     } else if (sessionWrongList.length > 0) {
       btn.textContent = "間違えた" + sessionWrongList.length + "問を解き直す";
       btn.onclick = () => startQuiz(shuffle(sessionWrongList), true);
+    } else if (activeUnitId) {
+      const unitPool = getUnitPoolById(activeUnitId);
+      const count = Math.min(5, unitPool.length);
+      btn.textContent = unitPool.length <= 5 ? "全" + unitPool.length + "問をもう一度" : "もう" + count + "問";
+      btn.onclick = () => startQuiz(pickFromUnitPool(unitPool, count), false);
     } else {
       btn.textContent = "もう5問";
       btn.onclick = () => startQuiz(pickWeakPool(5), false);
@@ -905,6 +957,13 @@ function finishQuiz() {
 })();
 
 $("primaryStartBtn").onclick = () => {
+  if (activeUnitId) {
+    const unitPool = getUnitPoolById(activeUnitId);
+    if (unitPool.length > 0) {
+      startQuiz(pickFromUnitPool(unitPool, 5), false);
+      return;
+    }
+  }
   const wrongIds = getUnresolvedWrongIds();
   if (wrongIds.length > 0) {
     startQuiz(shuffle(BANK.filter(q => wrongIds.includes(q.id))), true);
@@ -923,8 +982,10 @@ $("countChips").addEventListener("click", (e) => {
   });
 });
 $("startFilteredBtn").onclick = () => {
-  let pool = shuffle(getFilteredPool());
-  pool = pool.slice(0, Math.min(selectedCount, pool.length));
+  const rawPool = getFilteredPool();
+  const pool = activeUnitId && $("unitSel").value === "__unit__"
+    ? pickFromUnitPool(rawPool, selectedCount)
+    : shuffle(rawPool).slice(0, Math.min(selectedCount, rawPool.length));
   session = null;
   startQuiz(pool, false);
 };
@@ -945,6 +1006,15 @@ $("againBtn").onclick = () => {
   $("resultCard").classList.add("hidden");
   $("setupCard").classList.remove("hidden");
   $("statsCard").classList.remove("hidden");
+  if (activeUnitId) {
+    const unitPool = getUnitPoolById(activeUnitId);
+    if (unitPool.length > 0) {
+      const banner = $("unitBanner");
+      banner.textContent = formatUnitBannerText(activeUnitId, unitPool.length);
+      banner.classList.remove("is-warn");
+      banner.classList.remove("hidden");
+    }
+  }
   renderStats("sStats", "sNext");
 };
 $("copySyncBtn").onclick = async () => {
@@ -991,52 +1061,60 @@ $("chapterSel").innerHTML = "<option value='all'>全分野（科目A＋B）</opt
   const n = BANK.filter(q => q.chapter === ch).length;
   return "<option value='" + esc(ch) + "'>" + esc(ch) + "（" + n + "問）</option>";
 }).join("");
-populateUnitSel($("chapterSel").value, null);
+populateUnitSel($("chapterSel").value, null, null);
 $("chapterSel").addEventListener("change", () => {
-  populateUnitSel($("chapterSel").value, null);
+  activeUnitId = null;
+  populateUnitSel($("chapterSel").value, null, null);
   $("unitBanner").classList.add("hidden");
   $("unitBanner").classList.remove("is-warn");
   $("unitBanner").textContent = "";
+  updateStartPrimaryButton();
+});
+$("unitSel").addEventListener("change", () => {
+  if ($("unitSel").value !== "__unit__") {
+    activeUnitId = null;
+    $("unitBanner").classList.add("hidden");
+    $("unitBanner").classList.remove("is-warn");
+    $("unitBanner").textContent = "";
+    updateStartPrimaryButton();
+  }
 });
 renderStats("sStats", "sNext");
 
-// ?unit=fe-a-0101 対応（つづくノートからの単元指定）
+// ?unit=fe-a-0101 対応（つづくノートからの単元指定：Q_UNIT_MAP の正確な問題IDプールで絞る）
 (function applyUnitParam() {
   const unitId = new URLSearchParams(location.search).get("unit");
   if (!unitId || !/^fe-[ab]-\d{4}$/.test(unitId)) return;
   if (typeof UNIT_MAP === "undefined" || !UNIT_MAP[unitId]) return;
   const entry = UNIT_MAP[unitId];
+  const unitPool = getUnitPoolById(unitId);
+  const banner = $("unitBanner");
+  if (unitPool.length > 0) {
+    activeUnitId = unitId;
+    if (CHAPTERS.includes(entry.chapter)) {
+      $("chapterSel").value = entry.chapter;
+    }
+    populateUnitSel($("chapterSel").value, null, {
+      id: unitId,
+      title: entry.title,
+      count: unitPool.length
+    });
+    $("unitSel").value = "__unit__";
+    banner.textContent = formatUnitBannerText(unitId, unitPool.length);
+    banner.classList.remove("is-warn");
+    banner.classList.remove("hidden");
+    updateStartPrimaryButton();
+    return;
+  }
   if (!CHAPTERS.includes(entry.chapter)) return;
   $("chapterSel").value = entry.chapter;
-  const units = Array.isArray(entry.units) ? entry.units : [];
-  const quizCover = entry.quizCover || entry.cover || (units.length === 0 ? "none" : "full");
-  const banner = $("unitBanner");
-  if (quizCover === "none" || units.length === 0) {
-    populateUnitSel(entry.chapter, null);
-    $("unitSel").value = "all";
-    const chShort = entry.chapter.split(" ")[0];
-    banner.textContent = "つづくノート『" + entry.title + "』の問題はまだありません。" + chShort + "全体から出題します";
-    banner.classList.add("is-warn");
-    banner.classList.remove("hidden");
-  } else {
-    if (units.length === 1) {
-      populateUnitSel(entry.chapter, null);
-      $("unitSel").value = units[0];
-    } else {
-      populateUnitSel(entry.chapter, units);
-      $("unitSel").value = "__multi__";
-    }
-    if (quizCover === "partial") {
-      banner.textContent = "つづくノート『" + entry.title + "』に近い問題から出題します";
-      banner.classList.add("is-warn");
-    } else {
-      banner.textContent = "つづくノート『" + entry.title + "』に合わせて選びました";
-      banner.classList.remove("is-warn");
-    }
-    banner.classList.remove("hidden");
-  }
-  const filterFold = $("filterFold");
-  if (filterFold) filterFold.open = true;
+  populateUnitSel(entry.chapter, null, null);
+  $("unitSel").value = "all";
+  const chShort = entry.chapter.split(" ")[0];
+  banner.textContent = "『" + entry.title + "』の問題はまだありません。" + chShort + "全体から出題します";
+  banner.classList.add("is-warn");
+  banner.classList.remove("hidden");
+  updateStartPrimaryButton();
 })();
 
 // ?ids=15,108 または ?n=5 自動開始対応（つづくノート・図解からの出題）
@@ -1078,8 +1156,10 @@ renderStats("sStats", "sNext");
   }
   const nParam = parseInt(params.get("n") || "", 10);
   if (Number.isInteger(nParam) && nParam > 0 && !params.get("resume")) {
-    let pool = shuffle(getFilteredPool());
-    pool = pool.slice(0, Math.min(nParam, pool.length));
+    const rawPool = getFilteredPool();
+    const pool = activeUnitId
+      ? pickFromUnitPool(rawPool, nParam)
+      : shuffle(rawPool).slice(0, Math.min(nParam, rawPool.length));
     if (pool.length) {
       startQuiz(pool, false);
     }
