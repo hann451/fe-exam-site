@@ -86,7 +86,7 @@ th{color:var(--navy)}
 .exp-steps{margin-top:8px;font-size:14px;color:var(--muted)}
 .exp-steps>summary{cursor:pointer;font-weight:700;padding:4px 0;color:var(--ink)}
 .exp-steps ol{margin:4px 0 0;padding-left:20px;line-height:1.6}
-.anim-inline-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:9px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font-size:13.5px;font-weight:700;text-decoration:none}
+.anim-inline-link{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:44px;padding:6px 12px;border-radius:9px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font-size:13.5px;font-weight:700;line-height:1.45;text-align:left;text-decoration:none}
 .quiz-actions{margin-top:14px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .quiz-quit-wrap{text-align:center}
 .text-link-btn{background:transparent;border:0;padding:6px 4px;min-height:44px;color:var(--muted);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -143,6 +143,7 @@ a{color:var(--navy2)}
       <button type="button" class="chip-btn pressable" data-count="5" aria-pressed="true">5問</button>
       <button type="button" class="chip-btn pressable" data-count="10" aria-pressed="false">10問</button>
       <button type="button" class="chip-btn pressable" data-count="20" aria-pressed="false">20問</button>
+      <button type="button" class="chip-btn pressable" data-count="all" aria-pressed="false">全問</button>
     </div>
     <button type="button" class="btn sub pressable" id="startFilteredBtn" style="margin-top:14px;width:100%">選んだ条件で始める</button>
   </details>
@@ -198,6 +199,7 @@ a{color:var(--navy2)}
 <script src="unit-map.js"></script>
 <script src="ref-map.js"></script>
 <script src="anim-map.js"></script>
+<script src="q-anim-map.js"></script>
 <script src="q-unit-map.js"></script>
 <script src="sync-env.js"></script>
 <script src="press.js"></script>
@@ -314,48 +316,33 @@ function encodeTqr1Code(items) {
 }
 
 function resolveAnimForQuestion(q) {
-  if (typeof ANIM_MAP === "undefined") return null;
-  // Priority: 1. question-specific case -> 2. REF_MAP key -> 3. unitId
-  if (typeof ANIM_BY_Q !== "undefined" && ANIM_BY_Q[q.id]) {
-    const hit = ANIM_BY_Q[q.id];
-    const entry = ANIM_MAP[hit.slug];
-    if (entry && entry.status === "published") {
-      return {
-        slug: hit.slug,
-        href: entry.href + "?from=quiz&q=" + encodeURIComponent(q.id) + "&case=" + encodeURIComponent(hit.caseKey)
-      };
-    }
+  if (typeof ANIM_MAP === "undefined" || typeof Q_ANIM_MAP === "undefined") return null;
+  const hit = Q_ANIM_MAP[q.id];
+  if (!hit || hit.fit === "C" || !hit.slug || !hit.chapter || hit.chapter === "TBD") return null;
+  const entry = ANIM_MAP[hit.slug];
+  if (!entry || entry.status !== "published") return null;
+  let href = entry.href + "?from=quiz&q=" + encodeURIComponent(q.id) + "&ch=" + encodeURIComponent(hit.chapter);
+  if (entry.cases && entry.cases["q" + q.id]) {
+    href += "&case=q" + encodeURIComponent(q.id);
   }
-  const refKey = (typeof REF_BY_Q !== "undefined" && REF_BY_Q[q.id])
-    || (typeof REF_KEY_BY_LABEL !== "undefined" && REF_KEY_BY_LABEL[q.ref]);
-  if (refKey && typeof ANIM_BY_REF !== "undefined" && ANIM_BY_REF[refKey]?.length) {
-    const slug = ANIM_BY_REF[refKey][0];
-    const entry = ANIM_MAP[slug];
-    if (entry && entry.status === "published") {
-      return {
-        slug,
-        href: entry.href + "?from=quiz&q=" + encodeURIComponent(q.id) + "&spot=" + encodeURIComponent(refKey)
-      };
-    }
-  }
-  const unitId = resolveQuestionUnitId(q);
-  if (unitId && typeof ANIM_BY_UNIT !== "undefined" && ANIM_BY_UNIT[unitId]?.length) {
-    const slug = ANIM_BY_UNIT[unitId][0];
-    const entry = ANIM_MAP[slug];
-    if (entry && entry.status === "published") {
-      return {
-        slug,
-        href: entry.href + "?from=quiz&q=" + encodeURIComponent(q.id) + "&unit=" + encodeURIComponent(unitId)
-      };
-    }
-  }
-  return null;
+  const prefix = hit.fit === "B" ? "▶ 関連する動きを見る" : "▶ この手順を動きで見る";
+  const text = hit.label ? (prefix + "：" + hit.label) : "▶ 動きで見る";
+  const ariaLabel = "動きで見る：" + entry.title + "「" + (hit.label || hit.chapter) + "」";
+  return {
+    slug: hit.slug,
+    chapter: hit.chapter,
+    fit: hit.fit,
+    label: hit.label || "",
+    text,
+    ariaLabel,
+    href
+  };
 }
 
 function animLinkHtml(q) {
   const anim = resolveAnimForQuestion(q);
   if (!anim) return "";
-  return "<a class='anim-inline-link pressable' href='" + esc(anim.href) + "'>▶ 動きで見る</a>";
+  return "<a class='anim-inline-link pressable' href='" + esc(anim.href) + "' aria-label='" + esc(anim.ariaLabel) + "'>" + esc(anim.text) + "</a>";
 }
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -451,6 +438,16 @@ let activeMultiUnits = null;
 let activeUnitId = null;
 let selectedCount = 5;
 
+function setSelectedCount(val) {
+  selectedCount = val === "all" ? "all" : val;
+  const chips = $("countChips");
+  if (chips && typeof chips.querySelectorAll === "function") {
+    chips.querySelectorAll(".chip-btn").forEach(b => {
+      b.setAttribute("aria-pressed", b.getAttribute("data-count") === String(selectedCount) ? "true" : "false");
+    });
+  }
+}
+
 function getUnitPoolById(unitId) {
   if (!unitId || typeof Q_UNIT_MAP === "undefined") return [];
   return BANK.filter(q => Q_UNIT_MAP[q.id] === unitId);
@@ -458,9 +455,7 @@ function getUnitPoolById(unitId) {
 
 function formatUnitBannerText(unitId, count) {
   const title = (typeof UNIT_MAP !== "undefined" && UNIT_MAP[unitId]) ? UNIT_MAP[unitId].title : unitId;
-  return count <= 5
-    ? "『" + title + "』の問題（全" + count + "問）を出題します"
-    : "『" + title + "』の問題（全" + count + "問）から出題します";
+  return "『" + title + "』の問題（全" + count + "問）を出題します";
 }
 
 function pickFromUnitPool(unitPool, count) {
@@ -531,9 +526,7 @@ function updateStartPrimaryButton() {
   if (activeUnitId) {
     const unitPool = getUnitPoolById(activeUnitId);
     if (unitPool.length > 0) {
-      btn.textContent = unitPool.length <= 5
-        ? "▶ 全" + unitPool.length + "問を解く"
-        : "▶ 5問解く（全" + unitPool.length + "問から）";
+      btn.textContent = "▶ 全" + unitPool.length + "問を解く";
       return;
     }
   }
@@ -901,9 +894,8 @@ function finishQuiz() {
       btn.onclick = () => startQuiz(shuffle(sessionWrongList), true);
     } else if (activeUnitId) {
       const unitPool = getUnitPoolById(activeUnitId);
-      const count = Math.min(5, unitPool.length);
-      btn.textContent = unitPool.length <= 5 ? "全" + unitPool.length + "問をもう一度" : "もう" + count + "問";
-      btn.onclick = () => startQuiz(pickFromUnitPool(unitPool, count), false);
+      btn.textContent = "全" + unitPool.length + "問をもう一度";
+      btn.onclick = () => startQuiz(pickFromUnitPool(unitPool, unitPool.length), false);
     } else {
       btn.textContent = "もう5問";
       btn.onclick = () => startQuiz(pickWeakPool(5), false);
@@ -960,7 +952,7 @@ $("primaryStartBtn").onclick = () => {
   if (activeUnitId) {
     const unitPool = getUnitPoolById(activeUnitId);
     if (unitPool.length > 0) {
-      startQuiz(pickFromUnitPool(unitPool, 5), false);
+      startQuiz(pickFromUnitPool(unitPool, unitPool.length), false);
       return;
     }
   }
@@ -974,18 +966,21 @@ $("primaryStartBtn").onclick = () => {
 $("countChips").addEventListener("click", (e) => {
   const btn = e.target.closest(".chip-btn");
   if (!btn) return;
-  const n = parseInt(btn.getAttribute("data-count"), 10);
+  const raw = btn.getAttribute("data-count");
+  if (raw === "all") {
+    setSelectedCount("all");
+    return;
+  }
+  const n = parseInt(raw, 10);
   if (!Number.isInteger(n) || n <= 0) return;
-  selectedCount = n;
-  $("countChips").querySelectorAll(".chip-btn").forEach(b => {
-    b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-  });
+  setSelectedCount(n);
 });
 $("startFilteredBtn").onclick = () => {
   const rawPool = getFilteredPool();
+  const count = selectedCount === "all" ? rawPool.length : Math.min(selectedCount, rawPool.length);
   const pool = activeUnitId && $("unitSel").value === "__unit__"
-    ? pickFromUnitPool(rawPool, selectedCount)
-    : shuffle(rawPool).slice(0, Math.min(selectedCount, rawPool.length));
+    ? pickFromUnitPool(rawPool, count)
+    : shuffle(rawPool).slice(0, count);
   session = null;
   startQuiz(pool, false);
 };
@@ -1076,6 +1071,9 @@ $("unitSel").addEventListener("change", () => {
     $("unitBanner").classList.add("hidden");
     $("unitBanner").classList.remove("is-warn");
     $("unitBanner").textContent = "";
+    if ($("unitSel").value !== "all") {
+      setSelectedCount("all");
+    }
     updateStartPrimaryButton();
   }
 });
@@ -1100,6 +1098,7 @@ renderStats("sStats", "sNext");
       count: unitPool.length
     });
     $("unitSel").value = "__unit__";
+    setSelectedCount("all");
     banner.textContent = formatUnitBannerText(unitId, unitPool.length);
     banner.classList.remove("is-warn");
     banner.classList.remove("hidden");
@@ -1133,7 +1132,10 @@ renderStats("sStats", "sNext");
         const entry = (typeof UNIT_MAP !== "undefined" && unitId && UNIT_MAP[unitId]) ? UNIT_MAP[unitId] : null;
         if (purpose === "unit") {
           const title = entry ? entry.title : (pool[0].unit || "この単元");
-          banner.textContent = "『" + title + "』の残り" + pool.length + "問を出題します";
+          const unitTotal = unitId ? getUnitPoolById(unitId).length : 0;
+          banner.textContent = (unitTotal > 0 && pool.length >= unitTotal)
+            ? "『" + title + "』の問題（全" + pool.length + "問）を出題します"
+            : "『" + title + "』の残り" + pool.length + "問を出題します";
           banner.classList.remove("is-warn");
           banner.classList.remove("hidden");
           startQuiz(pool, false);
@@ -1154,14 +1156,25 @@ renderStats("sStats", "sNext");
       }
     }
   }
-  const nParam = parseInt(params.get("n") || "", 10);
-  if (Number.isInteger(nParam) && nParam > 0 && !params.get("resume")) {
+  const rawN = (params.get("n") || "").trim();
+  if (rawN === "all" && !params.get("resume")) {
     const rawPool = getFilteredPool();
     const pool = activeUnitId
-      ? pickFromUnitPool(rawPool, nParam)
-      : shuffle(rawPool).slice(0, Math.min(nParam, rawPool.length));
+      ? pickFromUnitPool(rawPool, rawPool.length)
+      : shuffle(rawPool);
     if (pool.length) {
       startQuiz(pool, false);
+    }
+  } else {
+    const nParam = parseInt(rawN, 10);
+    if (Number.isInteger(nParam) && nParam > 0 && !params.get("resume")) {
+      const rawPool = getFilteredPool();
+      const pool = activeUnitId
+        ? pickFromUnitPool(rawPool, nParam)
+        : shuffle(rawPool).slice(0, Math.min(nParam, rawPool.length));
+      if (pool.length) {
+        startQuiz(pool, false);
+      }
     }
   }
 })();

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Regression check: verify quiz.html ?unit=fe-xxxx uses the exact Q_UNIT_MAP question pool
- * across all 55 units for:
+ * across all 55 units WITHOUT a 5-question cap for:
  *  - getFilteredPool()
- *  - #primaryStartBtn click (even when unrelated wrong answers exist in localStorage)
- *  - #startFilteredBtn click
- *  - ?unit=fe-xxxx&n=5 auto-start
- *  - #unitBanner text (no vague "近い問題" / "まだありません", exact title & question count)
+ *  - #primaryStartBtn click (all N exact unit questions, even when unrelated wrong answers exist)
+ *  - #startFilteredBtn click (all N exact unit questions via default "全問" chip)
+ *  - ?unit=fe-xxxx&n=all auto-start (all N exact unit questions)
+ *  - ?unit=fe-xxxx&n=1 auto-start (1 exact unit question for 今日の1問)
+ *  - #unitBanner & #primaryStartBtn text (exact title & 全N問 wording)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +20,8 @@ const siteDir = path.resolve(__dirname, '..');
 const unitMapSrc = fs.readFileSync(path.join(siteDir, 'unit-map.js'), 'utf8');
 const refMapSrc = fs.readFileSync(path.join(siteDir, 'ref-map.js'), 'utf8');
 const animMapSrc = fs.readFileSync(path.join(siteDir, 'anim-map.js'), 'utf8');
+const qAnimMapPath = path.join(siteDir, 'q-anim-map.js');
+const qAnimMapSrc = fs.existsSync(qAnimMapPath) ? fs.readFileSync(qAnimMapPath, 'utf8') : '';
 const qUnitMapSrc = fs.readFileSync(path.join(siteDir, 'q-unit-map.js'), 'utf8');
 const syncEnvSrc = fs.readFileSync(path.join(siteDir, 'sync-env.js'), 'utf8');
 const quizHtml = fs.readFileSync(path.join(siteDir, 'quiz.html'), 'utf8');
@@ -156,7 +159,7 @@ function runQuizPage(search, { seedWrongLog = [] } = {}) {
   };
 
   vm.runInNewContext(
-    `${unitMapSrc}\n${refMapSrc}\n${animMapSrc}\n${qUnitMapSrc}\n${syncEnvSrc}\n${inlineScript}\n` +
+    `${unitMapSrc}\n${refMapSrc}\n${animMapSrc}\n${qAnimMapSrc}\n${qUnitMapSrc}\n${syncEnvSrc}\n${inlineScript}\n` +
       `this.__api = { getFilteredPool, getUnitPoolById, getSession: () => session, getActiveUnitId: () => activeUnitId };`,
     ctx
   );
@@ -208,55 +211,48 @@ for (const uid of unitIds) {
   if (banner.textContent.includes('近い問題') || banner.textContent.includes('まだありません')) {
     errors.push(`[${uid}] unitBanner contains vague/stale wording: "${banner.textContent}"`);
   }
-  if (!banner.textContent.includes(entry.title) || !banner.textContent.includes(`全${expected.length}問`)) {
-    errors.push(`[${uid}] unitBanner should state title and count (全${expected.length}問): "${banner.textContent}"`);
+  const expectedBannerText = `『${entry.title}』の問題（全${expected.length}問）を出題します`;
+  if (banner.textContent !== expectedBannerText) {
+    errors.push(`[${uid}] unitBanner="${banner.textContent}" !== "${expectedBannerText}"`);
   }
 
   const primaryBtn = page.getEl('primaryStartBtn');
-  const expectedBtnText =
-    expected.length <= 5
-      ? `▶ 全${expected.length}問を解く`
-      : `▶ 5問解く（全${expected.length}問から）`;
+  const expectedBtnText = `▶ 全${expected.length}問を解く`;
   if (primaryBtn.textContent !== expectedBtnText) {
     errors.push(`[${uid}] primaryStartBtn="${primaryBtn.textContent}" !== "${expectedBtnText}"`);
   }
 
-  // 2. Clicking #primaryStartBtn
+  // 2. Clicking #primaryStartBtn -> ALL unit questions (no 5-question cap)
   primaryBtn.onclick();
   const sPrimary = page.api.getSession();
-  const expectedCount = Math.min(5, expected.length);
   const expectedSet = new Set(expected);
   const primaryIds = (sPrimary?.list || []).map((q) => q.id).sort((a, b) => a - b);
-  if (primaryIds.length !== expectedCount) {
-    errors.push(`[${uid}] primaryStartBtn started ${primaryIds.length} questions, expected ${expectedCount}`);
-  }
-  if (primaryIds.some((id) => !expectedSet.has(id))) {
-    errors.push(`[${uid}] primaryStartBtn leaked non-unit questions: ${JSON.stringify(primaryIds)} vs ${JSON.stringify(expected)}`);
-  }
-  if (expected.length <= 5 && JSON.stringify(primaryIds) !== JSON.stringify(expected)) {
-    errors.push(`[${uid}] primaryStartBtn (<5/<=5) must include all exact unit questions: ${JSON.stringify(primaryIds)} !== ${JSON.stringify(expected)}`);
+  if (JSON.stringify(primaryIds) !== JSON.stringify(expected)) {
+    errors.push(`[${uid}] primaryStartBtn started ${JSON.stringify(primaryIds)} !== all unit questions ${JSON.stringify(expected)}`);
   }
 
-  // 3. Clicking #startFilteredBtn
+  // 3. Clicking #startFilteredBtn -> ALL unit questions (default 全問 chip for ?unit=)
   page.getEl('startFilteredBtn').onclick();
   const sFiltered = page.api.getSession();
   const filteredStartIds = (sFiltered?.list || []).map((q) => q.id).sort((a, b) => a - b);
-  if (filteredStartIds.length !== expectedCount || filteredStartIds.some((id) => !expectedSet.has(id))) {
-    errors.push(`[${uid}] startFilteredBtn started ${JSON.stringify(filteredStartIds)} vs expected subset of ${JSON.stringify(expected)}`);
+  if (JSON.stringify(filteredStartIds) !== JSON.stringify(expected)) {
+    errors.push(`[${uid}] startFilteredBtn started ${JSON.stringify(filteredStartIds)} !== all unit questions ${JSON.stringify(expected)}`);
   }
 
-  // 4. Auto-start (?unit=fe-xxxx&n=5)
-  const autoPage = runQuizPage(`?unit=${uid}&n=5`, { seedWrongLog });
-  const sAuto = autoPage.api.getSession();
-  const autoIds = (sAuto?.list || []).map((q) => q.id).sort((a, b) => a - b);
-  if (autoIds.length !== expectedCount) {
-    errors.push(`[${uid}] ?n=5 started ${autoIds.length} questions, expected ${expectedCount}`);
+  // 4. Auto-start (?unit=fe-xxxx&n=all) -> ALL unit questions
+  const autoAllPage = runQuizPage(`?unit=${uid}&n=all`, { seedWrongLog });
+  const sAutoAll = autoAllPage.api.getSession();
+  const autoAllIds = (sAutoAll?.list || []).map((q) => q.id).sort((a, b) => a - b);
+  if (JSON.stringify(autoAllIds) !== JSON.stringify(expected)) {
+    errors.push(`[${uid}] ?n=all started ${JSON.stringify(autoAllIds)} !== all unit questions ${JSON.stringify(expected)}`);
   }
-  if (autoIds.some((id) => !expectedSet.has(id))) {
-    errors.push(`[${uid}] ?n=5 leaked non-unit questions: ${JSON.stringify(autoIds)} vs ${JSON.stringify(expected)}`);
-  }
-  if (expected.length <= 5 && JSON.stringify(autoIds) !== JSON.stringify(expected)) {
-    errors.push(`[${uid}] ?n=5 (<=5) must include all exact unit questions: ${JSON.stringify(autoIds)} !== ${JSON.stringify(expected)}`);
+
+  // 5. Auto-start (?unit=fe-xxxx&n=1) -> 1 exact unit question (今日の1問)
+  const autoOnePage = runQuizPage(`?unit=${uid}&n=1`, { seedWrongLog });
+  const sAutoOne = autoOnePage.api.getSession();
+  const autoOneIds = (sAutoOne?.list || []).map((q) => q.id);
+  if (autoOneIds.length !== 1 || !expectedSet.has(autoOneIds[0])) {
+    errors.push(`[${uid}] ?n=1 started ${JSON.stringify(autoOneIds)} vs expected 1 question from ${JSON.stringify(expected)}`);
   }
 }
 
@@ -266,4 +262,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`check-quiz-unit-pool PASSED: all ${unitIds.length}/55 units match Q_UNIT_MAP across getFilteredPool, primaryStartBtn, startFilteredBtn, ?n=5, and unitBanner (0 errors).`);
+console.log(`check-quiz-unit-pool PASSED: all ${unitIds.length}/55 units serve all N unit questions across getFilteredPool, primaryStartBtn, startFilteredBtn, ?n=all, and unitBanner (0 errors).`);

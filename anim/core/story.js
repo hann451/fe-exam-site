@@ -306,18 +306,9 @@ export function mountStory(rootEl, story) {
   let lastWhyText = null;
   let stageCtrl = null;
 
-  // Check URL entry (?q= or ?ch=):
-  // ?q=N always skips A and opens Screen B (問いカード) so context & ask are shown first.
-  if (qParam && story.quizChapter?.[Number(qParam)]) {
-    const targetId = story.quizChapter[Number(qParam)];
-    const idx = chapters.findIndex((c) => c.id === targetId);
-    if (idx >= 0) {
-      activeChapterIdx = idx;
-      stepIdx = 0;
-      screen = 'ask';
-      directEntry = true;
-    }
-  } else if (chParam) {
+  // Check URL entry (?ch= takes precedence over ?q= so Q_ANIM_MAP is the single source of truth):
+  // Direct entry always skips A and opens Screen B (問いカード) so context & ask are shown first.
+  if (chParam) {
     const idx = chapters.findIndex((c) => c.id === chParam);
     if (idx >= 0) {
       activeChapterIdx = idx;
@@ -331,6 +322,21 @@ export function mountStory(rootEl, story) {
         stepIdx = 0;
         screen = 'ask';
       }
+      directEntry = true;
+    } else {
+      console.warn(`[story] Unknown chapter "${chParam}" in "${story.slug}", opening first chapter`);
+      activeChapterIdx = 0;
+      stepIdx = 0;
+      screen = 'ask';
+      directEntry = true;
+    }
+  } else if (qParam && story.quizChapter?.[Number(qParam)]) {
+    const targetId = story.quizChapter[Number(qParam)];
+    const idx = chapters.findIndex((c) => c.id === targetId);
+    if (idx >= 0) {
+      activeChapterIdx = idx;
+      stepIdx = 0;
+      screen = 'ask';
       directEntry = true;
     }
   }

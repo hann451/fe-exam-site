@@ -15,7 +15,7 @@ export default {
     ],
     exam: '「○周目のあと」は、右から○個が決まった並びを選ぶ。回数は n(n−1)÷2 に入れる。',
   },
-  quizChapter: { 15: 'all', 108: 'pass1' },
+  quizChapter: { 15: 'count', 108: 'pass1' },
   chapters: [
     {
       id: 'compare',
