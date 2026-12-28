@@ -49,6 +49,30 @@ const SLUGS = [
   'evm',
   'ppm-swot',
   'decision',
+  // W5 (14)
+  'sys-config',
+  'file-path',
+  'compiler',
+  'threats',
+  'net-defense',
+  'incident',
+  'v-model',
+  'dev-method',
+  'wbs',
+  'itsm',
+  'backup',
+  'audit',
+  'bpr',
+  'procurement',
+  // W6 (8)
+  'io-interface',
+  'access-matrix',
+  'risk-response',
+  'internal-control',
+  'marketing',
+  'tech-strategy',
+  'ip-rights',
+  'it-laws',
 ];
 
 const VALID_LAYOUTS = new Set(['row', 'stack', 'tree', 'net', 'rooms', 'grid', 'code+boxes']);
@@ -227,7 +251,61 @@ for (const slug of SLUGS) {
 
     // Layout-specific structural checks (net & grid)
     if (ch.layout === 'net') {
-      const nodeIds = new Set((ch.items || []).filter((it) => it.type === 'node').map((it) => it.id));
+      const nodeIds = new Set(
+        (ch.items || [])
+          .filter((it) => it.type === 'node' || it.type === 'box')
+          .map((it) => it.id)
+      );
+      const boxRects = [];
+      const wrapCheck = (text, w) => {
+        const str = String(text ?? '');
+        if (!str) return 1;
+        const maxPerLine = Math.max(1, Math.floor((w - 12) / 14));
+        if (str.includes('\n')) {
+          const parts = str.split('\n');
+          if (parts.length > 2) return 3;
+          return parts.every((p) => measureSayWidth(p) <= maxPerLine) ? parts.length : 3;
+        }
+        if (measureSayWidth(str) <= maxPerLine) return 1;
+        const spaceIdx = str.indexOf(' ');
+        if (spaceIdx > 0 && spaceIdx < str.length - 1) {
+          const left = str.slice(0, spaceIdx);
+          const right = str.slice(spaceIdx + 1);
+          if (measureSayWidth(left) <= maxPerLine && measureSayWidth(right) <= maxPerLine) {
+            return 2;
+          }
+        }
+        // Greedy 2-line wrap check
+        let acc = 0;
+        let splitAt = 0;
+        const chars = [...str];
+        for (let i = 0; i < chars.length; i += 1) {
+          const cw = measureSayWidth(chars[i]);
+          if (acc + cw > maxPerLine && i > 0) {
+            splitAt = i;
+            break;
+          }
+          acc += cw;
+        }
+        const rest = chars.slice(splitAt).join('');
+        return measureSayWidth(rest) <= maxPerLine ? 2 : 3;
+      };
+
+      // Collect all values each box can take (initial + show/set steps)
+      const boxValuesById = new Map();
+      for (const it of ch.items || []) {
+        if (it.type === 'box' || (it.type === 'node' && it.shape === 'box')) {
+          const vals = new Set();
+          if (it.value !== undefined) vals.add(String(it.value));
+          boxValuesById.set(it.id, vals);
+        }
+      }
+      for (const st of ch.steps || []) {
+        if ((st.op === 'show' || st.op === 'set') && st.value !== undefined && boxValuesById.has(st.id)) {
+          boxValuesById.get(st.id).add(String(st.value));
+        }
+      }
+
       for (const it of ch.items || []) {
         if (it.type === 'edge') {
           if (!nodeIds.has(it.from)) {
@@ -238,8 +316,24 @@ for (const slug of SLUGS) {
           }
           continue;
         }
-        if (it.type !== 'node') {
-          fail(scope, `net layout allows node/edge items only (got ${it.type}:${it.id})`);
+        if (it.type === 'zone') {
+          if (
+            typeof it.x !== 'number' ||
+            typeof it.y !== 'number' ||
+            typeof it.w !== 'number' ||
+            typeof it.h !== 'number'
+          ) {
+            fail(scope, `W5-C5 net zone "${it.id}" must specify numeric x, y, w, h`);
+          } else if (it.x < 0 || it.y < 0 || it.x + it.w > 370 || it.y + it.h > 260) {
+            fail(
+              scope,
+              `W5-C5 net zone "${it.id}" (${it.x},${it.y},${it.w},${it.h}) outside viewBox 370x260`
+            );
+          }
+          continue;
+        }
+        if (it.type !== 'node' && it.type !== 'box') {
+          fail(scope, `net layout allows node/box/edge/zone items only (got ${it.type}:${it.id})`);
           continue;
         }
         if (typeof it.x !== 'number' || typeof it.y !== 'number') {
@@ -250,13 +344,74 @@ for (const slug of SLUGS) {
             fail(scope, `net node "${it.id}" references unknown parent "${pid}"`);
           }
         }
+        if (it.type === 'box' || it.shape === 'box') {
+          const bw = it.w ?? 88;
+          const vals = boxValuesById.get(it.id) || new Set();
+          let maxLines = 1;
+          for (const v of vals) {
+            const lines = wrapCheck(v, bw);
+            if (lines > 2) {
+              fail(
+                scope,
+                `W5-C5 net box "${it.id}" text "${v}" exceeds 2 lines at w=${bw}`
+              );
+            }
+            if (lines > maxLines) maxLines = lines;
+          }
+          const bh = maxLines >= 2 ? 52 : (ch.compactBoxes ? 32 : 36);
+          const left = it.x - bw / 2;
+          const right = it.x + bw / 2;
+          const top = it.y - bh / 2;
+          const bottom = it.y + bh / 2 + (it.sub ? 16 : 0);
+          if (left < 0 || right > 370 || top < 0 || bottom > 260) {
+            fail(
+              scope,
+              `W5-C5 net box "${it.id}" bounds [${left.toFixed(1)},${top.toFixed(1)},${right.toFixed(1)},${bottom.toFixed(1)}] outside viewBox 370x260`
+            );
+          }
+          boxRects.push({
+            id: it.id,
+            left,
+            right,
+            top,
+            bottom: it.y + bh / 2,
+          });
+        }
+      }
+      // W5-C5: No overlapping boxes in the same chapter
+      for (let i = 0; i < boxRects.length; i += 1) {
+        for (let j = i + 1; j < boxRects.length; j += 1) {
+          const a = boxRects[i];
+          const b = boxRects[j];
+          const overlapX = a.left < b.right && a.right > b.left;
+          const overlapY = a.top < b.bottom && a.bottom > b.top;
+          if (overlapX && overlapY) {
+            fail(scope, `W5-C5 net boxes "${a.id}" and "${b.id}" overlap`);
+          }
+        }
       }
     } else if (ch.layout === 'grid') {
       const rows = ch.grid?.rows || 3;
       const cols = ch.grid?.cols || 3;
+      const labelWidth = ch.grid?.labelWidth != null ? Number(ch.grid.labelWidth) : 64;
+      if (Array.isArray(ch.grid?.rowLabels)) {
+        const maxRowLblW = labelWidth >= 96 ? 6 : 4.5;
+        for (const rl of ch.grid.rowLabels) {
+          const w = measureSayWidth(String(rl));
+          if (w > maxRowLblW) {
+            fail(
+              scope,
+              `W6-C4 grid rowLabel "${rl}" width ${w} > ${maxRowLblW} (labelWidth=${labelWidth})`
+            );
+          }
+        }
+      }
+      const maxBigLen = rows >= 5 ? 6 : 12;
       const usedSquares = new Set();
+      const gridItemIds = new Set();
       for (const it of ch.items || []) {
         if (it.row == null && it.col == null) continue;
+        gridItemIds.add(it.id);
         if (it.row < 1 || it.row > rows || it.col < 1 || it.col > cols) {
           fail(scope, `grid item "${it.id}" (${it.row},${it.col}) outside ${rows}x${cols}`);
         }
@@ -267,8 +422,24 @@ for (const slug of SLUGS) {
         usedSquares.add(key);
         if (ch.grid?.big && it.value !== undefined) {
           const len = String(it.value).length;
-          if (len > 12) {
-            fail(scope, `W4-C5 grid.big item "${it.id}" text length ${len} > 12 ("${it.value}")`);
+          if (len > maxBigLen) {
+            fail(
+              scope,
+              `W6-C4 grid.big item "${it.id}" text length ${len} > ${maxBigLen} ("${it.value}")`
+            );
+          }
+        }
+      }
+      if (ch.grid?.big) {
+        for (const st of ch.steps || []) {
+          if ((st.op === 'show' || st.op === 'set') && st.value !== undefined && gridItemIds.has(st.id)) {
+            const len = String(st.value).length;
+            if (len > maxBigLen) {
+              fail(
+                scope,
+                `W6-C4 grid.big step value for "${st.id}" length ${len} > ${maxBigLen} ("${st.value}")`
+              );
+            }
           }
         }
       }

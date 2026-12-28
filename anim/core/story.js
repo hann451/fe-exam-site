@@ -662,7 +662,7 @@ export function mountStory(rootEl, story) {
     // Append stage-internal hint AFTER createStage (which clears stageWrap)
     if (ch.hint) {
       const stageHint = document.createElement('p');
-      stageHint.className = 'story-stage-hint';
+      stageHint.className = 'story-stage-hint' + (ch.hintAlign ? ` story-stage-hint--${ch.hintAlign}` : '');
       stageHint.textContent = ch.hint;
       stageWrap.appendChild(stageHint);
     }

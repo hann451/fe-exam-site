@@ -328,8 +328,23 @@ button:active:not(:disabled) {
   pointer-events: none;
 }
 
+.story-stage-hint--right {
+  left: auto;
+  right: 10px;
+  text-align: right;
+}
+
+.story-stage-hint--top {
+  bottom: auto;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+
 .stage-item {
-  transition: transform 600ms ease-in-out, opacity 300ms ease-in-out;
+  transition: transform 600ms ease-in-out, opacity 150ms ease-in-out;
 }
 
 .stage-focus-group {
@@ -631,6 +646,44 @@ button:active:not(:disabled) {
   fill: var(--s-focus-bg);
   stroke: var(--s-focus);
   stroke-width: 2;
+}
+
+.stage-item.is-focus .st-box-rect {
+  stroke-width: 3;
+}
+
+.st-grid-row-label {
+  font-size: 13px;
+}
+
+.st-zone-rect {
+  fill: var(--s-bg);
+  fill-opacity: 0.5;
+  stroke: var(--s-line);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  transition: stroke 150ms ease, stroke-width 150ms ease;
+}
+
+.st-zone-label {
+  fill: var(--s-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-anchor: start;
+}
+
+.st-zone.is-focus .st-zone-rect {
+  stroke: var(--s-focus);
+  stroke-width: 4;
+}
+
+.st-zone.is-focus .st-zone-label {
+  fill: var(--s-focus-ink);
+  font-weight: 700;
+}
+
+.st-zone.is-done .st-zone-rect {
+  stroke: var(--s-done-line);
 }
 
 .st-focus-rect {

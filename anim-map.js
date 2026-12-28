@@ -494,6 +494,317 @@ const ANIM_MAP = {
       q137: { chapter: "tree" },
       q138: { chapter: "abc" }
     }
+  },
+  // W5 (14)
+  "sys-config": {
+    slug: "sys-config",
+    kind: "story",
+    title: "デュアルとデュプレックス",
+    href: "anim/sys-config.html",
+    scenePath: "anim/stories/sys-config.js",
+    units: ["fe-a-2002"],
+    refs: ["r-sys-config"],
+    tier: "free",
+    status: "published",
+    cases: {}
+  },
+  "file-path": {
+    slug: "file-path",
+    kind: "story",
+    title: "ディレクトリとパス",
+    href: "anim/file-path.html",
+    scenePath: "anim/stories/file-path.js",
+    units: ["fe-a-2003"],
+    refs: ["r-file-path"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q115: { chapter: "relative" }
+    }
+  },
+  "compiler": {
+    slug: "compiler",
+    kind: "story",
+    title: "コンパイラの各段階",
+    href: "anim/compiler.html",
+    scenePath: "anim/stories/compiler.js",
+    units: ["fe-a-2004"],
+    refs: ["r-lang-processor"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q117: { chapter: "interp" },
+      q118: { chapter: "phases" }
+    }
+  },
+  "threats": {
+    slug: "threats",
+    kind: "story",
+    title: "3つの守りと攻撃の手口",
+    href: "anim/threats.html",
+    scenePath: "anim/stories/threats.js",
+    units: ["fe-a-2005"],
+    refs: ["r-attacks"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q68: { chapter: "sqli" },
+      q69: { chapter: "xss" },
+      q70: { chapter: "csrf" }
+    }
+  },
+  "net-defense": {
+    slug: "net-defense",
+    kind: "story",
+    title: "FW・DMZ・WAF の置き場所",
+    href: "anim/net-defense.html",
+    scenePath: "anim/stories/net-defense.js",
+    units: ["fe-a-0702"],
+    refs: ["r-sec-defense"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q74: { chapter: "fw" },
+      q75: { chapter: "waf" },
+      q76: { chapter: "dmz" }
+    }
+  },
+  "incident": {
+    slug: "incident",
+    kind: "story",
+    title: "インシデント対応の流れ",
+    href: "anim/incident.html",
+    scenePath: "anim/stories/incident.js",
+    units: ["fe-b-0201"],
+    refs: ["r-subb-incident"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q110: { chapter: "first" }
+    }
+  },
+  "v-model": {
+    slug: "v-model",
+    kind: "story",
+    title: "V字モデル",
+    href: "anim/v-model.html",
+    scenePath: "anim/stories/v-model.js",
+    units: ["fe-a-0801"],
+    refs: ["r-requirements"],
+    tier: "free",
+    status: "published",
+    cases: {}
+  },
+  "dev-method": {
+    slug: "dev-method",
+    kind: "story",
+    title: "開発の進め方を比べる",
+    href: "anim/dev-method.html",
+    scenePath: "anim/stories/dev-method.js",
+    units: ["fe-a-2010"],
+    refs: ["r-agile", "r-config-mgmt"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q130: { chapter: "version" }
+    }
+  },
+  "wbs": {
+    slug: "wbs",
+    kind: "story",
+    title: "WBS で仕事を分ける",
+    href: "anim/wbs.html",
+    scenePath: "anim/stories/wbs.js",
+    units: ["fe-a-0901"],
+    refs: ["r-wbs"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q82: { chapter: "break" }
+    }
+  },
+  "itsm": {
+    slug: "itsm",
+    kind: "story",
+    title: "止まってから直すまで",
+    href: "anim/itsm.html",
+    scenePath: "anim/stories/itsm.js",
+    units: ["fe-a-1001"],
+    refs: ["r-sla", "r-sla-avail", "r-incident"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q84: { chapter: "sla" },
+      q163: { chapter: "sla" }
+    }
+  },
+  "backup": {
+    slug: "backup",
+    kind: "story",
+    title: "バックアップと復旧",
+    href: "anim/backup.html",
+    scenePath: "anim/stories/backup.js",
+    units: ["fe-a-2011"],
+    refs: [],
+    tier: "free",
+    status: "published",
+    cases: {}
+  },
+  "audit": {
+    slug: "audit",
+    kind: "story",
+    title: "システム監査の流れ",
+    href: "anim/audit.html",
+    scenePath: "anim/stories/audit.js",
+    units: ["fe-a-1002"],
+    refs: ["r-audit", "r-audit-role"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q86: { chapter: "independent" },
+      q165: { chapter: "advise" }
+    }
+  },
+  "bpr": {
+    slug: "bpr",
+    kind: "story",
+    title: "流れを描いて業務を直す",
+    href: "anim/bpr.html",
+    scenePath: "anim/stories/bpr.js",
+    units: ["fe-a-1301"],
+    refs: ["r-sys-strategy"],
+    tier: "free",
+    status: "published",
+    cases: {}
+  },
+  "procurement": {
+    slug: "procurement",
+    kind: "story",
+    title: "RFI から契約まで",
+    href: "anim/procurement.html",
+    scenePath: "anim/stories/procurement.js",
+    units: ["fe-a-1302"],
+    refs: ["r-procurement"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q135: { chapter: "rfi-rfp" }
+    }
+  },
+  // W6 (8)
+  "io-interface": {
+    slug: "io-interface",
+    kind: "story",
+    title: "機器をつなぐ規格の見分け方",
+    href: "anim/io-interface.html",
+    scenePath: "anim/stories/io-interface.js",
+    units: ["fe-a-0303"],
+    refs: [],
+    tier: "free",
+    status: "published",
+    cases: {}
+  },
+  "access-matrix": {
+    slug: "access-matrix",
+    kind: "story",
+    title: "アクセス権を表で決める",
+    href: "anim/access-matrix.html",
+    scenePath: "anim/stories/access-matrix.js",
+    units: ["fe-b-0202"],
+    refs: ["r-subb-access"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q153: { chapter: "matrix" }
+    }
+  },
+  "risk-response": {
+    slug: "risk-response",
+    kind: "story",
+    title: "リスクの大きさと4つの対応",
+    href: "anim/risk-response.html",
+    scenePath: "anim/stories/risk-response.js",
+    units: ["fe-b-2003"],
+    refs: ["r-subb-risk"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q156: { chapter: "assess" },
+      q157: { chapter: "respond" }
+    }
+  },
+  "internal-control": {
+    slug: "internal-control",
+    kind: "story",
+    title: "内部統制の目的と要素",
+    href: "anim/internal-control.html",
+    scenePath: "anim/stories/internal-control.js",
+    units: ["fe-a-1003"],
+    refs: ["r-internal-control", "r-it-governance"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q134: { chapter: "governance" }
+    }
+  },
+  "marketing": {
+    slug: "marketing",
+    kind: "story",
+    title: "4P・4C と製品の一生",
+    href: "anim/marketing.html",
+    scenePath: "anim/stories/marketing.js",
+    units: ["fe-a-2012"],
+    refs: ["r-marketing"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q150: { chapter: "4p" },
+      q151: { chapter: "plc" }
+    }
+  },
+  "tech-strategy": {
+    slug: "tech-strategy",
+    kind: "story",
+    title: "技術を事業にする壁と業務システム",
+    href: "anim/tech-strategy.html",
+    scenePath: "anim/stories/tech-strategy.js",
+    units: ["fe-a-1202"],
+    refs: ["r-biz-system", "r-erp"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q147: { chapter: "systems" }
+    }
+  },
+  "ip-rights": {
+    slug: "ip-rights",
+    kind: "story",
+    title: "知的財産権の見分け方",
+    href: "anim/ip-rights.html",
+    scenePath: "anim/stories/ip-rights.js",
+    units: ["fe-a-1102"],
+    refs: ["r-ip-law", "r-ind-property", "r-copyright-program"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q91: { chapter: "rights" },
+      q166: { chapter: "program" }
+    }
+  },
+  "it-laws": {
+    slug: "it-laws",
+    kind: "story",
+    title: "法律・契約・規格の見分け方",
+    href: "anim/it-laws.html",
+    scenePath: "anim/stories/it-laws.js",
+    units: ["fe-a-2014"],
+    refs: ["r-unauth-access", "r-dispatch"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q167: { chapter: "security-law" },
+      q168: { chapter: "contract" }
+    }
   }
 };
 

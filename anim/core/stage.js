@@ -15,6 +15,83 @@ function svgEl(tag, attrs = {}, text = null) {
   return el;
 }
 
+function measureTextWidth(str) {
+  let w = 0;
+  for (const ch of String(str)) {
+    const code = ch.codePointAt(0);
+    w += code <= 0x7e || (code >= 0xff61 && code <= 0xff9f) ? 0.5 : 1;
+  }
+  return w;
+}
+
+/**
+ * Wrap text for a net box of width `w` (14px font, W5-C1).
+ * Max fullwidth chars per line = floor((w - 12) / 14). Explicit `\n` always breaks.
+ */
+function wrapNetBoxLines(text, w) {
+  const str = String(text ?? '');
+  if (!str) return [''];
+  if (str.includes('\n')) {
+    return str.split('\n').slice(0, 2);
+  }
+  const maxPerLine = Math.max(1, Math.floor((w - 12) / 14));
+  if (measureTextWidth(str) <= maxPerLine) return [str];
+
+  // Try splitting on a half-width space if both halves fit
+  const spaceIdx = str.indexOf(' ');
+  if (spaceIdx > 0 && spaceIdx < str.length - 1) {
+    const left = str.slice(0, spaceIdx);
+    const right = str.slice(spaceIdx + 1);
+    if (measureTextWidth(left) <= maxPerLine && measureTextWidth(right) <= maxPerLine) {
+      return [left, right];
+    }
+  }
+
+  let acc = 0;
+  let splitAt = 0;
+  const chars = [...str];
+  for (let i = 0; i < chars.length; i += 1) {
+    const cw = measureTextWidth(chars[i]);
+    if (acc + cw > maxPerLine && i > 0) {
+      splitAt = i;
+      break;
+    }
+    acc += cw;
+  }
+  if (splitAt <= 0) return [str];
+  return [chars.slice(0, splitAt).join(''), chars.slice(splitAt).join('')];
+}
+
+function setSvgMultilineText(txtEl, lines, cx, cy, lineStepEm = 1.2) {
+  txtEl.textContent = '';
+  if (lines.length <= 1) {
+    txtEl.textContent = lines[0] ?? '';
+    return;
+  }
+  const firstDy = `${-((lines.length - 1) * lineStepEm) / 2}em`;
+  lines.forEach((line, idx) => {
+    txtEl.appendChild(
+      svgEl('tspan', { x: cx, dy: idx === 0 ? firstDy : `${lineStepEm}em` }, line)
+    );
+  });
+}
+
+function clipNetEndpoint(rect, dx, dy, pad) {
+  const dist = Math.hypot(dx, dy) || 1;
+  const ux = dx / dist;
+  const uy = dy / dist;
+  if (rect.isBoxNode) {
+    const hw = rect.w / 2;
+    const hh = rect.h / 2;
+    const tx = Math.abs(ux) > 1e-6 ? hw / Math.abs(ux) : Infinity;
+    const ty = Math.abs(uy) > 1e-6 ? hh / Math.abs(uy) : Infinity;
+    const edgeDist = Math.min(tx, ty) + pad;
+    return { x: rect.cx + ux * edgeDist, y: rect.cy + uy * edgeDist };
+  }
+  const r = rect.r ?? 22;
+  return { x: rect.cx + ux * (r + pad), y: rect.cy + uy * (r + pad) };
+}
+
 const TREE_POS = {
   A: { x: 185, y: 52 },
   B: { x: 105, y: 130 },
@@ -27,6 +104,48 @@ const TREE_POS = {
 
 function calcRowLayout(chapter, state) {
   const itemsById = new Map(chapter.items.map((it) => [it.id, it]));
+  const hasInlineBoxes = chapter.items.some((it) => it.type === 'box' && it.inline);
+
+  if (hasInlineBoxes) {
+    const seqItems = chapter.items.filter(
+      (it) => it.type === 'card' || (it.type === 'box' && it.inline)
+    );
+    const n = seqItems.length;
+    const gap = n >= 7 ? 4 : 6;
+    const itemWidths = seqItems.map((it) => {
+      if (it.w) return it.w;
+      if (n >= 7) {
+        const lbl = String(it.label ?? it.value ?? '');
+        if (it.type === 'box' && lbl.length >= 6) return 60;
+        if (it.type === 'box') return 48;
+        return 44;
+      }
+      return 54;
+    });
+    const totalW = itemWidths.reduce((a, b) => a + b, 0) + Math.max(0, n - 1) * gap;
+    const startX = (370 - totalW) / 2;
+    const h = 64;
+    const rowY = 96;
+    const rects = new Map();
+    const rowIds = [];
+    let curX = startX;
+    seqItems.forEach((it, idx) => {
+      const iw = itemWidths[idx];
+      rects.set(it.id, {
+        x: curX,
+        y: rowY,
+        w: iw,
+        h,
+        fontSize: n >= 7 ? 11.5 : 12.5,
+        isInlineBox: it.type === 'box',
+        isWrapRowCard: true,
+      });
+      rowIds.push(it.id);
+      curX += iw + gap;
+    });
+    return { rects, rowIds, rowY, h };
+  }
+
   const rowIds = state.order.filter((id) => {
     const it = itemsById.get(id);
     return it && (it.type === 'card' || it.type === 'slot' || it.type === 'node') && !state.hidden.has(id);
@@ -44,6 +163,11 @@ function calcRowLayout(chapter, state) {
     h = 48;
     gap = 40;
     fontSize = 20;
+  } else if (chapter.wideCards && n <= 4) {
+    w = 78;
+    h = 64;
+    gap = 10;
+    fontSize = 15;
   } else if (n >= 8) {
     w = 38;
     h = 54;
@@ -80,7 +204,7 @@ function calcRowLayout(chapter, state) {
   }
 
   // Boxes below row
-  const visibleBoxes = chapter.items.filter((it) => it.type === 'box' && !state.hidden.has(it.id));
+  const visibleBoxes = chapter.items.filter((it) => it.type === 'box' && !it.inline && !state.hidden.has(it.id));
   const bw = 110;
   const bh = 46;
   const bGap = 14;
@@ -158,13 +282,38 @@ function calcStackLayout(chapter, state) {
   return { rects, tubeBox };
 }
 
-function calcNetLayout(chapter) {
+function calcNetLayout(chapter, state = null) {
   const rects = new Map();
   for (const it of chapter.items) {
-    if (it.type === 'node') {
+    if (it.type === 'zone') {
+      const zx = it.x ?? 0;
+      const zy = it.y ?? 0;
+      const zw = it.w ?? 100;
+      const zh = it.h ?? 100;
+      rects.set(it.id, { x: zx, y: zy, w: zw, h: zh, cx: zx + zw / 2, cy: zy + zh / 2, isZone: true });
+    } else if (it.type === 'node' || it.type === 'box') {
       const px = it.x ?? 185;
       const py = it.y ?? 130;
-      rects.set(it.id, { x: px - 22, y: py - 22, w: 44, h: 44, cx: px, cy: py, r: 22, fontSize: 18, isNode: true });
+      const isBoxShape = it.type === 'box' || it.shape === 'box';
+      if (isBoxShape) {
+        const bw = it.w ?? 88;
+        const val = state && state.values[it.id] !== undefined ? state.values[it.id] : (it.value ?? it.label ?? '');
+        const lines = wrapNetBoxLines(val, bw);
+        const bh = lines.length >= 2 ? 52 : (chapter.compactBoxes ? 32 : 36);
+        rects.set(it.id, {
+          x: px - bw / 2,
+          y: py - bh / 2,
+          w: bw,
+          h: bh,
+          cx: px,
+          cy: py,
+          fontSize: 14,
+          lines,
+          isBoxNode: true,
+        });
+      } else {
+        rects.set(it.id, { x: px - 22, y: py - 22, w: 44, h: 44, cx: px, cy: py, r: 22, fontSize: 18, isNode: true });
+      }
     }
   }
   return { rects };
@@ -298,26 +447,45 @@ function calcGridMetrics(chapter) {
   const rows = chapter.grid.rows || 3;
   const cols = chapter.grid.cols || 3;
   const isBig = Boolean(chapter.grid.big);
+  const hasCustomLabelWidth = chapter.grid.labelWidth != null;
+  const labelWidth = hasCustomLabelWidth
+    ? Math.min(96, Math.max(48, Number(chapter.grid.labelWidth) || 64))
+    : 64;
   let gap = 6;
   let cellW;
   let cellH;
   let fontSize;
+  let noWrap = false;
 
-  if (isBig && cols <= 2) {
-    gap = 8;
-    cellW = Math.min(140, Math.floor((370 - 64 - 8) / cols) - 8);
-    cellH = Math.min(90, Math.floor((260 - 24) / rows) - 8);
-    fontSize = 16;
+  if ((isBig || hasCustomLabelWidth) && cols <= 2) {
+    if (isBig && rows >= 5) {
+      // W6-C2: 5+ rows in big grid -> single-line cells fitting inside 260px
+      gap = 4;
+      cellW = Math.min(140, Math.floor((370 - labelWidth - 8) / cols) - 8);
+      cellH = Math.floor((260 - 24) / rows) - 4;
+      fontSize = 14;
+      noWrap = true;
+    } else if (rows >= 3) {
+      gap = 6;
+      cellW = Math.min(140, Math.floor((370 - labelWidth - 8) / cols) - 8);
+      cellH = Math.min(80, Math.floor((260 - 34) / rows) - 6);
+      fontSize = 15;
+    } else {
+      gap = 8;
+      cellW = Math.min(140, Math.floor((370 - labelWidth - 8) / cols) - 8);
+      cellH = Math.min(84, Math.floor((260 - 52) / rows) - 8);
+      fontSize = 16;
+    }
   } else if (rows >= 5) {
     gap = 3;
     cellH = Math.floor((260 - 44) / rows) - gap;
-    cellW = Math.min(50, Math.floor((370 - 64 - 8) / cols) - gap);
+    cellW = Math.min(50, Math.floor((370 - labelWidth - 8) / cols) - gap);
     const sq = Math.min(cellW, cellH);
     cellW = sq;
     cellH = sq;
     fontSize = sq < 38 ? 14 : 16;
   } else {
-    const size = Math.min(50, Math.floor((370 - 64 - 8) / cols) - gap);
+    const size = Math.min(50, Math.floor((370 - labelWidth - 8) / cols) - gap);
     cellW = size;
     cellH = size;
     fontSize = size < 48 ? 16 : 20;
@@ -325,16 +493,25 @@ function calcGridMetrics(chapter) {
 
   const totalW = cols * cellW + Math.max(0, cols - 1) * gap;
   const totalH = rows * cellH + Math.max(0, rows - 1) * gap;
-  const startX = Math.max(64, Math.round((370 - totalW + 48) / 2));
-  const minStartY = rows >= 5 ? 20 : 44;
-  const startY = rows >= 5
-    ? minStartY
-    : Math.max(minStartY, Math.round((260 - totalH) / 2) + 8);
+  const startX = hasCustomLabelWidth
+    ? Math.max(labelWidth, Math.round(labelWidth + (370 - labelWidth - totalW) / 2))
+    : Math.max(labelWidth, Math.round((370 - totalW + 48) / 2));
+  const minStartY = isBig && rows >= 5 ? 24 : (isBig || hasCustomLabelWidth) && rows >= 3 ? 28 : rows >= 5 ? 20 : 40;
+  const startY =
+    isBig && rows >= 5
+      ? minStartY
+      : (isBig || hasCustomLabelWidth) && rows >= 3
+        ? minStartY
+        : rows >= 5
+          ? minStartY
+          : Math.max(minStartY, Math.round((260 - totalH) / 2) + 4);
   return {
     rows,
     cols,
     rowLabels: chapter.grid.rowLabels || Array.from({ length: rows }, (_, i) => String(i + 1)),
     colLabels: chapter.grid.colLabels || Array.from({ length: cols }, (_, i) => String(i + 1)),
+    labelWidth,
+    hasCustomLabelWidth,
     cellW,
     cellH,
     size: cellW,
@@ -342,8 +519,9 @@ function calcGridMetrics(chapter) {
     startX,
     startY,
     fontSize,
+    noWrap,
     isCustom: true,
-    isBig,
+    isBig: isBig || hasCustomLabelWidth,
   };
 }
 
@@ -359,6 +537,7 @@ function calcGridLayout(chapter) {
         h: m.cellH,
         fontSize: m.fontSize,
         isBigCell: m.isBig,
+        noWrap: m.noWrap,
       });
     }
   }
@@ -443,15 +622,17 @@ export function createStage(wrapEl, chapter) {
 
   svg.appendChild(defs);
 
+  const zoneLayer = svgEl('g');
   const bgLayer = svgEl('g');
   const itemLayer = svgEl('g');
   const overlayLayer = svgEl('g');
-  svg.append(bgLayer, itemLayer, overlayLayer);
+  svg.append(zoneLayer, bgLayer, itemLayer, overlayLayer);
   wrapEl.appendChild(svg);
 
-  // Track dynamic parents edges (D4) and explicit net edges (D1/D2)
+  // Track dynamic parents edges (D4), explicit net edges (D1/D2), and zones (W5-C2)
   const parentEdgeEls = [];
   const netEdgeEls = new Map();
+  const zoneEls = new Map();
 
   // Static layout decorations
   if (chapter.layout === 'tree') {
@@ -478,109 +659,69 @@ export function createStage(wrapEl, chapter) {
     }
   } else if (chapter.layout === 'net') {
     const byId = new Map(chapter.items.map((it) => [it.id, it]));
-    const hasExplicitEdges = chapter.items.some((it) => it.type === 'edge');
-    const r = 22;
-    if (!hasExplicitEdges) {
-      for (const it of chapter.items) {
-        if (it.type !== 'node' || !Array.isArray(it.parents)) continue;
-        for (const pid of it.parents) {
-          const p = byId.get(pid);
-          if (!p) continue;
-          const dx = it.x - p.x;
-          const dy = it.y - p.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          const padFrom = r + 2;
-          const padTo = r + 5;
-          const line = svgEl('line', {
-            x1: p.x + (dx / dist) * padFrom,
-            y1: p.y + (dy / dist) * padFrom,
-            x2: it.x - (dx / dist) * padTo,
-            y2: it.y - (dy / dist) * padTo,
-            class: 'st-arrow-line',
-            'marker-end': 'url(#st-arrowhead)',
-          });
-          bgLayer.appendChild(line);
-          parentEdgeEls.push({ el: line, from: pid, to: it.id });
-        }
+    // W5-C2: Create zones behind edges and nodes
+    for (const it of chapter.items) {
+      if (it.type !== 'zone') continue;
+      const zg = svgEl('g', { class: 'stage-item st-zone', 'data-id': it.id });
+      zg.style.transform = `translate(${it.x ?? 0}px, ${it.y ?? 0}px)`;
+      zg.appendChild(svgEl('rect', {
+        x: 0,
+        y: 0,
+        width: it.w ?? 100,
+        height: it.h ?? 100,
+        rx: 8,
+        class: 'st-zone-rect',
+      }));
+      if (it.label) {
+        zg.appendChild(svgEl('text', { x: 8, y: 16, class: 'st-zone-label' }, it.label));
       }
-    } else {
-      for (const it of chapter.items) {
-        if (it.type !== 'edge') continue;
-        const p = byId.get(it.from);
-        const q = byId.get(it.to);
-        if (!p || !q) continue;
-        const eg = svgEl('g', { class: 'stage-item st-net-edge', 'data-id': it.id });
-        let d;
-        let lx;
-        let ly;
-        if (it.from === it.to) {
-          // Self-loop above the node (D1)
-          const sx = p.x - 10;
-          const sy = p.y - r - 1;
-          const ex = p.x + 10;
-          const ey = p.y - r - 2;
-          const cy1 = p.y - r - 44;
-          d = `M${sx},${sy} C${p.x - 28},${cy1} ${p.x + 28},${cy1} ${ex},${ey}`;
-          lx = p.x;
-          ly = p.y - r - 38;
-        } else {
-          const dx = q.x - p.x;
-          const dy = q.y - p.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          const ux = dx / dist;
-          const uy = dy / dist;
-          // Perpendicular unit vector
-          const nx = -uy;
-          const ny = ux;
-          const bend = Number(it.bend) || 0;
-          if (bend !== 0) {
-            const curveOff = bend * 32;
-            const mx = (p.x + q.x) / 2 + nx * curveOff;
-            const my = (p.y + q.y) / 2 + ny * curveOff;
-            // Tangent vectors at endpoints toward control point
-            const sdx = mx - p.x;
-            const sdy = my - p.y;
-            const sd = Math.hypot(sdx, sdy) || 1;
-            const edx = q.x - mx;
-            const edy = q.y - my;
-            const ed = Math.hypot(edx, edy) || 1;
-            const sx = p.x + (sdx / sd) * (r + 2);
-            const sy = p.y + (sdy / sd) * (r + 2);
-            const ex = q.x - (edx / ed) * (r + 6);
-            const ey = q.y - (edy / ed) * (r + 6);
-            d = `M${sx.toFixed(1)},${sy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
-            // Point at t=0.5 on quadratic Bezier + small outward label offset
-            const bmx = 0.25 * sx + 0.5 * mx + 0.25 * ex;
-            const bmy = 0.25 * sy + 0.5 * my + 0.25 * ey;
-            lx = bmx + nx * (bend * 13);
-            ly = bmy + ny * (bend * 13);
-          } else {
-            const sx = p.x + ux * (r + 2);
-            const sy = p.y + uy * (r + 2);
-            const ex = q.x - ux * (r + 6);
-            const ey = q.y - uy * (r + 6);
-            d = `M${sx.toFixed(1)},${sy.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}`;
-            lx = (sx + ex) / 2 + nx * 13;
-            ly = (sy + ey) / 2 + ny * 13;
-          }
-        }
-        const pathEl = svgEl('path', {
-          d,
-          class: 'st-net-edge-path',
+      zoneLayer.appendChild(zg);
+      zoneEls.set(it.id, zg);
+    }
+
+    // Create parents edges (both when explicit edges exist or not, if item declares parents)
+    for (const it of chapter.items) {
+      if ((it.type !== 'node' && it.type !== 'box') || !Array.isArray(it.parents)) continue;
+      for (const pid of it.parents) {
+        const p = byId.get(pid);
+        if (!p) continue;
+        const line = svgEl('line', {
+          x1: p.x,
+          y1: p.y,
+          x2: it.x,
+          y2: it.y,
+          class: 'st-arrow-line',
           'marker-end': 'url(#st-arrowhead)',
         });
-        eg.appendChild(pathEl);
-        if (it.label) {
-          const lblEl = svgEl('text', {
-            x: lx.toFixed(1),
-            y: ly.toFixed(1),
-            class: 'st-edge-label',
-          }, it.label);
-          eg.appendChild(lblEl);
-        }
-        bgLayer.appendChild(eg);
-        netEdgeEls.set(it.id, { group: eg, path: pathEl });
+        bgLayer.appendChild(line);
+        parentEdgeEls.push({ el: line, from: pid, to: it.id });
       }
+    }
+
+    // Create explicit net edges (D1/D2, supports circle & box endpoints)
+    for (const it of chapter.items) {
+      if (it.type !== 'edge') continue;
+      const p = byId.get(it.from);
+      const q = byId.get(it.to);
+      if (!p || !q) continue;
+      const eg = svgEl('g', { class: 'stage-item st-net-edge', 'data-id': it.id });
+      const pathEl = svgEl('path', {
+        d: '',
+        class: 'st-net-edge-path',
+        'marker-end': 'url(#st-arrowhead)',
+      });
+      eg.appendChild(pathEl);
+      let lblEl = null;
+      if (it.label) {
+        lblEl = svgEl('text', {
+          x: 0,
+          y: 0,
+          class: 'st-edge-label',
+        }, it.label);
+        eg.appendChild(lblEl);
+      }
+      bgLayer.appendChild(eg);
+      netEdgeEls.set(it.id, { group: eg, path: pathEl, label: lblEl, item: it });
     }
   } else if (chapter.layout === 'grid') {
     const gm = calcGridMetrics(chapter);
@@ -595,9 +736,9 @@ export function createStage(wrapEl, chapter) {
     for (let r = 0; r < gm.rows; r += 1) {
       const rowTxt = gm.rowLabels[r] ?? String(r + 1);
       bgLayer.appendChild(svgEl('text', {
-        x: gm.startX - 10,
+        x: gm.startX - (gm.hasCustomLabelWidth ? 8 : 10),
         y: gm.startY + r * (gm.cellH + gm.gap) + gm.cellH / 2 + 4,
-        class: 'st-sub-text',
+        class: gm.hasCustomLabelWidth ? 'st-sub-text st-grid-row-label' : 'st-sub-text',
         style: 'text-anchor:end',
       }, rowTxt));
     }
@@ -645,7 +786,7 @@ export function createStage(wrapEl, chapter) {
   }
 
   for (const it of chapter.items) {
-    if (it.type === 'tube' || it.type === 'labels' || it.tourPath || it.type === 'edge') continue;
+    if (it.type === 'tube' || it.type === 'labels' || it.tourPath || it.type === 'edge' || it.type === 'zone') continue;
     if (it.type === 'arrow') {
       const line = svgEl('line', {
         class: 'st-arrow-line',
@@ -666,6 +807,20 @@ export function createStage(wrapEl, chapter) {
     } else if (it.type === 'room') {
       g.appendChild(svgEl('rect', { x: 0, y: 0, width: 290, height: 74, rx: 12, class: 'st-room-rect' }));
       g.appendChild(svgEl('text', { x: 14, y: 20, class: 'st-room-title' }, it.label));
+    } else if (chapter.layout === 'net' && (it.type === 'box' || (it.type === 'node' && it.shape === 'box'))) {
+      // W5-C1: net box node
+      const bw = it.w ?? 88;
+      const bh = 36;
+      g.appendChild(svgEl('rect', { x: 0, y: 0, width: bw, height: bh, rx: 6, class: 'st-card-rect st-box-rect' }));
+      g.appendChild(svgEl('text', { x: bw / 2, y: bh / 2, 'font-size': 14, class: 'st-card-text' }, ''));
+      g.appendChild(svgEl('text', { x: bw - 8, y: 10, class: 'st-done-mark' }, '✓'));
+      if (it.sub !== undefined) {
+        g.appendChild(svgEl('text', { x: bw / 2, y: bh + 12, class: 'st-sub-text st-net-box-sub' }, it.sub));
+      }
+      const badgeG = svgEl('g', { opacity: 0, class: 'st-badge' });
+      badgeG.appendChild(svgEl('rect', { x: bw - 26, y: -8, width: 26, height: 18, rx: 9, class: 'st-badge-circle' }));
+      badgeG.appendChild(svgEl('text', { x: bw - 13, y: 1, class: 'st-badge-text' }, ''));
+      g.appendChild(badgeG);
     } else if (it.type === 'node' && (chapter.layout === 'tree' || chapter.layout === 'net')) {
       const valStr = String(it.value ?? it.label ?? '');
       const fs = chapter.layout === 'net' && valStr.length >= 4 ? 12 : (chapter.layout === 'net' && valStr.length === 3 ? 14 : 18);
@@ -687,7 +842,7 @@ export function createStage(wrapEl, chapter) {
       const valText = svgEl('text', { x: 24, y: 32, 'font-size': 22, class: 'st-card-text' }, it.value ?? '');
       const doneMark = svgEl('text', { x: 38, y: 12, class: 'st-done-mark' }, '✓');
       g.append(rect, valText, doneMark);
-      if (it.type === 'box' && it.label !== '' && it.noLabel !== true) {
+      if (it.type === 'box' && !it.inline && it.label !== '' && it.noLabel !== true) {
         const lbl = svgEl('text', { x: 4, y: -6, class: 'st-sub-text', style: 'text-anchor:start' }, it.label || it.id);
         g.appendChild(lbl);
       }
@@ -724,7 +879,7 @@ export function createStage(wrapEl, chapter) {
     if (chapter.layout === 'row') layoutInfo = calcRowLayout(chapter, state);
     else if (chapter.layout === 'stack') layoutInfo = calcStackLayout(chapter, state);
     else if (chapter.layout === 'tree') layoutInfo = calcTreeLayout(chapter);
-    else if (chapter.layout === 'net') layoutInfo = calcNetLayout(chapter);
+    else if (chapter.layout === 'net') layoutInfo = calcNetLayout(chapter, state);
     else if (chapter.layout === 'rooms') layoutInfo = calcRoomsLayout(chapter, state);
     else if (chapter.layout === 'grid') layoutInfo = calcGridLayout(chapter);
     else layoutInfo = calcCodeBoxesLayout(chapter, state);
@@ -739,15 +894,84 @@ export function createStage(wrapEl, chapter) {
       if (tourEl) tourEl.setAttribute('opacity', state.hidden.has(tourItem.id) ? '0' : '1');
     }
 
-    // Update net parents edges visibility (D4)
+    // W5-C2: Update zones
+    for (const [zoneId, zg] of zoneEls.entries()) {
+      zg.setAttribute('opacity', state.hidden.has(zoneId) ? '0' : '1');
+      zg.classList.toggle('is-focus', focusIds.includes(zoneId));
+      zg.classList.toggle('is-done', state.done.has(zoneId));
+    }
+
+    // Update net parents edges visibility & dynamic box/circle clipping (D4 + W5-C1)
     for (const pe of parentEdgeEls) {
       const visible = !state.hidden.has(pe.from) && !state.hidden.has(pe.to);
       pe.el.setAttribute('opacity', visible ? '1' : '0');
+      const rFrom = rects.get(pe.from);
+      const rTo = rects.get(pe.to);
+      if (rFrom && rTo) {
+        const dx = rTo.cx - rFrom.cx;
+        const dy = rTo.cy - rFrom.cy;
+        const p1 = clipNetEndpoint(rFrom, dx, dy, 1);
+        const p2 = clipNetEndpoint(rTo, -dx, -dy, 5);
+        pe.el.setAttribute('x1', p1.x.toFixed(1));
+        pe.el.setAttribute('y1', p1.y.toFixed(1));
+        pe.el.setAttribute('x2', p2.x.toFixed(1));
+        pe.el.setAttribute('y2', p2.y.toFixed(1));
+      }
     }
 
-    // Update explicit net edges (D1/D2)
+    // Update explicit net edges (D1/D2 + W5-C1 box clipping)
     for (const [edgeId, entry] of netEdgeEls.entries()) {
-      const edgeIt = chapter.items.find((x) => x.id === edgeId);
+      const edgeIt = entry.item;
+      const rFrom = rects.get(edgeIt.from);
+      const rTo = rects.get(edgeIt.to);
+      if (rFrom && rTo) {
+        let d;
+        let lx;
+        let ly;
+        if (edgeIt.from === edgeIt.to) {
+          const topOff = rFrom.isBoxNode ? rFrom.h / 2 : (rFrom.r ?? 22);
+          const sx = rFrom.cx - 10;
+          const sy = rFrom.cy - topOff - 1;
+          const ex = rFrom.cx + 10;
+          const ey = rFrom.cy - topOff - 2;
+          const cy1 = rFrom.cy - topOff - 44;
+          d = `M${sx},${sy} C${rFrom.cx - 28},${cy1} ${rFrom.cx + 28},${cy1} ${ex},${ey}`;
+          lx = rFrom.cx;
+          ly = rFrom.cy - topOff - 38;
+        } else {
+          const dx = rTo.cx - rFrom.cx;
+          const dy = rTo.cy - rFrom.cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          const ux = dx / dist;
+          const uy = dy / dist;
+          const nx = -uy;
+          const ny = ux;
+          const bend = Number(edgeIt.bend) || 0;
+          if (bend !== 0) {
+            const curveOff = bend * 32;
+            const mx = (rFrom.cx + rTo.cx) / 2 + nx * curveOff;
+            const my = (rFrom.cy + rTo.cy) / 2 + ny * curveOff;
+            const p1 = clipNetEndpoint(rFrom, mx - rFrom.cx, my - rFrom.cy, 2);
+            const p2 = clipNetEndpoint(rTo, mx - rTo.cx, my - rTo.cy, 6);
+            d = `M${p1.x.toFixed(1)},${p1.y.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+            const bmx = 0.25 * p1.x + 0.5 * mx + 0.25 * p2.x;
+            const bmy = 0.25 * p1.y + 0.5 * my + 0.25 * p2.y;
+            lx = bmx + nx * (bend * 13);
+            ly = bmy + ny * (bend * 13);
+          } else {
+            const p1 = clipNetEndpoint(rFrom, dx, dy, 2);
+            const p2 = clipNetEndpoint(rTo, -dx, -dy, 6);
+            d = `M${p1.x.toFixed(1)},${p1.y.toFixed(1)} L${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+            lx = (p1.x + p2.x) / 2 + nx * 13;
+            ly = (p1.y + p2.y) / 2 + ny * 13;
+          }
+        }
+        entry.path.setAttribute('d', d);
+        if (entry.label) {
+          entry.label.setAttribute('x', lx.toFixed(1));
+          entry.label.setAttribute('y', ly.toFixed(1));
+        }
+      }
       const endpointsHidden = edgeIt && (state.hidden.has(edgeIt.from) || state.hidden.has(edgeIt.to));
       const isHidden = state.hidden.has(edgeId) || endpointsHidden;
       const isFocus = focusIds.includes(edgeId);
@@ -760,7 +984,7 @@ export function createStage(wrapEl, chapter) {
 
     // Update each item
     for (const it of chapter.items) {
-      if (it.type === 'tube' || it.type === 'labels' || it.tourPath || it.type === 'arrow' || it.type === 'edge') continue;
+      if (it.type === 'tube' || it.type === 'labels' || it.tourPath || it.type === 'arrow' || it.type === 'edge' || it.type === 'zone') continue;
       const g = itemEls.get(it.id);
       if (!g) continue;
       const r = rects.get(it.id);
@@ -778,6 +1002,49 @@ export function createStage(wrapEl, chapter) {
           if (rr) {
             rr.setAttribute('width', String(r.w));
             rr.setAttribute('height', String(r.h));
+          }
+        } else if (r.isBoxNode) {
+          // W5-C1: net box node rendering
+          const rect = g.querySelector('.st-box-rect');
+          const txt = g.querySelector('.st-card-text');
+          const doneMark = g.querySelector('.st-done-mark');
+          const subEl = g.querySelector('.st-net-box-sub');
+          if (rect) {
+            rect.setAttribute('width', String(r.w));
+            rect.setAttribute('height', String(r.h));
+          }
+          if (txt) {
+            txt.setAttribute('x', String(r.w / 2));
+            txt.setAttribute('y', String(r.h / 2));
+            txt.setAttribute('font-size', '14');
+            setSvgMultilineText(txt, r.lines || [''], r.w / 2, r.h / 2, 1.25);
+          }
+          if (doneMark) {
+            doneMark.setAttribute('x', String(r.w - 8));
+            doneMark.setAttribute('y', '10');
+          }
+          if (subEl) {
+            subEl.setAttribute('x', String(r.w / 2));
+            subEl.setAttribute('y', String(r.h + 12));
+          }
+          const bVal = state.badges[it.id];
+          const bg = g.querySelector('.st-badge');
+          if (bg) {
+            bg.setAttribute('opacity', bVal ? '1' : '0');
+            if (bVal) {
+              const sVal = String(bVal);
+              const bw = Math.max(24, sVal.length * 9 + 10);
+              const br = bg.querySelector('.st-badge-circle');
+              const bt = bg.querySelector('.st-badge-text');
+              if (br) {
+                br.setAttribute('x', String(r.w - bw + 4));
+                br.setAttribute('width', String(bw));
+              }
+              if (bt) {
+                bt.setAttribute('x', String(r.w - bw / 2 + 4));
+                bt.textContent = sVal;
+              }
+            }
           }
         } else if (it.type === 'node' && (chapter.layout === 'tree' || chapter.layout === 'net')) {
           const txt = g.querySelector('.st-card-text');
@@ -818,10 +1085,15 @@ export function createStage(wrapEl, chapter) {
             txt.setAttribute('x', String(r.w / 2));
             txt.setAttribute('y', String(r.h / 2));
             const v = state.values[it.id];
-            const strVal = v !== undefined ? String(v) : String(it.value ?? '');
+            const strVal =
+              v !== undefined
+                ? String(v)
+                : String(it.value ?? (r.isInlineBox ? it.label ?? '' : ''));
             let fs = r.fontSize || 20;
             if (r.isBigCell) {
-              fs = 16;
+              fs = r.noWrap ? 14 : 16;
+            } else if (r.isWrapRowCard) {
+              fs = r.fontSize || 12;
             } else if (r.isBox && strVal.length > 6) {
               fs = Math.min(fs, 14);
             } else if (!r.isBox && strVal.length >= 5) {
@@ -830,10 +1102,17 @@ export function createStage(wrapEl, chapter) {
               fs = Math.min(fs, 14);
             }
             txt.setAttribute('font-size', String(fs));
-            if (r.isBigCell && strVal.length > 6) {
+            if (r.isBigCell && !r.noWrap && strVal.length > 6) {
               const mid = Math.ceil(strVal.length / 2);
               const line1 = strVal.slice(0, mid);
               const line2 = strVal.slice(mid);
+              txt.textContent = '';
+              txt.appendChild(svgEl('tspan', { x: r.w / 2, dy: '-0.55em' }, line1));
+              txt.appendChild(svgEl('tspan', { x: r.w / 2, dy: '1.2em' }, line2));
+            } else if (r.isWrapRowCard && strVal.length > 3) {
+              const splitAt = strVal.length >= 6 ? Math.ceil(strVal.length * 0.6) : Math.ceil(strVal.length / 2);
+              const line1 = strVal.slice(0, splitAt);
+              const line2 = strVal.slice(splitAt);
               txt.textContent = '';
               txt.appendChild(svgEl('tspan', { x: r.w / 2, dy: '-0.55em' }, line1));
               txt.appendChild(svgEl('tspan', { x: r.w / 2, dy: '1.2em' }, line2));
@@ -909,6 +1188,7 @@ export function createStage(wrapEl, chapter) {
         const r = id ? rects.get(id) : null;
         const showThis = r && (
           showAllLabels ||
+          Boolean(chapter.showAllSub) ||
           (chapter.showFocusIndex && focusIds.includes(id)) ||
           (chapter.showFocusSub && focusIds.includes(id))
         );
@@ -924,9 +1204,15 @@ export function createStage(wrapEl, chapter) {
       });
     }
 
-    // Update focus frame
-    const fRects = focusIds.map((id) => rects.get(id)).filter(Boolean);
-    if (fRects.length > 0 && fRects.every((_, i) => !state.hidden.has(focusIds[i]))) {
+    // Update focus frame (zones use their own 4px dashed border instead of overlay rect)
+    const fRects = focusIds
+      .map((id) => rects.get(id))
+      .filter((r) => r && !r.isZone);
+    const nonZoneFocusIds = focusIds.filter((id) => {
+      const r = rects.get(id);
+      return r && !r.isZone;
+    });
+    if (fRects.length > 0 && nonZoneFocusIds.every((id) => !state.hidden.has(id))) {
       const minX = Math.min(...fRects.map((r) => r.x));
       const minY = Math.min(...fRects.map((r) => r.y));
       const maxX = Math.max(...fRects.map((r) => r.x + r.w));
@@ -940,6 +1226,8 @@ export function createStage(wrapEl, chapter) {
       focusRect.setAttribute('height', String(fh));
       focusArrow.setAttribute('x', String(fw / 2));
       focusArrow.setAttribute('y', hasBoxFocus ? '-18' : '-8');
+      const hideGridArrow = chapter.layout === 'grid' && (layoutInfo.rows || 0) >= 3;
+      focusArrow.setAttribute('opacity', hideGridArrow ? '0' : '1');
       focusGroup.setAttribute('opacity', '1');
     } else {
       focusGroup.setAttribute('opacity', '0');

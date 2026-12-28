@@ -729,7 +729,21 @@ function getQueryContext() {
 
 function goBackToOrigin() {
   const ctx = getQueryContext();
-  if (ctx.backUrl) { location.href = ctx.backUrl; return; }
+  if (ctx.backUrl) {
+    let target = ctx.backUrl;
+    if (ctx.from === "note" && Array.isArray(lastFinishedAttempts) && lastFinishedAttempts.length > 0) {
+      try {
+        const u = new URL(target);
+        if (u.origin !== location.origin) {
+          const code = encodeTqr1Code(lastFinishedAttempts);
+          const sep = u.hash && u.hash.includes("?") ? "&" : (u.hash ? "?" : "#");
+          target = target + sep + "r=" + encodeURIComponent(code);
+        }
+      } catch(e) {}
+    }
+    location.href = target;
+    return;
+  }
   if (history.length > 1) { history.back(); return; }
   if (ctx.from === "learn") { location.href = "learn.html"; return; }
   if (ctx.from === "anim") { location.href = "anim/index.html"; return; }
