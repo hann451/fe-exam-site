@@ -1,6 +1,6 @@
 /**
- * 初学者向け v2 ストーリープレイヤー
- * 状態計算（ステップ0から純粋に適用）、3画面切り替え、URL対応、操作制御
+ * 初学者向け v3 ストーリープレイヤー（問い→理由→答え）
+ * 状態計算（ステップ0から純粋に適用）、5画面切り替え（A冒頭・B問い・C再生・D章の結末・E結末）、URL対応、操作制御
  */
 import { createStage } from './stage.js';
 
@@ -235,6 +235,7 @@ export function mountStory(rootEl, story) {
   const chapters = story.chapters || [];
   const basicChapters = chapters.filter((c) => c.level === 'basic');
   const advChapters = chapters.filter((c) => c.level === 'advanced');
+  const lastBasicIdx = chapters.reduce((acc, c, i) => (c.level === 'basic' ? i : acc), -1);
 
   // Resolve exit navigation
   function goExternalBack() {
@@ -267,7 +268,19 @@ export function mountStory(rootEl, story) {
     return '一覧へ戻る';
   }
 
-  let screen = 'start'; // 'start' | 'play' | 'end'
+  function chapterProgressText(ch) {
+    if (ch.level === 'basic') {
+      const bi = basicChapters.findIndex((c) => c.id === ch.id);
+      return `${bi + 1} / ${basicChapters.length}`;
+    }
+    if (advChapters.length > 1) {
+      const ai = advChapters.findIndex((c) => c.id === ch.id);
+      return `発展 ${ai + 1} / ${advChapters.length}`;
+    }
+    return '発展';
+  }
+
+  let screen = 'intro'; // 'intro' (A) | 'ask' (B) | 'play' (C) | 'chapterEnd' (D) | 'outro' (E)
   let activeChapterIdx = 0;
   let stepIdx = 0;
   let directEntry = false;
@@ -278,27 +291,35 @@ export function mountStory(rootEl, story) {
   let lastNextClickAt = 0;
   let animTimer = null;
   let captionTimer = null;
+  let whyTimer = null;
+  let lastWhyText = null;
   let stageCtrl = null;
 
-  // Check URL entry (?q= or ?ch=)
+  // Check URL entry (?q= or ?ch=):
+  // ?q=N always skips A and opens Screen B (問いカード) so context & ask are shown first.
   if (qParam && story.quizChapter?.[Number(qParam)]) {
     const targetId = story.quizChapter[Number(qParam)];
     const idx = chapters.findIndex((c) => c.id === targetId);
     if (idx >= 0) {
       activeChapterIdx = idx;
       stepIdx = 0;
-      screen = 'play';
+      screen = 'ask';
       directEntry = true;
     }
   } else if (chParam) {
     const idx = chapters.findIndex((c) => c.id === chParam);
     if (idx >= 0) {
       activeChapterIdx = idx;
-      const parsedStep = stepParam !== null && stepParam !== '' ? Number.parseInt(stepParam, 10) : 0;
-      stepIdx = Number.isInteger(parsedStep)
-        ? Math.max(0, Math.min(chapters[idx].steps.length - 1, parsedStep))
-        : 0;
-      screen = 'play';
+      if (stepParam !== null && stepParam !== '') {
+        const parsedStep = Number.parseInt(stepParam, 10);
+        stepIdx = Number.isInteger(parsedStep)
+          ? Math.max(0, Math.min(chapters[idx].steps.length - 1, parsedStep))
+          : 0;
+        screen = 'play';
+      } else {
+        stepIdx = 0;
+        screen = 'ask';
+      }
       directEntry = true;
     }
   }
@@ -315,6 +336,10 @@ export function mountStory(rootEl, story) {
     if (captionTimer) {
       clearTimeout(captionTimer);
       captionTimer = null;
+    }
+    if (whyTimer) {
+      clearTimeout(whyTimer);
+      whyTimer = null;
     }
     isAnimating = false;
     pendingNext = false;
@@ -344,29 +369,407 @@ export function mountStory(rootEl, story) {
     }, 4000);
   }
 
-  function renderStartScreen() {
+  function openChapterAsk(idx, isDirect = false) {
+    activeChapterIdx = idx;
+    stepIdx = 0;
+    directEntry = isDirect;
+    screen = 'ask';
+    renderAskScreen();
+  }
+
+  function legacyLinkHtml() {
+    if (story.legacy === false) return '';
+    const legacyHref = `legacy/${encodeURIComponent(story.slug)}.html${location.search || ''}`;
+    return `<div class="story-legacy-wrap">
+      <a class="story-legacy-link" href="${escapeHtml(legacyHref)}">くわしい版（上級者向け）</a>
+    </div>`;
+  }
+
+  /* ---------- Screen A: 冒頭画面 (Intro) ---------- */
+  function renderIntroScreen() {
     clearTimers();
     autoPlayOn = false;
+    const intro = story.intro || {};
     rootEl.innerHTML = `
-      <div class="story-shell">
+      <div class="story-shell" data-screen="intro">
         <header class="story-topbar">
           <button type="button" class="story-back" id="storyBackBtn">← もどる</button>
           <div class="story-top-title">${escapeHtml(story.title)}</div>
           <div class="story-top-step"></div>
         </header>
-        <main class="story-main">
-          <h1 class="story-start-title">${escapeHtml(story.title)}</h1>
-          <p class="story-goal">${escapeHtml(story.goal)}</p>
-          <div class="story-chapters">
-            ${basicChapters
-              .map(
-                (ch, i) => `
-              <button type="button" class="story-ch-btn" data-ch-id="${escapeHtml(ch.id)}">
-                <span><span class="story-ch-num">${i + 1}.</span>${escapeHtml(ch.title)}</span>
-                <span aria-hidden="true">›</span>
-              </button>`
-              )
-              .join('')}
+        <main class="story-main story-screen-intro">
+          <h1 class="story-hero">${escapeHtml(intro.topic || story.title)}</h1>
+          <dl class="story-intro-list">
+            <div class="story-intro-row">
+              <dt>なぜ学ぶか</dt>
+              <dd>${escapeHtml(intro.why || '')}</dd>
+            </div>
+            <div class="story-intro-row">
+              <dt>たとえると</dt>
+              <dd>${escapeHtml(intro.example || '')}</dd>
+            </div>
+            <div class="story-intro-row">
+              <dt>試験では</dt>
+              <dd>${escapeHtml(intro.exam || '')}</dd>
+            </div>
+          </dl>
+          <div class="story-cta-wrap">
+            <button type="button" class="story-primary-btn" id="storyStartBtn">はじめる ▶</button>
+          </div>
+          <details class="story-picker">
+            <summary>章を選ぶ ›</summary>
+            <div class="story-chapters">
+              ${basicChapters
+                .map(
+                  (ch, i) => `
+                <button type="button" class="story-ch-btn" data-ch-id="${escapeHtml(ch.id)}">
+                  <span><span class="story-ch-num">${i + 1}.</span>${escapeHtml(ch.title)}</span>
+                  <span aria-hidden="true">›</span>
+                </button>`
+                )
+                .join('')}
+              ${advChapters
+                .map(
+                  (ch) => `
+                <button type="button" class="story-ch-btn story-ch-btn-adv" data-ch-id="${escapeHtml(ch.id)}">
+                  <span><span class="story-ch-num">発展</span>${escapeHtml(ch.title)}</span>
+                  <span aria-hidden="true">›</span>
+                </button>`
+                )
+                .join('')}
+            </div>
+          </details>
+          ${legacyLinkHtml()}
+        </main>
+      </div>
+    `;
+
+    rootEl.querySelector('#storyBackBtn').addEventListener('click', goExternalBack);
+    rootEl.querySelector('#storyStartBtn').addEventListener('click', () => {
+      openChapterAsk(0, false);
+    });
+    rootEl.querySelectorAll('[data-ch-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = chapters.findIndex((c) => c.id === btn.dataset.chId);
+        if (idx >= 0) openChapterAsk(idx, false);
+      });
+    });
+  }
+
+  /* ---------- Screen B: 問いカード (Ask) ---------- */
+  function renderAskScreen() {
+    clearTimers();
+    autoPlayOn = false;
+    const ch = chapters[activeChapterIdx];
+    rootEl.innerHTML = `
+      <div class="story-shell" data-screen="ask">
+        <header class="story-topbar">
+          <button type="button" class="story-back" id="storyBackBtn">← もどる</button>
+          <div class="story-top-title">${escapeHtml(ch.title)}</div>
+          <div class="story-top-step">${escapeHtml(chapterProgressText(ch))}</div>
+        </header>
+        <main class="story-main story-screen-ask">
+          <p class="story-meta">${escapeHtml(story.title)} ・ ${escapeHtml(chapterProgressText(ch))}</p>
+          <p class="story-context">${escapeHtml(ch.context || '')}</p>
+          <div class="story-ask-block">
+            <p class="story-ask-tag">問い</p>
+            <h1 class="story-hero">${escapeHtml(ch.ask || '')}</h1>
+          </div>
+          <div class="story-cta-wrap">
+            <button type="button" class="story-primary-btn" id="storyBeginChapterBtn">はじめる ▶</button>
+          </div>
+        </main>
+      </div>
+    `;
+
+    rootEl.querySelector('#storyBackBtn').addEventListener('click', () => {
+      if (directEntry && from) {
+        goExternalBack();
+      } else {
+        screen = 'intro';
+        renderIntroScreen();
+      }
+    });
+
+    rootEl.querySelector('#storyBeginChapterBtn').addEventListener('click', () => {
+      stepIdx = 0;
+      screen = 'play';
+      renderPlayScreen();
+    });
+  }
+
+  /* ---------- Screen C: 再生画面 (Play) ---------- */
+  function setWhyContent(whyEl, text) {
+    if (text) {
+      whyEl.classList.remove('is-empty');
+      whyEl.innerHTML = `<span class="story-why-prefix">なぜ：</span>${escapeHtml(text)}`;
+    } else {
+      whyEl.classList.add('is-empty');
+      whyEl.textContent = '';
+    }
+  }
+
+  function updatePlayStep({ animate = false } = {}) {
+    const ch = chapters[activeChapterIdx];
+    const step = ch.steps[stepIdx];
+    const state = computeState(ch, stepIdx);
+    const reduced = prefersReducedMotion();
+    const useMotion = animate && !reduced;
+
+    const topStep = rootEl.querySelector('#storyTopStep');
+    const prevBtn = rootEl.querySelector('#storyPrevBtn');
+    const subEl = rootEl.querySelector('#storySubtitle');
+    const whyEl = rootEl.querySelector('#storyWhy');
+
+    if (topStep) topStep.textContent = `${stepIdx + 1} / ${ch.steps.length}`;
+    if (prevBtn) prevBtn.disabled = stepIdx <= 0;
+
+    if (stageCtrl) {
+      stageCtrl.render(state, { step, instant: !useMotion });
+    }
+
+    if (captionTimer) {
+      clearTimeout(captionTimer);
+      captionTimer = null;
+    }
+    if (whyTimer) {
+      clearTimeout(whyTimer);
+      whyTimer = null;
+    }
+
+    const nextWhy = step.why || '';
+    const whyChanged = lastWhyText !== nextWhy;
+
+    if (useMotion) {
+      isAnimating = true;
+      subEl.classList.add('is-fading');
+      captionTimer = setTimeout(() => {
+        subEl.textContent = step.say;
+        subEl.classList.remove('is-fading');
+      }, 600);
+
+      // Update 'why' row with 150ms fade ONLY when its text actually changes
+      if (whyEl && whyChanged) {
+        whyEl.classList.add('is-fading');
+        whyTimer = setTimeout(() => {
+          setWhyContent(whyEl, nextWhy);
+          whyEl.classList.remove('is-fading');
+        }, 150);
+      }
+
+      if (animTimer) clearTimeout(animTimer);
+      animTimer = setTimeout(() => {
+        isAnimating = false;
+        if (pendingNext) {
+          pendingNext = false;
+          advanceOne(true);
+        }
+      }, 620);
+    } else {
+      isAnimating = false;
+      pendingNext = false;
+      subEl.classList.remove('is-fading');
+      subEl.textContent = step.say;
+      if (whyEl) {
+        whyEl.classList.remove('is-fading');
+        if (whyChanged || lastWhyText === null) {
+          setWhyContent(whyEl, nextWhy);
+        }
+      }
+    }
+
+    lastWhyText = nextWhy;
+  }
+
+  function advanceOne(fromUser = true) {
+    const ch = chapters[activeChapterIdx];
+    if (fromUser && !prefersReducedMotion()) {
+      const now = Date.now();
+      if (now - lastNextClickAt < 140) return;
+      lastNextClickAt = now;
+    }
+    if (isAnimating) {
+      pendingNext = true;
+      return;
+    }
+    if (stepIdx < ch.steps.length - 1) {
+      stepIdx += 1;
+      updatePlayStep({ animate: true });
+    } else {
+      stopAutoPlay();
+      screen = 'chapterEnd';
+      renderChapterEndScreen();
+    }
+  }
+
+  function goPrev() {
+    stopAutoPlay();
+    if (animTimer) {
+      clearTimeout(animTimer);
+      animTimer = null;
+    }
+    if (captionTimer) {
+      clearTimeout(captionTimer);
+      captionTimer = null;
+    }
+    if (whyTimer) {
+      clearTimeout(whyTimer);
+      whyTimer = null;
+    }
+    isAnimating = false;
+    pendingNext = false;
+    if (stepIdx > 0) {
+      stepIdx -= 1;
+      updatePlayStep({ animate: false });
+    }
+  }
+
+  function renderPlayScreen() {
+    clearTimers();
+    autoPlayOn = false;
+    lastWhyText = null;
+    const ch = chapters[activeChapterIdx];
+    rootEl.innerHTML = `
+      <div class="story-shell" data-screen="play">
+        <header class="story-topbar">
+          <button type="button" class="story-back" id="storyBackBtn">← もどる</button>
+          <div class="story-top-title">${escapeHtml(ch.title)}</div>
+          <div class="story-top-step" id="storyTopStep">1 / ${ch.steps.length}</div>
+        </header>
+        <main class="story-main story-screen-play">
+          <p class="story-ask-bar"><span class="story-ask-prefix">問い：</span>${escapeHtml(ch.ask || '')}</p>
+          <div class="story-stage-wrap" id="storyStageWrap"></div>
+          <p class="story-why is-empty" id="storyWhy"></p>
+          <p class="story-subtitle" id="storySubtitle" role="status" aria-live="polite"></p>
+          <div class="story-controls">
+            <button type="button" class="story-btn-prev" id="storyPrevBtn">◀ 戻る</button>
+            <button type="button" class="story-btn-next" id="storyNextBtn">次へ ▶</button>
+          </div>
+          <div class="story-auto-row">
+            <button type="button" class="story-auto-btn" id="storyAutoBtn" aria-pressed="false">
+              <span class="story-auto-dot" aria-hidden="true"></span>
+              <span>自動でゆっくり</span>
+            </button>
+          </div>
+        </main>
+      </div>
+    `;
+
+    const stageWrap = rootEl.querySelector('#storyStageWrap');
+    stageCtrl = createStage(stageWrap, ch);
+    // Append stage-internal hint AFTER createStage (which clears stageWrap)
+    if (ch.hint) {
+      const stageHint = document.createElement('p');
+      stageHint.className = 'story-stage-hint';
+      stageHint.textContent = ch.hint;
+      stageWrap.appendChild(stageHint);
+    }
+
+    rootEl.querySelector('#storyBackBtn').addEventListener('click', () => {
+      stopAutoPlay();
+      if (directEntry && from) {
+        goExternalBack();
+      } else {
+        screen = 'intro';
+        renderIntroScreen();
+      }
+    });
+
+    stageWrap.addEventListener('click', () => advanceOne(true));
+    rootEl.querySelector('#storyNextBtn').addEventListener('click', () => advanceOne(true));
+    rootEl.querySelector('#storyPrevBtn').addEventListener('click', goPrev);
+    rootEl.querySelector('#storyAutoBtn').addEventListener('click', () => {
+      if (autoPlayOn) stopAutoPlay();
+      else startAutoPlay();
+    });
+
+    updatePlayStep({ animate: false });
+  }
+
+  /* ---------- Screen D: 章の結末 (Chapter End) ---------- */
+  function renderChapterEndScreen() {
+    clearTimers();
+    const ch = chapters[activeChapterIdx];
+    const isQuizSingleChapter = from === 'quiz' && directEntry;
+    const isEndOfBasic = ch.level === 'basic' && activeChapterIdx === lastBasicIdx;
+    const hasNextSameLevel =
+      !isQuizSingleChapter &&
+      !isEndOfBasic &&
+      activeChapterIdx < chapters.length - 1 &&
+      chapters[activeChapterIdx + 1].level === ch.level;
+
+    const primaryLabel = hasNextSameLevel ? '次の章へ ▶' : 'まとめを見る ▶';
+
+    rootEl.innerHTML = `
+      <div class="story-shell" data-screen="chapterEnd">
+        <header class="story-topbar">
+          <button type="button" class="story-back" id="storyBackBtn">← もどる</button>
+          <div class="story-top-title">${escapeHtml(ch.title)}</div>
+          <div class="story-top-step">完了</div>
+        </header>
+        <main class="story-main story-screen-ch-end">
+          <p class="story-meta">${escapeHtml(ch.title)} ・ 分かったこと</p>
+          <h1 class="story-hero">${escapeHtml(ch.learned || '')}</h1>
+          <div class="story-sowhat">
+            <span class="story-sowhat-tag">だから</span>
+            <p class="story-sowhat-text">${escapeHtml(ch.sowhat || '')}</p>
+          </div>
+          <div class="story-end-row">
+            <button type="button" class="story-btn-prev" id="storyReplayBtn">もう一度</button>
+            <button type="button" class="story-btn-next" id="storyContinueBtn">${escapeHtml(primaryLabel)}</button>
+          </div>
+        </main>
+      </div>
+    `;
+
+    rootEl.querySelector('#storyBackBtn').addEventListener('click', () => {
+      if (directEntry && from) {
+        goExternalBack();
+      } else {
+        screen = 'intro';
+        renderIntroScreen();
+      }
+    });
+    rootEl.querySelector('#storyReplayBtn').addEventListener('click', () => {
+      stepIdx = 0;
+      screen = 'play';
+      renderPlayScreen();
+    });
+    rootEl.querySelector('#storyContinueBtn').addEventListener('click', () => {
+      if (hasNextSameLevel) {
+        openChapterAsk(activeChapterIdx + 1, false);
+      } else {
+        screen = 'outro';
+        renderOutroScreen();
+      }
+    });
+  }
+
+  /* ---------- Screen E: 結末画面 (Outro) ---------- */
+  function renderOutroScreen() {
+    clearTimers();
+    const outro = story.outro || { keep: [], exam: '' };
+    const keepItems = Array.isArray(outro.keep) ? outro.keep : [];
+
+    rootEl.innerHTML = `
+      <div class="story-shell" data-screen="outro">
+        <header class="story-topbar">
+          <button type="button" class="story-back" id="storyBackBtn">← もどる</button>
+          <div class="story-top-title">${escapeHtml(story.title)}</div>
+          <div class="story-top-step">まとめ</div>
+        </header>
+        <main class="story-main story-screen-outro">
+          <p class="story-meta">${escapeHtml(story.title)} ・ まとめ</p>
+          <h1 class="story-hero">覚えるのはこれだけ</h1>
+          <ol class="story-keep-list">
+            ${keepItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+          </ol>
+          <section class="story-exam-box">
+            <p class="story-exam-tag">試験での使い方</p>
+            <p class="story-exam-text">${escapeHtml(outro.exam || '')}</p>
+          </section>
+          <div class="story-cta-wrap">
+            <button type="button" class="story-primary-btn" id="storyExitBtn">${escapeHtml(externalBackLabel())}</button>
           </div>
           ${
             advChapters.length > 0
@@ -387,223 +790,34 @@ export function mountStory(rootEl, story) {
             </details>`
               : ''
           }
+          <div class="story-outro-links">
+            <button type="button" class="story-text-link" id="storyToIntroBtn">冒頭へもどる</button>
+          </div>
+          ${legacyLinkHtml()}
         </main>
       </div>
     `;
-    rootEl.querySelector('#storyBackBtn').addEventListener('click', goExternalBack);
-    rootEl.querySelectorAll('[data-ch-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = chapters.findIndex((c) => c.id === btn.dataset.chId);
-        if (idx >= 0) {
-          activeChapterIdx = idx;
-          stepIdx = 0;
-          directEntry = false;
-          screen = 'play';
-          renderPlayScreen();
-        }
-      });
-    });
-  }
-
-  function updatePlayStep({ animate = false } = {}) {
-    const ch = chapters[activeChapterIdx];
-    const step = ch.steps[stepIdx];
-    const state = computeState(ch, stepIdx);
-    const reduced = prefersReducedMotion();
-    const useMotion = animate && !reduced;
-
-    const topStep = rootEl.querySelector('#storyTopStep');
-    const prevBtn = rootEl.querySelector('#storyPrevBtn');
-    const subEl = rootEl.querySelector('#storySubtitle');
-
-    if (topStep) topStep.textContent = `${stepIdx + 1} / ${ch.steps.length}`;
-    if (prevBtn) prevBtn.disabled = stepIdx <= 0;
-
-    if (stageCtrl) {
-      stageCtrl.render(state, { step, instant: !useMotion });
-    }
-
-    if (captionTimer) {
-      clearTimeout(captionTimer);
-      captionTimer = null;
-    }
-
-    if (useMotion) {
-      isAnimating = true;
-      subEl.classList.add('is-fading');
-      captionTimer = setTimeout(() => {
-        subEl.textContent = step.say;
-        subEl.classList.remove('is-fading');
-      }, 600);
-      if (animTimer) clearTimeout(animTimer);
-      animTimer = setTimeout(() => {
-        isAnimating = false;
-        if (pendingNext) {
-          pendingNext = false;
-          advanceOne(true);
-        }
-      }, 620);
-    } else {
-      isAnimating = false;
-      pendingNext = false;
-      subEl.classList.remove('is-fading');
-      subEl.textContent = step.say;
-    }
-  }
-
-  function advanceOne(fromUser = true) {
-    const ch = chapters[activeChapterIdx];
-    if (fromUser && !prefersReducedMotion()) {
-      const now = Date.now();
-      if (now - lastNextClickAt < 140) return;
-      lastNextClickAt = now;
-    }
-    if (isAnimating) {
-      pendingNext = true;
-      return;
-    }
-    if (stepIdx < ch.steps.length - 1) {
-      stepIdx += 1;
-      updatePlayStep({ animate: true });
-    } else {
-      stopAutoPlay();
-      screen = 'end';
-      renderEndScreen();
-    }
-  }
-
-  function goPrev() {
-    stopAutoPlay();
-    if (animTimer) {
-      clearTimeout(animTimer);
-      animTimer = null;
-    }
-    if (captionTimer) {
-      clearTimeout(captionTimer);
-      captionTimer = null;
-    }
-    isAnimating = false;
-    pendingNext = false;
-    if (stepIdx > 0) {
-      stepIdx -= 1;
-      updatePlayStep({ animate: false });
-    }
-  }
-
-  function renderPlayScreen() {
-    clearTimers();
-    autoPlayOn = false;
-    const ch = chapters[activeChapterIdx];
-    rootEl.innerHTML = `
-      <div class="story-shell">
-        <header class="story-topbar">
-          <button type="button" class="story-back" id="storyBackBtn">← もどる</button>
-          <div class="story-top-title">${escapeHtml(ch.title)}</div>
-          <div class="story-top-step" id="storyTopStep">1 / ${ch.steps.length}</div>
-        </header>
-        <main class="story-main">
-          ${ch.hint ? `<p class="story-hint">${escapeHtml(ch.hint)}</p>` : ''}
-          <div class="story-stage-wrap" id="storyStageWrap"></div>
-          <p class="story-subtitle" id="storySubtitle" role="status" aria-live="polite"></p>
-          <div class="story-controls">
-            <button type="button" class="story-btn-prev" id="storyPrevBtn">◀ 戻る</button>
-            <button type="button" class="story-btn-next" id="storyNextBtn">次へ ▶</button>
-          </div>
-          <div class="story-auto-row">
-            <button type="button" class="story-auto-btn" id="storyAutoBtn" aria-pressed="false">
-              <span class="story-auto-dot" aria-hidden="true"></span>
-              <span>自動でゆっくり</span>
-            </button>
-          </div>
-        </main>
-      </div>
-    `;
-
-    const stageWrap = rootEl.querySelector('#storyStageWrap');
-    stageCtrl = createStage(stageWrap, ch);
 
     rootEl.querySelector('#storyBackBtn').addEventListener('click', () => {
-      stopAutoPlay();
       if (directEntry && from) {
         goExternalBack();
       } else {
-        screen = 'start';
-        renderStartScreen();
+        screen = 'intro';
+        renderIntroScreen();
       }
     });
-
-    stageWrap.addEventListener('click', () => advanceOne(true));
-    rootEl.querySelector('#storyNextBtn').addEventListener('click', () => advanceOne(true));
-    rootEl.querySelector('#storyPrevBtn').addEventListener('click', goPrev);
-    rootEl.querySelector('#storyAutoBtn').addEventListener('click', () => {
-      if (autoPlayOn) stopAutoPlay();
-      else startAutoPlay();
+    rootEl.querySelector('#storyExitBtn').addEventListener('click', goExternalBack);
+    rootEl.querySelector('#storyToIntroBtn').addEventListener('click', () => {
+      directEntry = false;
+      screen = 'intro';
+      renderIntroScreen();
     });
-
-    updatePlayStep({ animate: false });
-  }
-
-  function renderEndScreen() {
-    clearTimers();
-    const ch = chapters[activeChapterIdx];
-    const hasNext = activeChapterIdx < chapters.length - 1;
-    const legacyHref = `legacy/${encodeURIComponent(story.slug)}.html${location.search || ''}`;
-
-    rootEl.innerHTML = `
-      <div class="story-shell">
-        <header class="story-topbar">
-          <button type="button" class="story-back" id="storyBackBtn">← もどる</button>
-          <div class="story-top-title">${escapeHtml(ch.title)}</div>
-          <div class="story-top-step">完了</div>
-        </header>
-        <main class="story-main">
-          <section class="story-end-card">
-            <p class="story-end-kicker">まとめ</p>
-            <p class="story-end-summary">${escapeHtml(ch.summary)}</p>
-            <div class="story-end-actions">
-              ${
-                hasNext
-                  ? `<button type="button" class="story-end-primary" id="storyNextChBtn">次の章へ ▶</button>`
-                  : `<button type="button" class="story-end-primary" id="storyDoneExitBtn">${escapeHtml(
-                      externalBackLabel()
-                    )}</button>`
-              }
-              <button type="button" class="story-end-secondary" id="storyReplayBtn">もう一度</button>
-            </div>
-          </section>
-          ${
-            story.legacy !== false
-              ? `<div class="story-legacy-wrap">
-            <a class="story-legacy-link" href="${escapeHtml(legacyHref)}">くわしい版（上級者向け）</a>
-          </div>`
-              : ''
-          }
-        </main>
-      </div>
-    `;
-
-    rootEl.querySelector('#storyBackBtn').addEventListener('click', () => {
-      screen = 'start';
-      renderStartScreen();
-    });
-    rootEl.querySelector('#storyReplayBtn').addEventListener('click', () => {
-      stepIdx = 0;
-      screen = 'play';
-      renderPlayScreen();
-    });
-    const nextChBtn = rootEl.querySelector('#storyNextChBtn');
-    if (nextChBtn) {
-      nextChBtn.addEventListener('click', () => {
-        activeChapterIdx += 1;
-        stepIdx = 0;
-        screen = 'play';
-        renderPlayScreen();
+    rootEl.querySelectorAll('[data-ch-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = chapters.findIndex((c) => c.id === btn.dataset.chId);
+        if (idx >= 0) openChapterAsk(idx, false);
       });
-    }
-    const exitBtn = rootEl.querySelector('#storyDoneExitBtn');
-    if (exitBtn) {
-      exitBtn.addEventListener('click', goExternalBack);
-    }
+    });
   }
 
   // Global keyboard shortcuts while in Play screen
@@ -625,5 +839,6 @@ export function mountStory(rootEl, story) {
   });
 
   if (screen === 'play') renderPlayScreen();
-  else renderStartScreen();
+  else if (screen === 'ask') renderAskScreen();
+  else renderIntroScreen();
 }

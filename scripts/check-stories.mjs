@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Check all v2 beginner stories against P1-P8, glossary, state consistency,
- * anim-map.js alignment, and HTML purity (no tabs/sliders/legends/counters).
+ * Check all v3 beginner stories against P1-P8, narrative structure (Checks 11-17),
+ * glossary, state consistency, anim-map.js alignment, and HTML purity.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,6 +45,17 @@ export function measureSayWidth(str) {
     w += code <= 0x7e || (code >= 0xff61 && code <= 0xff9f) ? 0.5 : 1;
   }
   return w;
+}
+
+function checkWidth(scope, label, str, maxW) {
+  if (typeof str !== 'string' || str.trim().length === 0) {
+    fail(scope, `missing ${label}`);
+    return;
+  }
+  const w = measureSayWidth(str);
+  if (w > maxW) {
+    fail(scope, `Check 14 ${label} width ${w} > ${maxW} ("${str}")`);
+  }
 }
 
 function serializeState(s) {
@@ -118,6 +129,26 @@ for (const slug of SLUGS) {
     fail(slug, `missing legacy html file: ${legacyHtmlPath}`);
   }
 
+  // Check 11 & 14: intro (topic, why, example, exam) & outro (keep[1..3], exam)
+  if (!story.intro || typeof story.intro !== 'object') {
+    fail(slug, 'Check 11: missing story.intro');
+  } else {
+    checkWidth(slug, 'intro.topic', story.intro.topic, 30);
+    checkWidth(slug, 'intro.why', story.intro.why, 36);
+    checkWidth(slug, 'intro.example', story.intro.example, 36);
+    checkWidth(slug, 'intro.exam', story.intro.exam, 36);
+  }
+  if (!story.outro || typeof story.outro !== 'object') {
+    fail(slug, 'Check 11: missing story.outro');
+  } else {
+    if (!Array.isArray(story.outro.keep) || story.outro.keep.length < 1 || story.outro.keep.length > 3) {
+      fail(slug, 'Check 11: outro.keep must be an array of 1..3 items');
+    } else {
+      story.outro.keep.forEach((k, idx) => checkWidth(slug, `outro.keep[${idx}]`, k, 30));
+    }
+    checkWidth(slug, 'outro.exam', story.outro.exam, 60);
+  }
+
   const chapters = story.chapters || [];
   const basicCount = chapters.filter((c) => c.level === 'basic').length;
   const advCount = chapters.filter((c) => c.level === 'advanced').length;
@@ -160,6 +191,18 @@ for (const slug of SLUGS) {
     if (!VALID_LAYOUTS.has(ch.layout)) {
       fail(scope, `invalid layout: ${ch.layout}`);
     }
+
+    // Check 12, 14, 16: context, ask (ends with ？), learned, sowhat; no summary
+    if ('summary' in ch && ch.summary !== undefined) {
+      fail(scope, 'Check 12: deprecated summary field must be removed');
+    }
+    checkWidth(scope, 'context', ch.context, 36);
+    checkWidth(scope, 'ask', ch.ask, 26);
+    if (typeof ch.ask === 'string' && !ch.ask.endsWith('？')) {
+      fail(scope, `Check 16: ask must end with "？" ("${ch.ask}")`);
+    }
+    checkWidth(scope, 'learned', ch.learned, 26);
+    checkWidth(scope, 'sowhat', ch.sowhat, 40);
 
     // Layout-specific structural checks (net & grid)
     if (ch.layout === 'net') {
@@ -209,7 +252,7 @@ for (const slug of SLUGS) {
       fail(scope, `P7: steps count ${steps.length} outside ${minSteps}..12 (${ch.level})`);
     }
 
-    // Check 1 & 3: 1 op per step, note <= 2, say <= 22 full-width
+    // Check 1, 3, 13, 14, 15: 1 op per step, note <= 2, say <= 22, why on non-note <= 22, why != say
     let noteCount = 0;
     for (let i = 0; i < steps.length; i += 1) {
       totalSteps += 1;
@@ -226,12 +269,24 @@ for (const slug of SLUGS) {
           fail(scope, `P3 step ${i}: say width ${w} > 22 ("${st.say}")`);
         }
       }
+
+      if (st.op !== 'note') {
+        if (typeof st.why !== 'string' || st.why.trim().length === 0) {
+          fail(scope, `Check 13 step ${i} (${st.op}): missing why`);
+        }
+      }
+      if (st.why !== undefined) {
+        checkWidth(scope, `step ${i} why`, st.why, 22);
+        if (typeof st.say === 'string' && st.why.trim() === st.say.trim()) {
+          fail(scope, `Check 15 step ${i}: why and say must not be identical ("${st.why}")`);
+        }
+      }
     }
     if (noteCount > 2) {
       fail(scope, `P2: note count ${noteCount} exceeds max 2`);
     }
 
-    // Check 4: glossary paraphrase on first occurrence
+    // Check 4 & 17: glossary paraphrase on first occurrence (context -> ask -> hint -> steps -> learned -> sowhat)
     const gViolations = validateChapterGlossary(ch);
     for (const v of gViolations) {
       fail(scope, `P4 glossary: "${v.term}" missing paraphrase "${v.paraphrase}" in "${v.text}"`);
