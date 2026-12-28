@@ -227,6 +227,273 @@ const ANIM_MAP = {
     cases: {
       q139: { chapter: "formula" }
     }
+  },
+  "info-code": {
+    slug: "info-code",
+    kind: "story",
+    title: "情報量と誤り検出",
+    href: "anim/info-code.html",
+    scenePath: "anim/stories/info-code.js",
+    units: ["fe-a-0104"],
+    refs: ["r-info-amount","r-parity"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q111: { chapter: "bits" },
+      q112: { chapter: "parity" }
+    }
+  },
+  "os-memory": {
+    slug: "os-memory",
+    kind: "story",
+    title: "ページの追い出し方",
+    href: "anim/os-memory.html",
+    scenePath: "anim/stories/os-memory.js",
+    units: ["fe-a-0402"],
+    refs: ["r-virtual-mem"],
+    tier: "free",
+    status: "published",
+    cases: {}
+  },
+  "crypto": {
+    slug: "crypto",
+    kind: "story",
+    title: "暗号と署名の鍵",
+    href: "anim/crypto.html",
+    scenePath: "anim/stories/crypto.js",
+    units: ["fe-a-0701"],
+    refs: ["r-crypto","r-pki-sign"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q62: { chapter: "common" },
+      q63: { chapter: "public" },
+      q64: { chapter: "sign" }
+    }
+  },
+  "normalize": {
+    slug: "normalize",
+    kind: "story",
+    title: "表を分ける（正規化）",
+    href: "anim/normalize.html",
+    scenePath: "anim/stories/normalize.js",
+    units: ["fe-a-0501"],
+    refs: ["r-norm"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q50: { chapter: "nf1" },
+      q51: { chapter: "nf2" },
+      q52: { chapter: "nf3" }
+    }
+  },
+  "transaction": {
+    slug: "transaction",
+    kind: "story",
+    title: "同時に使う・壊れたら戻す",
+    href: "anim/transaction.html",
+    scenePath: "anim/stories/transaction.js",
+    units: ["fe-a-2006"],
+    refs: ["r-acid","r-lock","r-recovery"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q58: { chapter: "rollback" },
+      q59: { chapter: "deadlock" },
+      q60: { chapter: "rollback" }
+    }
+  },
+  "tcpip": {
+    slug: "tcpip",
+    kind: "story",
+    title: "荷札を重ねて送る（TCP/IP）",
+    href: "anim/tcpip.html",
+    scenePath: "anim/stories/tcpip.js",
+    units: ["fe-a-0601"],
+    refs: ["r-tcp-udp","r-net-device"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q38: { chapter: "handshake" },
+      q45: { chapter: "capsule" },
+      q46: { chapter: "capsule" }
+    }
+  },
+  "automaton": {
+    slug: "automaton",
+    kind: "story",
+    title: "状態遷移と正規表現",
+    href: "anim/automaton.html",
+    scenePath: "anim/stories/automaton.js",
+    units: ["fe-a-2007"],
+    refs: ["r-automaton","r-regex"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q119: { chapter: "automaton" },
+      q120: { chapter: "regex" }
+    }
+  },
+  "object": {
+    slug: "object",
+    kind: "story",
+    title: "クラスと参照",
+    href: "anim/object.html",
+    scenePath: "anim/stories/object.js",
+    units: ["fe-b-0106"],
+    refs: ["r-subb-object"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q131: { chapter: "reference" },
+      q132: { chapter: "inherit" }
+    }
+  },
+  "logic-set": {
+    slug: "logic-set",
+    kind: "story",
+    title: "AND・OR・XOR と書きかえ",
+    href: "anim/logic-set.html",
+    scenePath: "anim/stories/logic-set.js",
+    units: ["fe-a-0102"],
+    refs: ["r-logic","r-logic-basic","r-demorgan"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q6: { chapter: "and" },
+      q7: { chapter: "demorgan" }
+    }
+  },
+  "probability": {
+    slug: "probability",
+    kind: "story",
+    title: "場合の数と確率",
+    href: "anim/probability.html",
+    scenePath: "anim/stories/probability.js",
+    units: ["fe-a-0103"],
+    refs: ["r-prob","r-stats"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q10: { chapter: "dice36" },
+      q11: { chapter: "stddev" }
+    }
+  },
+  "logic-gate": {
+    slug: "logic-gate",
+    kind: "story",
+    title: "論理回路と半加算器",
+    href: "anim/logic-gate.html",
+    scenePath: "anim/stories/logic-gate.js",
+    units: ["fe-a-2001"],
+    refs: ["r-logic-circuit"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q113: { chapter: "combo" }
+    }
+  },
+  "sql": {
+    slug: "sql",
+    kind: "story",
+    title: "SQL で表から取り出す",
+    href: "anim/sql.html",
+    scenePath: "anim/stories/sql.js",
+    units: ["fe-a-0502"],
+    refs: ["r-sql-basic"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q53: { chapter: "where" },
+      q54: { chapter: "having" }
+    }
+  },
+  "media-size": {
+    slug: "media-size",
+    kind: "story",
+    title: "画像と音のデータ量",
+    href: "anim/media-size.html",
+    scenePath: "anim/stories/media-size.js",
+    units: ["fe-a-2008"],
+    refs: ["r-image-size"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q121: { chapter: "image" }
+    }
+  },
+  "bit-ops": {
+    slug: "bit-ops",
+    kind: "story",
+    title: "ビット操作（マスクとシフト）",
+    href: "anim/bit-ops.html",
+    scenePath: "anim/stories/bit-ops.js",
+    units: ["fe-b-2002"],
+    refs: ["r-subb-bitop"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q123: { chapter: "and-mask" }
+    }
+  },
+  "test-design": {
+    slug: "test-design",
+    kind: "story",
+    title: "テストデータの選び方",
+    href: "anim/test-design.html",
+    scenePath: "anim/stories/test-design.js",
+    units: ["fe-a-2009"],
+    refs: ["r-test-design"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q127: { chapter: "boundary" }
+    }
+  },
+  "evm": {
+    slug: "evm",
+    kind: "story",
+    title: "出来高で進み具合を見る（EVM）",
+    href: "anim/evm.html",
+    scenePath: "anim/stories/evm.js",
+    units: ["fe-a-0903"],
+    refs: ["r-fp","r-evm"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q83: { chapter: "fp" },
+      q161: { chapter: "sv-cv" }
+    }
+  },
+  "ppm-swot": {
+    slug: "ppm-swot",
+    kind: "story",
+    title: "PPM と SWOT 分析",
+    href: "anim/ppm-swot.html",
+    scenePath: "anim/stories/ppm-swot.js",
+    units: ["fe-a-1201"],
+    refs: ["r-swot","r-ppm"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q87: { chapter: "swot" },
+      q88: { chapter: "ppm" }
+    }
+  },
+  "decision": {
+    slug: "decision",
+    kind: "story",
+    title: "ABC分析と期待値で決める",
+    href: "anim/decision.html",
+    scenePath: "anim/stories/decision.js",
+    units: ["fe-a-2013"],
+    refs: ["r-decision","r-qc-tools"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q137: { chapter: "tree" },
+      q138: { chapter: "abc" }
+    }
   }
 };
 

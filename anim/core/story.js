@@ -28,6 +28,7 @@ export function createInitialState(chapter) {
   const badges = {};
   const links = {};
   const tubes = {};
+  const boxRoom = {};
 
   for (const it of chapter.items || []) {
     if (it.hidden) hidden.add(it.id);
@@ -41,6 +42,9 @@ export function createInitialState(chapter) {
     if (it.type === 'arrow') {
       links[it.id] = { from: it.from, to: it.to };
     }
+    if (it.type === 'box' && it.room) {
+      boxRoom[it.id] = it.room;
+    }
   }
 
   return {
@@ -51,6 +55,7 @@ export function createInitialState(chapter) {
     badges,
     links,
     tubes,
+    boxRoom,
     focus: null,
     cursor: null,
   };
@@ -69,6 +74,7 @@ function cloneState(s) {
     badges: { ...s.badges },
     links,
     tubes,
+    boxRoom: { ...(s.boxRoom || {}) },
     focus: Array.isArray(s.focus) ? s.focus.slice() : s.focus,
     cursor: s.cursor,
   };
@@ -127,6 +133,11 @@ export function applyStep(prevState, step) {
     case 'move': {
       const id = step.id;
       const to = step.to;
+      if (typeof to === 'string') {
+        s.boxRoom[id] = to;
+        if (step.focus) s.focus = id;
+        break;
+      }
       const idx = s.order.indexOf(id);
       if (idx !== -1) {
         s.order.splice(idx, 1);
@@ -385,7 +396,7 @@ export function mountStory(rootEl, story) {
     </div>`;
   }
 
-  /* ---------- Screen A: 冒頭画面 (Intro) ---------- */
+  /* ---------- Screen A: 冒頭画面 (Intro - Audit2 P1-5: max 2 visible text blocks) ---------- */
   function renderIntroScreen() {
     clearTimers();
     autoPlayOn = false;
@@ -399,20 +410,7 @@ export function mountStory(rootEl, story) {
         </header>
         <main class="story-main story-screen-intro">
           <h1 class="story-hero">${escapeHtml(intro.topic || story.title)}</h1>
-          <dl class="story-intro-list">
-            <div class="story-intro-row">
-              <dt>なぜ学ぶか</dt>
-              <dd>${escapeHtml(intro.why || '')}</dd>
-            </div>
-            <div class="story-intro-row">
-              <dt>たとえると</dt>
-              <dd>${escapeHtml(intro.example || '')}</dd>
-            </div>
-            <div class="story-intro-row">
-              <dt>試験では</dt>
-              <dd>${escapeHtml(intro.exam || '')}</dd>
-            </div>
-          </dl>
+          <p class="story-intro-why">${escapeHtml(intro.why || '')}</p>
           <div class="story-cta-wrap">
             <button type="button" class="story-primary-btn" id="storyStartBtn">はじめる ▶</button>
           </div>
@@ -498,13 +496,13 @@ export function mountStory(rootEl, story) {
     });
   }
 
-  /* ---------- Screen C: 再生画面 (Play) ---------- */
+  /* ---------- Screen C: 再生画面 (Play - Audit2 P1-6) ---------- */
   function setWhyContent(whyEl, text) {
     if (text) {
-      whyEl.classList.remove('is-empty');
+      whyEl.classList.remove('is-hidden', 'is-empty');
       whyEl.innerHTML = `<span class="story-why-prefix">なぜ：</span>${escapeHtml(text)}`;
     } else {
-      whyEl.classList.add('is-empty');
+      whyEl.classList.add('is-hidden', 'is-empty');
       whyEl.textContent = '';
     }
   }
@@ -520,9 +518,11 @@ export function mountStory(rootEl, story) {
     const prevBtn = rootEl.querySelector('#storyPrevBtn');
     const subEl = rootEl.querySelector('#storySubtitle');
     const whyEl = rootEl.querySelector('#storyWhy');
+    const askBarEl = rootEl.querySelector('.story-ask-bar');
 
     if (topStep) topStep.textContent = `${stepIdx + 1} / ${ch.steps.length}`;
     if (prevBtn) prevBtn.disabled = stepIdx <= 0;
+    if (askBarEl) askBarEl.classList.toggle('is-compact', stepIdx >= 1);
 
     if (stageCtrl) {
       stageCtrl.render(state, { step, instant: !useMotion });
@@ -537,8 +537,11 @@ export function mountStory(rootEl, story) {
       whyTimer = null;
     }
 
-    const nextWhy = step.why || '';
-    const whyChanged = lastWhyText !== nextWhy;
+    // P1-6: Show 'why' ONLY on the first step where a given reason appears; hide when repeating
+    const prevStepWhy = stepIdx > 0 ? (ch.steps[stepIdx - 1]?.why || '') : '';
+    const rawWhy = step.why || '';
+    const displayWhy = rawWhy && rawWhy !== prevStepWhy ? rawWhy : '';
+    const whyChanged = lastWhyText !== displayWhy;
 
     if (useMotion) {
       isAnimating = true;
@@ -548,11 +551,10 @@ export function mountStory(rootEl, story) {
         subEl.classList.remove('is-fading');
       }, 600);
 
-      // Update 'why' row with 150ms fade ONLY when its text actually changes
       if (whyEl && whyChanged) {
         whyEl.classList.add('is-fading');
         whyTimer = setTimeout(() => {
-          setWhyContent(whyEl, nextWhy);
+          setWhyContent(whyEl, displayWhy);
           whyEl.classList.remove('is-fading');
         }, 150);
       }
@@ -573,12 +575,12 @@ export function mountStory(rootEl, story) {
       if (whyEl) {
         whyEl.classList.remove('is-fading');
         if (whyChanged || lastWhyText === null) {
-          setWhyContent(whyEl, nextWhy);
+          setWhyContent(whyEl, displayWhy);
         }
       }
     }
 
-    lastWhyText = nextWhy;
+    lastWhyText = displayWhy;
   }
 
   function advanceOne(fromUser = true) {

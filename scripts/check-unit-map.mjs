@@ -141,6 +141,13 @@ for (const unit of packUnits) {
     fail(id, `title mismatch: pack="${unit.title}" vs map="${entry.title}"`);
   }
 
+  // Audit2 P1-4: Every unit in pack must have a keyPoint (<= 26 chars)
+  if (typeof unit.keyPoint !== 'string' || unit.keyPoint.trim().length === 0) {
+    fail(id, 'missing keyPoint in pack (Audit2 P1-4)');
+  } else if (unit.keyPoint.trim().length > 26) {
+    fail(id, `keyPoint length ${unit.keyPoint.trim().length} > 26 ("${unit.keyPoint}")`);
+  }
+
   // Check 2: learn.html anchor id & data-cover match learnCover & section matches anchor
   const anchorInfo = learnAnchors.get(id);
   if (!anchorInfo) {

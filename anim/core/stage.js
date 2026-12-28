@@ -185,29 +185,82 @@ function calcRoomsLayout(chapter, state) {
   const allRooms = chapter.items.filter((it) => it.type === 'room');
   const visibleRooms = allRooms.filter((r) => !state.hidden.has(r.id));
   const rects = new Map();
-  const rw = 290;
-  const rx = 40;
-  const rh = allRooms.length >= 3 ? 58 : 74;
-  const gap = allRooms.length >= 3 ? 10 : 18;
-  const baseY = 238;
+  const maxBoxesInAnyRoom = allRooms.reduce((mx, r) => {
+    const cnt = chapter.items.filter((b) => b.type === 'box' && (state.boxRoom?.[b.id] ?? b.room) === r.id).length;
+    return Math.max(mx, cnt);
+  }, 0);
+
+  const compactMany = maxBoxesInAnyRoom >= 3 || allRooms.length >= 3;
+  const rx = compactMany ? 14 : 40;
+  const rw = compactMany ? 342 : 290;
+  const rh = allRooms.length >= 3 ? 68 : (maxBoxesInAnyRoom >= 4 ? 104 : (maxBoxesInAnyRoom >= 3 ? 96 : 74));
+  const gap = allRooms.length >= 3 ? 10 : (maxBoxesInAnyRoom >= 3 ? 14 : 18);
+  const baseY = allRooms.length >= 3 || maxBoxesInAnyRoom >= 3 ? 246 : 238;
 
   visibleRooms.forEach((r, idx) => {
     const y = baseY - (idx + 1) * rh - idx * gap;
     rects.set(r.id, { x: rx, y, w: rw, h: rh, isRoom: true });
     const roomBoxes = chapter.items.filter(
-      (b) => b.type === 'box' && b.room === r.id && !state.hidden.has(b.id)
+      (b) => b.type === 'box' && (state.boxRoom?.[b.id] ?? b.room) === r.id && !state.hidden.has(b.id)
     );
-    roomBoxes.forEach((b, bi) => {
-      const wideRoom = roomBoxes.length === 1 && (r.label || '').length >= 6;
-      rects.set(b.id, {
-        x: wideRoom ? rx + 186 : rx + 112 + bi * 86,
-        y: y + (rh - 38) / 2,
-        w: wideRoom ? 86 : 78,
-        h: 38,
-        fontSize: 16,
-        isBox: true,
+    const hasLabels = roomBoxes.some((b) => b.label !== '' && b.noLabel !== true);
+    if (roomBoxes.length >= 4) {
+      // 2-row layout inside room (e.g. normalize 2NF/3NF columns)
+      const cols = Math.ceil(roomBoxes.length / 2);
+      const bGap = 8;
+      const bw = Math.min(100, Math.floor((rw - 24 - (cols - 1) * bGap) / cols));
+      const bh = 28;
+      const rowGap = 6;
+      const topY = y + 30;
+      roomBoxes.forEach((b, bi) => {
+        const rowIdx = Math.floor(bi / cols);
+        const colIdx = bi % cols;
+        rects.set(b.id, {
+          x: rx + 12 + colIdx * (bw + bGap),
+          y: topY + rowIdx * (bh + rowGap),
+          w: bw,
+          h: bh,
+          fontSize: 13.5,
+          isBox: true,
+        });
       });
-    });
+    } else if (compactMany && roomBoxes.length >= 2) {
+      const bGap = 8;
+      const bw = Math.min(98, Math.floor((rw - 24 - (roomBoxes.length - 1) * bGap) / roomBoxes.length));
+      const bh = hasLabels ? (allRooms.length >= 3 ? 30 : 38) : 36;
+      const boxY = allRooms.length >= 3
+        ? y + (hasLabels ? 32 : 24)
+        : y + (hasLabels ? 44 : 36);
+      const startX = rx + 12;
+      roomBoxes.forEach((b, bi) => {
+        rects.set(b.id, {
+          x: startX + bi * (bw + bGap),
+          y: boxY,
+          w: bw,
+          h: bh,
+          fontSize: bw < 84 ? 14 : 15,
+          isBox: true,
+        });
+      });
+    } else {
+      roomBoxes.forEach((b, bi) => {
+        const wideRoom = roomBoxes.length === 1 && (r.label || '').length >= 6;
+        const bw = wideRoom ? 94 : 78;
+        const bh = 38;
+        const bx = compactMany
+          ? (roomBoxes.length === 1 ? rx + rw - bw - 14 : rx + 112 + bi * 86)
+          : (wideRoom ? rx + 186 : rx + 112 + bi * 86);
+        const by = hasLabels && rh <= 68 ? y + 24 : y + (rh - bh) / 2;
+        rects.set(b.id, {
+          x: bx,
+          y: by,
+          w: bw,
+          h: bh,
+          fontSize: 15,
+          isBox: true,
+        });
+      });
+    }
   });
 
   // Hidden rooms stay off-top smoothly
@@ -215,8 +268,8 @@ function calcRoomsLayout(chapter, state) {
     if (!rects.has(r.id)) {
       rects.set(r.id, { x: rx, y: 12, w: rw, h: rh, isRoom: true });
       chapter.items
-        .filter((b) => b.type === 'box' && b.room === r.id)
-        .forEach((b) => rects.set(b.id, { x: rx + 112, y: 20, w: 78, h: 38, fontSize: 16, isBox: true }));
+        .filter((b) => b.type === 'box' && (state.boxRoom?.[b.id] ?? b.room) === r.id)
+        .forEach((b) => rects.set(b.id, { x: rx + 112, y: 20, w: 78, h: 38, fontSize: 15, isBox: true }));
     }
   });
 
@@ -224,39 +277,73 @@ function calcRoomsLayout(chapter, state) {
 }
 
 function calcGridMetrics(chapter) {
-  const gap = 6;
   if (!chapter.grid) {
+    const gap = 6;
     return {
       rows: 3,
       cols: 3,
       rowLabels: ['1', '2', '3'],
       colLabels: ['1', '2', '3'],
+      cellW: 50,
+      cellH: 50,
       size: 50,
       gap,
       startX: 104,
       startY: 56,
       fontSize: 20,
       isCustom: false,
+      isBig: false,
     };
   }
   const rows = chapter.grid.rows || 3;
   const cols = chapter.grid.cols || 3;
-  const size = Math.min(50, Math.floor((370 - 64 - 8) / cols) - gap);
-  const totalW = cols * size + Math.max(0, cols - 1) * gap;
-  const totalH = rows * size + Math.max(0, rows - 1) * gap;
+  const isBig = Boolean(chapter.grid.big);
+  let gap = 6;
+  let cellW;
+  let cellH;
+  let fontSize;
+
+  if (isBig && cols <= 2) {
+    gap = 8;
+    cellW = Math.min(140, Math.floor((370 - 64 - 8) / cols) - 8);
+    cellH = Math.min(90, Math.floor((260 - 24) / rows) - 8);
+    fontSize = 16;
+  } else if (rows >= 5) {
+    gap = 3;
+    cellH = Math.floor((260 - 44) / rows) - gap;
+    cellW = Math.min(50, Math.floor((370 - 64 - 8) / cols) - gap);
+    const sq = Math.min(cellW, cellH);
+    cellW = sq;
+    cellH = sq;
+    fontSize = sq < 38 ? 14 : 16;
+  } else {
+    const size = Math.min(50, Math.floor((370 - 64 - 8) / cols) - gap);
+    cellW = size;
+    cellH = size;
+    fontSize = size < 48 ? 16 : 20;
+  }
+
+  const totalW = cols * cellW + Math.max(0, cols - 1) * gap;
+  const totalH = rows * cellH + Math.max(0, rows - 1) * gap;
   const startX = Math.max(64, Math.round((370 - totalW + 48) / 2));
-  const startY = Math.max(48, Math.round((260 - totalH) / 2) + 8);
+  const minStartY = rows >= 5 ? 20 : 44;
+  const startY = rows >= 5
+    ? minStartY
+    : Math.max(minStartY, Math.round((260 - totalH) / 2) + 8);
   return {
     rows,
     cols,
     rowLabels: chapter.grid.rowLabels || Array.from({ length: rows }, (_, i) => String(i + 1)),
     colLabels: chapter.grid.colLabels || Array.from({ length: cols }, (_, i) => String(i + 1)),
-    size,
+    cellW,
+    cellH,
+    size: cellW,
     gap,
     startX,
     startY,
-    fontSize: size < 48 ? 16 : 20,
+    fontSize,
     isCustom: true,
+    isBig,
   };
 }
 
@@ -266,11 +353,12 @@ function calcGridLayout(chapter) {
   for (const it of chapter.items) {
     if (it.row != null && it.col != null) {
       rects.set(it.id, {
-        x: m.startX + (it.col - 1) * (m.size + m.gap),
-        y: m.startY + (it.row - 1) * (m.size + m.gap),
-        w: m.size,
-        h: m.size,
+        x: m.startX + (it.col - 1) * (m.cellW + m.gap),
+        y: m.startY + (it.row - 1) * (m.cellH + m.gap),
+        w: m.cellW,
+        h: m.cellH,
         fontSize: m.fontSize,
+        isBigCell: m.isBig,
       });
     }
   }
@@ -329,7 +417,7 @@ export function createStage(wrapEl, chapter) {
     'aria-label': chapter.title,
   });
 
-  // Defs for arrowhead
+  // Defs for arrowheads (default + focus)
   const defs = svgEl('defs');
   const marker = svgEl('marker', {
     id: 'st-arrowhead',
@@ -341,6 +429,18 @@ export function createStage(wrapEl, chapter) {
   });
   marker.appendChild(svgEl('path', { d: 'M0,1 L7,4 L0,7 Z', fill: 'currentColor', class: 'st-card-text' }));
   defs.appendChild(marker);
+
+  const focusMarker = svgEl('marker', {
+    id: 'st-arrowhead-focus',
+    markerWidth: 8,
+    markerHeight: 8,
+    refX: 6,
+    refY: 4,
+    orient: 'auto',
+  });
+  focusMarker.appendChild(svgEl('path', { d: 'M0,1 L7,4 L0,7 Z', class: 'st-focus-arrow' }));
+  defs.appendChild(focusMarker);
+
   svg.appendChild(defs);
 
   const bgLayer = svgEl('g');
@@ -348,6 +448,10 @@ export function createStage(wrapEl, chapter) {
   const overlayLayer = svgEl('g');
   svg.append(bgLayer, itemLayer, overlayLayer);
   wrapEl.appendChild(svg);
+
+  // Track dynamic parents edges (D4) and explicit net edges (D1/D2)
+  const parentEdgeEls = [];
+  const netEdgeEls = new Map();
 
   // Static layout decorations
   if (chapter.layout === 'tree') {
@@ -374,25 +478,108 @@ export function createStage(wrapEl, chapter) {
     }
   } else if (chapter.layout === 'net') {
     const byId = new Map(chapter.items.map((it) => [it.id, it]));
+    const hasExplicitEdges = chapter.items.some((it) => it.type === 'edge');
     const r = 22;
-    for (const it of chapter.items) {
-      if (it.type !== 'node' || !Array.isArray(it.parents)) continue;
-      for (const pid of it.parents) {
-        const p = byId.get(pid);
-        if (!p) continue;
-        const dx = it.x - p.x;
-        const dy = it.y - p.y;
-        const dist = Math.hypot(dx, dy) || 1;
-        const padFrom = r + 2;
-        const padTo = r + 5;
-        bgLayer.appendChild(svgEl('line', {
-          x1: p.x + (dx / dist) * padFrom,
-          y1: p.y + (dy / dist) * padFrom,
-          x2: it.x - (dx / dist) * padTo,
-          y2: it.y - (dy / dist) * padTo,
-          class: 'st-arrow-line',
+    if (!hasExplicitEdges) {
+      for (const it of chapter.items) {
+        if (it.type !== 'node' || !Array.isArray(it.parents)) continue;
+        for (const pid of it.parents) {
+          const p = byId.get(pid);
+          if (!p) continue;
+          const dx = it.x - p.x;
+          const dy = it.y - p.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const padFrom = r + 2;
+          const padTo = r + 5;
+          const line = svgEl('line', {
+            x1: p.x + (dx / dist) * padFrom,
+            y1: p.y + (dy / dist) * padFrom,
+            x2: it.x - (dx / dist) * padTo,
+            y2: it.y - (dy / dist) * padTo,
+            class: 'st-arrow-line',
+            'marker-end': 'url(#st-arrowhead)',
+          });
+          bgLayer.appendChild(line);
+          parentEdgeEls.push({ el: line, from: pid, to: it.id });
+        }
+      }
+    } else {
+      for (const it of chapter.items) {
+        if (it.type !== 'edge') continue;
+        const p = byId.get(it.from);
+        const q = byId.get(it.to);
+        if (!p || !q) continue;
+        const eg = svgEl('g', { class: 'stage-item st-net-edge', 'data-id': it.id });
+        let d;
+        let lx;
+        let ly;
+        if (it.from === it.to) {
+          // Self-loop above the node (D1)
+          const sx = p.x - 10;
+          const sy = p.y - r - 1;
+          const ex = p.x + 10;
+          const ey = p.y - r - 2;
+          const cy1 = p.y - r - 44;
+          d = `M${sx},${sy} C${p.x - 28},${cy1} ${p.x + 28},${cy1} ${ex},${ey}`;
+          lx = p.x;
+          ly = p.y - r - 38;
+        } else {
+          const dx = q.x - p.x;
+          const dy = q.y - p.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const ux = dx / dist;
+          const uy = dy / dist;
+          // Perpendicular unit vector
+          const nx = -uy;
+          const ny = ux;
+          const bend = Number(it.bend) || 0;
+          if (bend !== 0) {
+            const curveOff = bend * 32;
+            const mx = (p.x + q.x) / 2 + nx * curveOff;
+            const my = (p.y + q.y) / 2 + ny * curveOff;
+            // Tangent vectors at endpoints toward control point
+            const sdx = mx - p.x;
+            const sdy = my - p.y;
+            const sd = Math.hypot(sdx, sdy) || 1;
+            const edx = q.x - mx;
+            const edy = q.y - my;
+            const ed = Math.hypot(edx, edy) || 1;
+            const sx = p.x + (sdx / sd) * (r + 2);
+            const sy = p.y + (sdy / sd) * (r + 2);
+            const ex = q.x - (edx / ed) * (r + 6);
+            const ey = q.y - (edy / ed) * (r + 6);
+            d = `M${sx.toFixed(1)},${sy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+            // Point at t=0.5 on quadratic Bezier + small outward label offset
+            const bmx = 0.25 * sx + 0.5 * mx + 0.25 * ex;
+            const bmy = 0.25 * sy + 0.5 * my + 0.25 * ey;
+            lx = bmx + nx * (bend * 13);
+            ly = bmy + ny * (bend * 13);
+          } else {
+            const sx = p.x + ux * (r + 2);
+            const sy = p.y + uy * (r + 2);
+            const ex = q.x - ux * (r + 6);
+            const ey = q.y - uy * (r + 6);
+            d = `M${sx.toFixed(1)},${sy.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}`;
+            lx = (sx + ex) / 2 + nx * 13;
+            ly = (sy + ey) / 2 + ny * 13;
+          }
+        }
+        const pathEl = svgEl('path', {
+          d,
+          class: 'st-net-edge-path',
           'marker-end': 'url(#st-arrowhead)',
-        }));
+        });
+        eg.appendChild(pathEl);
+        if (it.label) {
+          const lblEl = svgEl('text', {
+            x: lx.toFixed(1),
+            y: ly.toFixed(1),
+            class: 'st-edge-label',
+          }, it.label);
+          eg.appendChild(lblEl);
+        }
+        bgLayer.appendChild(eg);
+        netEdgeEls.set(it.id, { group: eg, path: pathEl });
       }
     }
   } else if (chapter.layout === 'grid') {
@@ -400,8 +587,8 @@ export function createStage(wrapEl, chapter) {
     for (let c = 0; c < gm.cols; c += 1) {
       const colTxt = gm.colLabels[c] ?? String(c + 1);
       bgLayer.appendChild(svgEl('text', {
-        x: gm.startX + c * (gm.size + gm.gap) + gm.size / 2,
-        y: gm.startY - 14,
+        x: gm.startX + c * (gm.cellW + gm.gap) + gm.cellW / 2,
+        y: gm.startY - (gm.rows >= 5 ? 8 : 12),
         class: 'st-sub-text',
       }, colTxt));
     }
@@ -409,7 +596,7 @@ export function createStage(wrapEl, chapter) {
       const rowTxt = gm.rowLabels[r] ?? String(r + 1);
       bgLayer.appendChild(svgEl('text', {
         x: gm.startX - 10,
-        y: gm.startY + r * (gm.size + gm.gap) + gm.size / 2 + 4,
+        y: gm.startY + r * (gm.cellH + gm.gap) + gm.cellH / 2 + 4,
         class: 'st-sub-text',
         style: 'text-anchor:end',
       }, rowTxt));
@@ -418,10 +605,10 @@ export function createStage(wrapEl, chapter) {
       for (let r = 0; r < gm.rows; r += 1) {
         for (let c = 0; c < gm.cols; c += 1) {
           bgLayer.appendChild(svgEl('rect', {
-            x: gm.startX + c * (gm.size + gm.gap),
-            y: gm.startY + r * (gm.size + gm.gap),
-            width: gm.size,
-            height: gm.size,
+            x: gm.startX + c * (gm.cellW + gm.gap),
+            y: gm.startY + r * (gm.cellH + gm.gap),
+            width: gm.cellW,
+            height: gm.cellH,
             rx: 8,
             fill: 'none',
             stroke: 'var(--s-line)',
@@ -458,7 +645,7 @@ export function createStage(wrapEl, chapter) {
   }
 
   for (const it of chapter.items) {
-    if (it.type === 'tube' || it.type === 'labels' || it.tourPath) continue;
+    if (it.type === 'tube' || it.type === 'labels' || it.tourPath || it.type === 'edge') continue;
     if (it.type === 'arrow') {
       const line = svgEl('line', {
         class: 'st-arrow-line',
@@ -478,29 +665,36 @@ export function createStage(wrapEl, chapter) {
       g.appendChild(svgEl('text', { x: 24, y: 15, class: 'st-code-text' }, it.text));
     } else if (it.type === 'room') {
       g.appendChild(svgEl('rect', { x: 0, y: 0, width: 290, height: 74, rx: 12, class: 'st-room-rect' }));
-      g.appendChild(svgEl('text', { x: 14, y: 22, class: 'st-room-title' }, it.label));
+      g.appendChild(svgEl('text', { x: 14, y: 20, class: 'st-room-title' }, it.label));
     } else if (it.type === 'node' && (chapter.layout === 'tree' || chapter.layout === 'net')) {
       const valStr = String(it.value ?? it.label ?? '');
-      const fs = chapter.layout === 'net' && valStr.length >= 4 ? 16 : 18;
+      const fs = chapter.layout === 'net' && valStr.length >= 4 ? 12 : (chapter.layout === 'net' && valStr.length === 3 ? 14 : 18);
       g.appendChild(svgEl('circle', { cx: 22, cy: 22, r: 22, class: 'st-card-rect' }));
+      if (it.accept) {
+        g.appendChild(svgEl('circle', { cx: 22, cy: 22, r: 17, fill: 'none', class: 'st-accept-ring' }));
+      }
       g.appendChild(svgEl('text', { x: 22, y: 22, 'font-size': fs, class: 'st-card-text' }, valStr));
       g.appendChild(svgEl('text', { x: 35, y: 9, class: 'st-done-mark' }, '✓'));
       if (chapter.layout === 'net' && it.sub !== undefined) {
-        g.appendChild(svgEl('text', { x: 22, y: 56, class: 'st-sub-text' }, it.sub));
+        g.appendChild(svgEl('text', { x: 22, y: 55, class: 'st-sub-text' }, it.sub));
       }
       const badgeG = svgEl('g', { opacity: 0, class: 'st-badge' });
-      badgeG.appendChild(svgEl('circle', { cx: 39, cy: 5, r: 10, class: 'st-badge-circle' }));
-      badgeG.appendChild(svgEl('text', { x: 39, y: 5, class: 'st-badge-text' }, ''));
+      badgeG.appendChild(svgEl('rect', { x: 26, y: -6, width: 26, height: 18, rx: 9, class: 'st-badge-circle' }));
+      badgeG.appendChild(svgEl('text', { x: 39, y: 3, class: 'st-badge-text' }, ''));
       g.appendChild(badgeG);
     } else {
       const rect = svgEl('rect', { x: 0, y: 0, width: 48, height: 64, rx: 10, class: 'st-card-rect' });
       const valText = svgEl('text', { x: 24, y: 32, 'font-size': 22, class: 'st-card-text' }, it.value ?? '');
       const doneMark = svgEl('text', { x: 38, y: 12, class: 'st-done-mark' }, '✓');
       g.append(rect, valText, doneMark);
-      if (it.type === 'box') {
-        const lbl = svgEl('text', { x: 8, y: -9, class: 'st-sub-text', style: 'text-anchor:start' }, it.label || it.id);
+      if (it.type === 'box' && it.label !== '' && it.noLabel !== true) {
+        const lbl = svgEl('text', { x: 4, y: -6, class: 'st-sub-text', style: 'text-anchor:start' }, it.label || it.id);
         g.appendChild(lbl);
       }
+      const badgeG = svgEl('g', { opacity: 0, class: 'st-badge' });
+      badgeG.appendChild(svgEl('rect', { x: 0, y: -9, width: 30, height: 16, rx: 8, class: 'st-badge-circle' }));
+      badgeG.appendChild(svgEl('text', { x: 15, y: -1, class: 'st-badge-text' }, ''));
+      g.appendChild(badgeG);
     }
     itemLayer.appendChild(g);
     itemEls.set(it.id, g);
@@ -545,9 +739,28 @@ export function createStage(wrapEl, chapter) {
       if (tourEl) tourEl.setAttribute('opacity', state.hidden.has(tourItem.id) ? '0' : '1');
     }
 
+    // Update net parents edges visibility (D4)
+    for (const pe of parentEdgeEls) {
+      const visible = !state.hidden.has(pe.from) && !state.hidden.has(pe.to);
+      pe.el.setAttribute('opacity', visible ? '1' : '0');
+    }
+
+    // Update explicit net edges (D1/D2)
+    for (const [edgeId, entry] of netEdgeEls.entries()) {
+      const edgeIt = chapter.items.find((x) => x.id === edgeId);
+      const endpointsHidden = edgeIt && (state.hidden.has(edgeIt.from) || state.hidden.has(edgeIt.to));
+      const isHidden = state.hidden.has(edgeId) || endpointsHidden;
+      const isFocus = focusIds.includes(edgeId);
+      const isDone = state.done.has(edgeId);
+      entry.group.setAttribute('opacity', isHidden ? '0' : '1');
+      entry.group.classList.toggle('is-focus', isFocus);
+      entry.group.classList.toggle('is-done', isDone);
+      entry.path.setAttribute('marker-end', isFocus ? 'url(#st-arrowhead-focus)' : 'url(#st-arrowhead)');
+    }
+
     // Update each item
     for (const it of chapter.items) {
-      if (it.type === 'tube' || it.type === 'labels' || it.tourPath || it.type === 'arrow') continue;
+      if (it.type === 'tube' || it.type === 'labels' || it.tourPath || it.type === 'arrow' || it.type === 'edge') continue;
       const g = itemEls.get(it.id);
       if (!g) continue;
       const r = rects.get(it.id);
@@ -562,7 +775,10 @@ export function createStage(wrapEl, chapter) {
           if (ptr) ptr.textContent = isCursor ? '▶' : '';
         } else if (it.type === 'room') {
           const rr = g.querySelector('.st-room-rect');
-          if (rr) rr.setAttribute('height', String(r.h));
+          if (rr) {
+            rr.setAttribute('width', String(r.w));
+            rr.setAttribute('height', String(r.h));
+          }
         } else if (it.type === 'node' && (chapter.layout === 'tree' || chapter.layout === 'net')) {
           const txt = g.querySelector('.st-card-text');
           if (txt) {
@@ -570,15 +786,24 @@ export function createStage(wrapEl, chapter) {
             const strVal = v !== undefined ? String(v) : String(it.value ?? it.label ?? '');
             txt.textContent = strVal;
             if (chapter.layout === 'net') {
-              txt.setAttribute('font-size', strVal.length >= 4 ? '16' : '18');
+              txt.setAttribute('font-size', strVal.length >= 4 ? '12' : (strVal.length === 3 ? '14' : '18'));
             }
           }
           const bVal = state.badges[it.id];
           const bg = g.querySelector('.st-badge');
           if (bg) {
             bg.setAttribute('opacity', bVal ? '1' : '0');
-            const bt = bg.querySelector('.st-badge-text');
-            if (bt && bVal) bt.textContent = String(bVal);
+            if (bVal) {
+              const sVal = String(bVal);
+              const bw = Math.max(22, sVal.length * 8 + 10);
+              const br = bg.querySelector('.st-badge-circle');
+              const bt = bg.querySelector('.st-badge-text');
+              if (br) {
+                br.setAttribute('x', String(39 - bw / 2));
+                br.setAttribute('width', String(bw));
+              }
+              if (bt) bt.textContent = sVal;
+            }
           }
         } else {
           const rect = g.querySelector('.st-card-rect');
@@ -595,13 +820,49 @@ export function createStage(wrapEl, chapter) {
             const v = state.values[it.id];
             const strVal = v !== undefined ? String(v) : String(it.value ?? '');
             let fs = r.fontSize || 20;
-            if (r.isBox && strVal.length > 6) fs = 16;
+            if (r.isBigCell) {
+              fs = 16;
+            } else if (r.isBox && strVal.length > 6) {
+              fs = Math.min(fs, 14);
+            } else if (!r.isBox && strVal.length >= 5) {
+              fs = Math.min(fs, 12);
+            } else if (!r.isBox && strVal.length >= 3) {
+              fs = Math.min(fs, 14);
+            }
             txt.setAttribute('font-size', String(fs));
-            txt.textContent = strVal;
+            if (r.isBigCell && strVal.length > 6) {
+              const mid = Math.ceil(strVal.length / 2);
+              const line1 = strVal.slice(0, mid);
+              const line2 = strVal.slice(mid);
+              txt.textContent = '';
+              txt.appendChild(svgEl('tspan', { x: r.w / 2, dy: '-0.55em' }, line1));
+              txt.appendChild(svgEl('tspan', { x: r.w / 2, dy: '1.2em' }, line2));
+            } else {
+              txt.textContent = strVal;
+            }
           }
           if (doneMark) {
             doneMark.setAttribute('x', String(r.w - 10));
             doneMark.setAttribute('y', '12');
+          }
+          const bVal = state.badges[it.id];
+          const bg = g.querySelector('.st-badge');
+          if (bg) {
+            bg.setAttribute('opacity', bVal ? '1' : '0');
+            if (bVal) {
+              const sVal = String(bVal);
+              const bw = Math.max(26, sVal.length * 10 + 10);
+              const br = bg.querySelector('.st-badge-circle');
+              const bt = bg.querySelector('.st-badge-text');
+              if (br) {
+                br.setAttribute('x', String(r.w - bw + 4));
+                br.setAttribute('width', String(bw));
+              }
+              if (bt) {
+                bt.setAttribute('x', String(r.w - bw / 2 + 4));
+                bt.textContent = sVal;
+              }
+            }
           }
         }
       }

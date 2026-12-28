@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>基本情報技術者試験 — 図解でわかる科目A解説書｜FE学習サイト（解説）</title>
+<title>読む（解説）｜基本情報技術者試験｜FE学習サイト</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,6 +202,12 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-si
 .keypoints h3{font-size:17px;color:var(--teal);margin-bottom:4px;font-family:"Noto Sans JP",sans-serif}
 .keypoints ul{margin:4px 0 8px;padding-left:1.3em}
 .keypoints li{margin:4px 0;line-height:1.8}
+.keypoints .ki{margin:0 0 6px;font-size:15px;line-height:1.75}
+.keypoints .ki b{display:inline-block;min-width:5.4em;color:var(--teal)}
+.keypoints h3{margin-top:10px}
+.steps{margin:6px 0 4px;padding-left:1.4em}
+.steps li{margin:3px 0}
+details.acc.later>summary{background:var(--bg);font-size:14.5px}
 details.acc{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
 details.acc>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12px 14px;min-height:48px;background:var(--blue-soft);border-radius:10px;list-style:none;font-size:15.5px}
 details.acc>summary::-webkit-details-marker{display:none}
@@ -217,93 +223,53 @@ details.acc[open]>summary::after{content:"\25B4"}
 </head>
 <body>
 <div class="site-topbar" id="siteTopbar">
-<div id="siteTopLeft"><strong>FE学習サイト</strong>｜図解解説</div>
-<div><a href="index.html">トップ</a>　<a href="quiz.html">クイズ</a>　<a href="anim/index.html">図解</a></div>
+<div id="siteTopLeft"><strong>FE学習サイト</strong>｜読む（解説）</div>
+<div><a href="index.html">トップ</a>　<a href="anim/index.html">動きで見る</a>　<a href="quiz.html">解く（クイズ）</a></div>
 </div>
 <nav class="top" id="topNav" aria-label="目次">
 <div class="nav-bar">
 <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="目次を開く">
 <span class="nav-toggle-label"><span class="bars" aria-hidden="true">☰</span>目次</span>
-<span class="nav-current" id="navCurrent">いま：<b>ロードマップ</b> — タップで開く</span>
+<span class="nav-current" id="navCurrent">いま：<b>1 基礎理論</b> — タップで開く</span>
 <span class="nav-chevron" aria-hidden="true">▾</span>
 </button>
 </div>
 <div class="in" id="navLinks" hidden>
-<a href="#roadmap" aria-current="true"> ロードマップ</a><a href="#top10">頻出テーマ10</a><a href="#ch1">1 基礎理論</a><a href="#ch2">2 システム</a><a href="#ch3">3 ネットワーク</a><a href="#ch4">4 データベース</a><a href="#ch5">5 セキュリティ</a><a href="#ch6">6 マネジメント・ストラテジ</a><a href="#lab">計算ラボ</a><a href="#subjectb">科目B入門</a><a href="#quiz">確認クイズ</a>
+<a href="#ch1" aria-current="true">1 基礎理論</a><a href="#ch2">2 システム</a><a href="#ch3">3 ネットワーク</a><a href="#ch4">4 データベース</a><a href="#ch5">5 セキュリティ</a><a href="#ch6">6 マネジメント・ストラテジ</a><a href="#lab">計算ラボ</a><a href="#subjectb">科目B入門</a><a href="#top10">頻出テーマ10</a><a href="#quiz">確認クイズ</a><a href="#roadmap">ロードマップ</a>
 </div>
 </nav>
-<div class="chapnav" aria-label="章ナビ"><a href="#roadmap">計画</a><a href="#ch1">1 基礎</a><a href="#ch2">2 システム</a><a href="#ch3">3 ネット</a><a href="#ch4">4 DB</a><a href="#ch5">5 セキュリティ</a><a href="#ch6">6 マネジ</a><a href="#top10">頻出10</a><a href="#lab">計算ラボ</a><a href="#subjectb">科目B</a><a href="#quiz">確認クイズ</a></div>
+<div class="chapnav" aria-label="章ナビ"><a href="#ch1">1 基礎</a><a href="#ch2">2 システム</a><a href="#ch3">3 ネット</a><a href="#ch4">4 DB</a><a href="#ch5">5 セキュリティ</a><a href="#ch6">6 マネジ</a><a href="#top10">頻出10</a><a href="#lab">計算ラボ</a><a href="#subjectb">科目B</a><a href="#quiz">確認クイズ</a><a href="#roadmap">計画</a></div>
 <div class="wrap">
 <header class="hero">
 <span class="kicker">IPA 基本情報技術者試験（FE）／ 科目A優先・科目B対応</span>
 <h1>図でつかむ、<span class="u">基本情報</span>の全体像</h1>
-<p class="lead">計算・ネットワーク・データベース・セキュリティ——科目Aの頻出分野を「図 → 要点 → 確認」の順で読み進める解説書です。2026年12月からスタートし、<strong>2027年春の合格</strong>を目標に、科目Aを固めてから科目Bへ比重を移す計画で進めます。</p>
+<p class="lead">基本情報技術者試験（ITの基礎知識を問う国家試験）のうち、科目A（知識を問う60問）によく出る分野を図から読める解説です。各章の最初に「何の話？」「なぜ学ぶ？」「覚えるのはこれだけ」を置きました。まずそこだけ読み、細かい表は過去問で迷ったときに開いてください。目標は<strong>2027年春の合格</strong>です。</p>
 <div class="facts">
   <div class="fact"><b>科目A</b><span>60問・90分・四肢択一<br>テクノロジ／マネジメント／ストラテジ</span></div>
-  <div class="fact"><b>科目B</b><span>20問・100分<br>アルゴリズムとプログラミング＋情報セキュリティ</span></div>
-  <div class="fact hot"><b>600点</b><span>合格基準（各科目1,000点満点中）<br>IRT方式で採点</span></div>
-  <div class="fact"><b>CBT</b><span>通年実施・全国のテストセンター<br>受験日は自分で選べる</span></div>
+  <div class="fact"><b>科目B</b><span>20問・100分<br>プログラムの読み取り＋情報セキュリティ</span></div>
+  <div class="fact hot"><b>600点</b><span>合格ライン（各科目1,000点満点）<br>AとBの両方で必要</span></div>
+  <div class="fact"><b>CBT</b><span>会場のパソコンで解く方式<br>通年実施・受験日は自分で選べる</span></div>
 </div>
-<div class="note"> <strong>進め方のコツ：</strong>科目Aは「過去問を解く → 間違えた分野をこの解説書で図から理解する」の往復が最短ルート。科目Aの得点が安定してから科目B（擬似言語トレース）に本腰を入れます。下のロードマップがその配分です。</div>
+<div class="note"> <strong>進め方のコツ：</strong>科目Aは「過去問を解く → 間違えた分野をこの解説で図から読む」の往復がいちばんの近道です。科目Aが安定したら、科目B（試験用の簡単なプログラムを1行ずつ追う問題）に時間を移します。学習の配分はページ末尾のロードマップにまとめています。</div>
 </header>
-
-<div class="card" style="border-left:6px solid var(--teal)">
-<h3> 使用教材</h3>
-<p style="margin-bottom:4px"><strong>『令和08年 イメージ＆クレバー方式でよくわかる かやのき先生の基本情報技術者教室』</strong><br>
-栢木 厚 著 ／ 技術評論社 ／ 2025年11月27日発売 ／ シラバス 9.1［科目A・B］対応</p>
-<details class="acc"><summary>くわしく読む</summary><p style="font-size:14.5px;color:var(--muted);margin-bottom:0">この解説書の章立てと学習順序は、この参考書の学習の流れ（テクノロジ系の基礎から応用へ進み、マネジメント・ストラテジ、最後に科目Bへつなげる構成）に寄せています。解説文と図解は本書の複製ではなく、IPA公式シラバスに基づいて独自に作成したものです。本と行き来するときは、章番号ではなく「分野名」で対応させてください。</p></details>
-</div>
-
-<!-- ROADMAP -->
-<section id="roadmap">
-<div class="sec-head"><span class="no">PLAN</span><h2>逆算ロードマップ｜2026年12月 → 2027年春</h2></div>
-<p>春（4月頃）の受験をゴールに置いた5か月計画です。バーは学習時間の配分（<span style="color:var(--navy2);font-weight:700">■ 科目A</span> ／ <span style="color:var(--accent);font-weight:700">■ 科目B</span>）を表します。</p>
-<div class="card">
-<h3> 土台はノートブックの「学習チャート」— 全42ユニット・7ブロック</h3>
-<p class="onesum">全42ユニット・7ブロックの学習計画と、週次ルーティンの取り込み方です。</p>
-<details class="acc"><summary>くわしく読む（ブロック構成・週次ルーティン）</summary>
-<p style="font-size:14.5px">NotebookLMノートブック内の <strong>学習チャート.md</strong> は全42ユニットを7ブロックに分けた計画です。下の月別ロードマップは、このブロック構成と週次ルーティンだけを取り込み、<strong>科目Aを主軸＋科目Bは毎日15分の並行継続</strong>に読み替えたものです（チャート原文の目標・マイルストーンは2026年11月受験前提で日付が古いため、そのままは使っていません）。</p>
-<table>
-<tr><th style="width:26%">ブロック</th><th>内容と目安時間</th></tr>
-<tr><td>0：準備（1ユニット）</td><td>試験の全体像・シラバスの読み方</td></tr>
-<tr><td>1：擬似言語とアルゴリズム B1〜B9（約25時間）</td><td>記法・分岐・繰り返し・配列・関数・探索整列・データ構造・再帰・科目Bセキュリティ</td></tr>
-<tr><td>2：基礎理論 A01〜A04（約12時間）</td><td>基数変換、論理演算・シフト・補数、情報量・誤差、オートマトンなど → 第1章</td></tr>
-<tr><td>3：コンピュータシステム A05〜A11（約21時間）</td><td>プロセッサ、メモリ・キャッシュ、入出力・RAID、システム構成、稼働率、OSなど → 第2章</td></tr>
-<tr><td>4：技術要素 A12〜A22（約32時間）</td><td>DB（SQL・正規化）、ネットワーク（IP計算）、セキュリティ。出題数が多く費用対効果が最も高い最大の山場 → 第3〜5章</td></tr>
-<tr><td>5：開発技術 A23〜A25（約9時間）</td><td>要件定義・設計（UML）、テスト、開発プロセス（アジャイル・DevOps）</td></tr>
-<tr><td>6：マネジメント・ストラテジ A26〜A32（約21時間）</td><td>プロジェクト管理（アローダイアグラム）、サービスマネジメント、経営・法務・会計（損益分岐点）。暗記中心で短期に伸びる → 第6章</td></tr>
-</table>
-<div class="keybox"> <b>1ユニットのサイクルと週次ルーティン（チャートより）：</b>1ユニット＝解説約2時間＋演習30分〜1時間、当日中に過去問演習20〜30問。平日は1日1〜1.5時間（2日で1ユニット）、<b>科目Bは毎日最低15分</b>、土曜は過去問50問、日曜は間違えた問題を弱点用ノートに記録し「知識不足／読み違い／計算ミス／用語混同」に分類します。</div>
-<div class="warn"> <b>遅れたときのリカバリー基準：</b>1ユニットに5時間を超えたら重点を半分に分割する。トレースが合わない場合は繰り返し（B3）・配列（B4）に戻る。全体が2週間以上遅れたらブロック6を前倒しする。重要度低めの重いユニット（A04、A11、A12）は後回し可。</div>
-</details>
-</div>
-<div class="road">
-  <div class="phase"><span class="when">2026年 12月 — 土台づくり</span><h3>テクノロジ系の基礎を一巡する</h3>
-    <div class="meter"><i class="pa" style="width:95%"></i><i class="pb" style="width:5%"></i></div><span class="legend">科目A 95% ／ 科目B 5%</span>
-    <ul><li>この解説書の第1〜2章（基礎理論・コンピュータシステム）を図で理解する</li><li>2進数・論理演算・確率の計算は「計算ラボ」で手が覚えるまで反復</li><li>過去問道場などで科目Aの過去問を分野別に解き始め、苦手分野を洗い出す</li><li>科目Bは主軸にせず、学習チャートのルーティン通り<strong>毎日15分</strong>だけ擬似言語に触れて並行継続する</li></ul></div>
-  <div class="phase"><span class="when">2027年 1月 — 頻出3分野を制す</span><h3>ネットワーク／DB／セキュリティを深掘り</h3>
-    <div class="meter"><i class="pa" style="width:90%"></i><i class="pb" style="width:10%"></i></div><span class="legend">科目A 90% ／ 科目B 10%</span>
-    <ul><li>第3〜5章を精読。サブネット計算・SQL・暗号方式は得点源なので重点的に</li><li>科目Aの過去問を通しで解き、正答率60%台を安定させる</li><li>科目Bは擬似言語の文法とトレースの型だけ先に触れておく（第「科目B入門」）</li></ul></div>
-  <div class="phase"><span class="when">2027年 2月 — 弱点補強とマネジメント系</span><h3>暗記分野で取りこぼしをなくす</h3>
-    <div class="meter"><i class="pa" style="width:75%"></i><i class="pb" style="width:25%"></i></div><span class="legend">科目A 75% ／ 科目B 25%</span>
-    <ul><li>第6章（プロジェクトマネジメント・経営戦略・法務）は用語の意味を表で整理</li><li>間違いノートを作り、同じミスを繰り返さない仕組みに</li><li>科目B：配列・リスト・再帰のトレース練習を週2〜3本</li></ul></div>
-  <div class="phase"><span class="when">2027年 3月 — 科目B集中と模試</span><h3>本番形式で時間を測る</h3>
-    <div class="meter"><i class="pa" style="width:50%"></i><i class="pb" style="width:50%"></i></div><span class="legend">科目A 50% ／ 科目B 50%</span>
-    <ul><li>科目Bの過去問・公開問題を100分の本番時間で解く（トレースは紙に変数表を書く）</li><li>科目A・Bを通した模試で両科目600点超えを2回連続で確認</li><li>CBTの受験申込と会場・日程を確定させる</li></ul></div>
-  <div class="phase"><span class="when">2027年 4月（春） — 仕上げと本番</span><h3>新しいことはせず、精度を上げる</h3>
-    <div class="meter"><i class="pa" style="width:45%"></i><i class="pb" style="width:55%"></i></div><span class="legend">総復習 ／ 本番</span>
-    <ul><li>間違いノートと要点表だけを回す。計算問題は毎日数問だけ手を動かす</li><li>前日は早めに切り上げ、当日は本人確認書類を忘れずに</li><li> 目標：科目A・科目Bともに600点以上で合格</li></ul></div>
-</div>
-</section>
 
 <!-- CH1 -->
 <section id="ch1">
 <div class="sec-head"><span class="no">CH.1</span><h2>基礎理論 — 2進数・論理・確率</h2></div>
-<div class="keypoints"><h3> この章の要点</h3><ul><li>2進数の変換は「桁の重み（1, 2, 4, 8…）の足し算」。負の数は2の補数で表す</li><li>論理演算は AND／OR／XOR／NOT。左シフト1回＝2倍、右シフト1回＝1/2</li><li>スタックはLIFO、キューはFIFO。2分探索は整列済みが前提で O(log n)</li></ul></div>
+<div class="keypoints">
+<p class="ki"><b>何の話？</b>コンピュータは「0と1」しか扱えません。その0と1で数を表すしくみ（2進数）と、データを並べる順番の決まりの話です。</p>
+<p class="ki"><b>なぜ学ぶ？</b>IPアドレスの計算（第3章）や論理回路（第2章）など、ほかの章の計算はこの2進数が土台です。ここで手が動けば、後の章が楽になります。</p>
+<h3>覚えるのはこれだけ</h3>
+<ul>
+<li>2進数→10進数は、1が立っている桁の「重み」（右から 1, 2, 4, 8…）を足すだけ</li>
+<li>AND＝両方1なら1、OR＝どちらかが1なら1、XOR＝2つが違えば1</li>
+<li>スタック＝最後に入れたものが先に出る（積んだ本）。キュー＝先に入れたものが先に出る（レジの行列）</li>
+</ul>
+</div>
 <div class="card">
 <span id="fe-a-0101" class="unit-anchor" data-cover="full"></span><span id="fe-a-0102" class="unit-anchor" data-cover="full"></span><span id="fe-a-0103" class="unit-anchor" data-cover="full"></span><span id="fe-a-0104" class="unit-anchor" data-cover="full"></span><span id="fe-a-2004" class="unit-anchor" data-cover="full"></span><span id="fe-a-2007" class="unit-anchor" data-cover="full"></span>
 <h3>コンピュータは「0と1」だけで計算する</h3>
-<p class="onesum">2進数の変換は「桁の重み」の足し算。負の数は2の補数で表します。</p>
+<p class="onesum">2進数の各桁には「重み」があり、右から1, 2, 4, 8…と倍になります。1が立っている桁の重みを足せば、ふだんの10進数に戻せます。</p>
 <figure class="fig" data-spot="r-radix">
 <svg viewBox="0 0 640 150" role="img" aria-label="2進数1011の重みの図">
 <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2進数 1011 を10進数に直す</text>
@@ -322,30 +288,31 @@ details.acc[open]>summary::after{content:"\25B4"}
 </figure>
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 <p><span class="tag a">最頻出</span><span class="tag">計算</span></p>
-<p>10進数の各桁が「10の累乗」であるように、2進数の各桁は「2の累乗」の重みを持ちます。変換は<strong>重みの足し算</strong>として図で覚えるのが確実です。</p>
+<p>10進数の各桁が1, 10, 100…の重みを持つように、2進数の各桁は1, 2, 4, 8…の重みを持ちます。変換は<strong>重みの足し算</strong>として図で覚えるのが確実です。</p>
+<p>まず読むのは「単位」「負の数」「論理演算」の3行です。ほかの行は、過去問で出会ってから戻ってくれば十分です。</p>
 
 <table>
 <tr><th style="width:32%">覚えること</th><th>中身</th></tr>
-<tr><td>単位</td><td>1バイト = 8ビット。KB・MB・GB は試験では原則 10³ ではなく文脈で判断（容量計算では 2¹⁰=1024 を使う問題が多い）</td></tr>
-<tr data-spot="r-twos-range"><td>負の数</td><td>2の補数で表す。8ビットで −1 は <code>11111111</code>。ビットを反転して1を足すと絶対値に戻る。nビットで表せる範囲は −2^(n−1)〜2^(n−1)−1（8ビットなら −128〜127）</td></tr>
-<tr data-spot="r-float"><td>小数</td><td>浮動小数点数（IEEE 754）は「符号・指数部・仮数部」。指数部が表せる大きさ（範囲）を、仮数部が有効桁数（精度）を決める。桁落ち・情報落ちなどの誤差が頻出</td></tr>
+<tr><td>単位</td><td>ビット＝0か1の1つ分。1バイト＝8ビット。K（キロ）を1,000とするか1,024とするかは、問題文に書かれた条件に従う</td></tr>
+<tr data-spot="r-twos-range"><td>負の数</td><td>2の補数（マイナスの数を表す決まり）を使う。0と1をすべて反転して1を足すと、プラスとマイナスが入れ替わる。8ビットで −1 は <code>11111111</code>。8ビットで表せるのは −128〜127（nビットなら −2^(n−1)〜2^(n−1)−1）</td></tr>
+<tr data-spot="r-float"><td>小数</td><td>浮動小数点数＝小数を「符号・指数部・仮数部」の3つに分けて表す形（規格名はIEEE 754）。指数部＝どれだけ大きい・小さい数まで表せるか（範囲）。仮数部＝何桁まで正確か（精度）。計算で桁が消える誤差（桁落ち・情報落ち）が頻出</td></tr>
 <tr data-spot="r-logic r-logic-basic"><td>論理演算</td><td>AND（両方1で1）／OR（どちらか1で1）／XOR（異なれば1）／NOT（反転）。ベン図で考えると速い</td></tr>
-<tr data-spot="r-demorgan"><td>ド・モルガンの法則</td><td>NOT(A OR B)＝NOT A AND NOT B、NOT(A AND B)＝NOT A OR NOT B。否定を配るとANDとORが入れ替わる</td></tr>
+<tr data-spot="r-demorgan"><td>ド・モルガンの法則</td><td>NOT（〜でない）を（ ）の中に配ると、ANDとORが入れ替わる。NOT(A OR B)＝NOT A AND NOT B、NOT(A AND B)＝NOT A OR NOT B</td></tr>
 <tr data-spot="r-set-logic r-set-prob"><td>集合</td><td>和集合A∪B＝どちらかに入る要素、積集合A∩B＝両方に入る要素。要素数は |A∪B|＝|A|＋|B|−|A∩B|。どちらにも入らない数＝全体−|A∪B|</td></tr>
 <tr><td>シフト演算</td><td>左シフト1回＝2倍、右シフト1回＝1/2（算術シフトは符号を保持）</td></tr>
 <tr data-spot="r-info-amount"><td>情報量・符号化</td><td>n種類の記号を固定長の2進符号で区別するには、2^k ≧ n となる最小のkビットが1記号あたりに要る（16種類なら4ビット）。データ量＝記号数×ビット数。</td></tr>
 <tr data-spot="r-parity"><td>誤り検出（パリティ）</td><td>偶数パリティ＝パリティビットを含めた1の個数が偶数になるように付ける。受信時に1の個数が奇数なら誤りと分かる。2ビット同時の誤りは検出できず、誤り位置も分からない。</td></tr>
-<tr data-spot="r-lang-processor"><td>言語処理系</td><td>コンパイラ＝ソース全体を目的プログラムに翻訳してから実行（字句解析→構文解析→意味解析→最適化→コード生成）。インタプリタ＝1文ずつ解釈しながら実行。リンカ＝目的モジュールを結合。ローダ＝主記憶に読み込む。</td></tr>
+<tr data-spot="r-lang-processor"><td>言語処理系</td><td>人が書いたプログラムを、機械が実行できる形に直す道具。コンパイラ＝全部まとめて翻訳してから実行（字句解析→構文解析→意味解析→最適化→コード生成の順）。インタプリタ＝1文ずつ翻訳しながら実行。リンカ＝翻訳した部品をつなぐ。ローダ＝実行のためにメモリへ読み込む。</td></tr>
 </table>
-<div class="keybox" data-spot="r-prob r-stats"> <b>確率・統計の要点：</b>期待値は「値×確率」の合計。標準偏差はばらつきの指標。順列 nPr と組合せ nCr の使い分け（並べる＝順列、選ぶだけ＝組合せ）が計算問題の入口です。</div>
-<div class="keybox" data-spot="r-automaton"><b>状態遷移と有限オートマトン：</b>有限オートマトン＝入力を1文字読むたびに状態遷移表に従って状態を移し、読み終えた時点の状態が受理状態なら受理する。</div>
-<div class="keybox" data-spot="r-regex"><b>正規表現：</b>正規表現：[A-Z]＝英大文字1文字、[0-9]＝数字1文字、+＝直前の1回以上の繰返し、*＝0回以上の繰返し。</div>
+<div class="keybox" data-spot="r-prob r-stats"> <b>確率・統計：</b>期待値＝「値×その確率」の合計（平均するといくらになるか）。標準偏差＝データのばらつきの大きさ。並べ方を数えるなら順列 nPr、選ぶだけなら組合せ nCr を使います。</div>
+<div class="keybox" data-spot="r-automaton"><b>有限オートマトン（入力に応じて状態が切り替わる機械のモデル）：</b>1文字読むたびに、状態遷移表（どの状態で何を読んだらどこへ移るかの表）に従って状態を移します。読み終えたときに「受理状態」にいれば受理です。</div>
+<div class="keybox" data-spot="r-regex"><b>正規表現（文字の並びのパターンを書く記法）：</b>[A-Z]＝英大文字1文字、[0-9]＝数字1文字、+＝直前を1回以上くり返す、*＝直前を0回以上くり返す。</div>
 </details>
 </div>
 <div class="card">
 <span id="fe-a-0201" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0202" class="unit-anchor" data-cover="full"></span>
 <h3>データ構造：並び方の「型」を図で区別する</h3>
-<p class="onesum">スタックは後入れ先出し、キューは先入れ先出し。探索の速さの違いも押さえます。</p>
+<p class="onesum">データを入れて取り出す「順番の決まり」をデータ構造と呼びます。まずはスタックとキューの2つを区別できれば十分です。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 170" role="img" aria-label="スタックとキューの図">
 <text x="150" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">スタック（LIFO）</text>
@@ -361,20 +328,23 @@ details.acc[open]>summary::after{content:"\25B4"}
 <text x="480" y="112" text-anchor="middle" font-size="12.5" fill="currentColor">enqueueは後ろ、dequeueは前から（先入れ先出し）</text>
 <text x="480" y="140" text-anchor="middle" font-size="12.5" fill="currentColor">例：印刷待ち行列、タスクの待ち行列</text>
 </svg>
-<figcaption>スタックは「本の積み重ね」、キューは「レジの行列」。リスト（連結リスト）はポインタで次を指し、挿入・削除が速い代わりにランダムアクセスが遅い。木構造・ハッシュ表も合わせて押さえます。</figcaption>
+<figcaption>スタックは「本の積み重ね」、キューは「レジの行列」。push＝積む、pop＝上から取る、enqueue＝列に並ぶ、dequeue＝列の先頭が出る。連結リスト（各データが「次はここ」と次の場所を指す並び）は、途中への追加・削除は速いが、n番目を直接読むのは遅い。</figcaption>
 </figure>
-<div class="keybox" data-spot="r-rpn" data-anim="ds-basics"><b>逆ポーランド記法：</b>演算子を被演算子の後ろに書く（(2＋6)×3 → <code>2 6 + 3 ×</code>）。左から読み、数はスタックにpushし、演算子が来たら2つpopして計算し、結果をpushする。</div>
+<div class="keybox" data-spot="r-rpn" data-anim="ds-basics"><b>逆ポーランド記法（かっこを使わずに計算の順番を書く方法）：</b>＋や×を、数の後ろに書きます。(2＋6)×3 は <code>2 6 + 3 ×</code>。計算はスタックで行います。
+<ol class="steps"><li>左から読み、数ならスタックに積む</li><li>＋や×が来たら、上から2つ取り出して計算する</li><li>結果をスタックに積み直す</li></ol></div>
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 
+<p>O(n) や O(log n) は「データの数 n が増えたとき、手間がどれだけ増えるか」の目安です。O(n) は n に比例して増え、O(log n) は n が2倍になっても手間が1回増えるだけ。<strong>2分探索は、データが小さい順などに並んでいることが前提</strong>です。</p>
 <div class="spot-block" data-spot="r-complexity" data-anim="bubble-sort">
 <table>
 <tr><th style="width:32%">探索の計算量</th><th>ポイント</th></tr>
 <tr data-spot="r-linear-search" data-anim="search-sort"><td>線形探索 O(n)</td><td>先頭から順に探す。平均 (n+1)/2 回（約 n/2）、最悪 n 回の比較</td></tr>
 <tr><td>2分探索 O(log n)</td><td><strong>整列済み</strong>が前提。真ん中と比較して半分に絞る。n=1024 なら最大10回程度</td></tr>
-<tr><td>ハッシュ探索 O(1)</td><td>ハッシュ関数で格納位置を決める。衝突（シノニム）の対処が論点</td></tr>
+<tr><td>ハッシュ探索 O(1)</td><td>ハッシュ関数（データから置き場所の番号を計算する式）で格納位置を決める。別のデータが同じ位置になる「衝突（シノニム）」の対処が論点</td></tr>
 <tr><td>整列</td><td>バブル／選択／挿入は O(n²)、クイック／マージ／ヒープは O(n log n)</td></tr>
 </table>
 </div>
+<div class="keybox" data-spot="r-hash-bst"><b>ハッシュ表と2分探索木：</b>ハッシュ表＝キーから計算したハッシュ値の位置に格納する。異なるキーが同じハッシュ値になることを衝突という。2分探索木＝左の子の側に小さいキー、右の子の側に大きいキーを置く。挿入は根から比較してたどる。</div>
 </details>
 </div>
 </section>
@@ -382,11 +352,20 @@ details.acc[open]>summary::after{content:"\25B4"}
 <!-- CH2 -->
 <section id="ch2">
 <div class="sec-head"><span class="no">CH.2</span><h2>コンピュータシステム — CPU・メモリ・稼働率</h2></div>
-<div class="keypoints"><h3> この章の要点</h3><ul><li>メモリはCPUに近いほど高速・小容量（レジスタ→キャッシュ→主記憶→補助記憶）</li><li>稼働率 ＝ MTBF ÷（MTBF＋MTTR）。直列は掛け算、並列は 1−(1−R)²</li><li>RAID0は高速化のみ、RAID1はミラーリング、RAID5はパリティで1台の故障に耐える</li></ul></div>
+<div class="keypoints">
+<p class="ki"><b>何の話？</b>コンピュータの部品（CPU＝計算係、メモリ＝データの置き場）と、システムがどれだけ止まらずに動けるか（稼働率）の話です。</p>
+<p class="ki"><b>なぜ学ぶ？</b>頻出テーマ10のうち4つ（稼働率・キャッシュ・CPU性能・仮想記憶）がこの章です。公式を覚えれば点になる計算問題が多い章です。</p>
+<h3>覚えるのはこれだけ</h3>
+<ul>
+<li>CPUに近い置き場ほど速いが、小さくて高い（レジスタ→キャッシュ→主記憶→SSD/HDD）</li>
+<li>稼働率（動いている時間の割合）＝MTBF÷(MTBF＋MTTR)。MTBF＝壊れるまでの平均時間、MTTR＝直すのにかかる平均時間</li>
+<li>直列（全部動かないとダメ）は掛け算。並列（1台動けばOK）は「1 −（全部が壊れている確率）」</li>
+</ul>
+</div>
 <div class="card">
 <span id="fe-a-0301" class="unit-anchor" data-cover="full"></span><span id="fe-a-0302" class="unit-anchor" data-cover="full"></span><span id="fe-a-0303" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0402" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2001" class="unit-anchor" data-cover="full"></span><span id="fe-a-2003" class="unit-anchor" data-cover="full"></span><span id="fe-a-2008" class="unit-anchor" data-cover="full"></span>
 <h3>メモリ階層：速いものは小さく、高くつく</h3>
-<p class="onesum">CPUに近いほど速くて小さい。要点表でCPU性能・RAIDまで確認します。</p>
+<p class="onesum">CPU（計算する部品）は、近くに置いたデータほど速く読めます。ただし近い置き場ほど小さく高価です。この階段のような並びを「メモリ階層」と呼びます。</p>
 <figure class="fig" data-spot="r-cache-eat r-mem-hierarchy">
 <svg viewBox="0 0 640 240" role="img" aria-label="メモリ階層のピラミッド図">
 <polygon points="320,18 392,74 248,74" fill="#c2410c"/><text x="320" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">レジスタ</text>
@@ -396,34 +375,39 @@ details.acc[open]>summary::after{content:"\25B4"}
 <text x="520" y="50" font-size="12.5" fill="currentColor">↑ 高速・小容量・高価格</text>
 <text x="520" y="222" font-size="12.5" fill="currentColor">↓ 低速・大容量・低価格</text>
 </svg>
-<figcaption>CPUに近いほど高速。キャッシュのヒット率が高いほど実効アクセス時間は短くなります：実効時間 ＝ ヒット率×キャッシュ時間 ＋ (1−ヒット率)×主記憶時間。</figcaption>
+<figcaption>キャッシュ＝CPUのすぐそばに置く、小さく速い置き場。欲しいデータがキャッシュにあった割合を<strong>ヒット率</strong>と呼び、高いほど平均の読み出し時間（実効アクセス時間）は短くなります。<br>実効アクセス時間 ＝ ヒット率×キャッシュの時間 ＋（1−ヒット率）×主記憶の時間</figcaption>
 </figure>
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 
 <table>
 <tr><th style="width:32%">用語</th><th>中身</th></tr>
-<tr data-spot="r-cpu-perf"><td>CPUの性能</td><td>MIPS（1秒間の命令実行数・百万単位）／クロック周波数。実行時間 ＝ 命令数 × CPI ÷ クロック周波数</td></tr>
+<tr data-spot="r-cpu-perf"><td>CPUの性能</td><td>MIPS＝1秒間に何百万個の命令を実行できるか。CPI＝1命令に何クロック（CPUが刻む拍の数）かかるか。実行時間 ＝ 命令数 × CPI ÷ クロック周波数</td></tr>
 <tr data-spot="r-cpu-arch"><td>レジスタ</td><td>CPU内部の最速・最小の記憶。演算中のデータ・アドレス・命令を一時的に置く（プログラムカウンタ＝次の命令のアドレス）</td></tr>
-<tr data-spot="r-pipeline"><td>パイプライン</td><td>命令を「取出し→解読→実行…」に分け、流し込むことで並行処理。分岐で乱れる（分岐ハザード）</td></tr>
-<tr data-spot="r-mem-type"><td>DRAM / SRAM</td><td>DRAMは主記憶用・リフレッシュ必要・安い。SRAMはキャッシュ用・リフレッシュ不要・速い・高い</td></tr>
+<tr data-spot="r-pipeline"><td>パイプライン</td><td>命令の処理を「取出し→解読→実行…」の段に分け、流れ作業のように少しずつずらして重ねる方法。分岐命令で流れが乱れる（分岐ハザード）</td></tr>
+<tr data-spot="r-mem-type"><td>DRAM / SRAM</td><td>DRAM＝主記憶用。安いが、中身が消えないよう定期的に書き直す（リフレッシュ）必要がある。SRAM＝キャッシュ用。リフレッシュ不要で速いが高い</td></tr>
 <tr data-spot="r-cache-write"><td>キャッシュの書込み方式</td><td>ライトスルー＝毎回キャッシュと主記憶の両方を更新する。ライトバック＝キャッシュだけ更新し、追い出すときに主記憶へ書き戻す（速いが制御は複雑）</td></tr>
 <tr data-spot="r-virtual-mem"><td>仮想記憶</td><td>実メモリより大きなプログラムを動かす仕組み。ページング＝固定長のページに分け、必要なページだけ実メモリに置く。スラッシング＝ページの入替えが続き、処理効率が極端に落ちる状態</td></tr>
 <tr data-spot="r-interrupt"><td>割込み</td><td>処理を一時中断して優先処理へ。I/O完了・タイマ・例外（0除算など）が原因になる</td></tr>
-<tr data-spot="r-raid-exact"><td>RAID</td><td>RAID0=高速化（冗長性なし）／RAID1=ミラーリング／RAID5=パリティ分散（1台故障まで耐える）</td></tr>
+<tr data-spot="r-raid-exact"><td>RAID</td><td>複数のディスクを1台のように使う技術。RAID0＝分けて書くので速いが、1台壊れると全部失う／RAID1＝同じ内容を2台に書く（ミラーリング）／RAID5＝復元用のデータ（パリティ）を分散して書き、1台の故障まで耐える</td></tr>
 <tr data-spot="r-raid"><td>ディスクのアクセス時間</td><td>平均アクセス時間＝平均シーク時間＋平均回転待ち時間（1回転の半分）＋データ転送時間</td></tr>
-<tr data-spot="r-file-path"><td>ファイル管理（パス）</td><td>絶対パス＝ルート / から書く。相対パス＝カレントディレクトリから書き、.. は1つ上の親ディレクトリ、. は自分自身を表す。</td></tr>
-<tr data-spot="r-oss-license"><td>OSSとライセンス</td><td>OSS＝ソースコードが公開され、再配布や改変が認められたソフトウェア。著作権は放棄されていない。商用利用も認められる。コピーレフト型（GPLなど）は、改変物を配布するときも同じ条件でソースコードを提供するよう求める。</td></tr>
+</table>
+<details class="acc later"><summary>あとで読む（パス・OSS・画像・論理回路など6項目）</summary>
+<table>
+<tr><th style="width:32%">用語</th><th>中身</th></tr>
+<tr data-spot="r-file-path"><td>ファイル管理（パス）</td><td>パス＝ファイルの場所を示す道順。絶対パス＝いちばん上（ルート /）から書く。相対パス＝いま居る場所（カレントディレクトリ）から書く。.. は1つ上、. は今の場所。</td></tr>
+<tr data-spot="r-oss-license"><td>OSSとライセンス</td><td>OSS（オープンソースソフトウェア）＝ソースコードが公開され、再配布や改変が認められたソフトウェア。著作権は放棄されておらず、商用利用もできる。コピーレフト型（GPLなど）は、改変したものを配るときも同じ条件でソースコードを公開するよう求める。</td></tr>
 <tr data-spot="r-image-size"><td>マルチメディア（画像）</td><td>非圧縮画像のデータ量＝横の画素数×縦の画素数×1画素のビット数÷8（バイト）。24ビットフルカラーは1画素3バイト。</td></tr>
 <tr data-spot="r-accessibility"><td>UI設計（アクセシビリティ）</td><td>アクセシビリティ＝障害や環境によらず使えること。画像に代替テキストを付ける、色だけで情報を伝えない、自動で動く表示は止められるようにする、文字サイズを変えられるようにする。</td></tr>
 </table>
-<div class="keybox" data-spot="r-logic-circuit"><b>論理回路と論理式：</b>NAND＝ANDの否定。両入力に同じAを入れると NOT A になる。論理式は括弧の中（AND）から順に値を入れて求める。</div>
-<div class="keybox" data-spot="r-embedded"><b>組込みシステムの監視機構：</b>ウォッチドッグタイマ＝プログラムが一定時間内にタイマをクリアしないと異常とみなし、リセットなどを行う仕組み。</div>
+<div class="keybox" data-spot="r-logic-circuit"><b>論理回路と論理式：</b>NAND＝ANDの結果を反転したもの。両方の入力に同じAを入れると NOT A になる。論理式は、かっこの中から順に値を入れて求める。</div>
+<div class="keybox" data-spot="r-embedded"><b>組込みシステム（家電や車の中のコンピュータ）の監視：</b>ウォッチドッグタイマ＝プログラムが決まった時間内にタイマをリセットしなければ「止まった」とみなし、再起動などを行う仕組み。</div>
+</details>
 </details>
 </div>
 <div class="card">
 <span id="fe-a-0401" class="unit-anchor" data-cover="full"></span><span id="fe-a-2002" class="unit-anchor" data-cover="partial"></span>
 <h3>稼働率の計算 — 直列は掛け算、並列は「両方壊れる確率」</h3>
-<p class="onesum">直列は掛け算、並列は「両方壊れる確率」から考える。公式セットもここです。</p>
+<p class="onesum">稼働率は「全体の時間のうち、動いていた割合」です。0.9なら、9割の時間は使えるという意味。装置のつなぎ方で計算が変わります。</p>
 <figure class="fig" data-spot="r-availability">
 <svg viewBox="0 0 640 150" role="img" aria-label="直列と並列の稼働率の図">
 <text x="160" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">直列：両方が必要</text>
@@ -440,19 +424,35 @@ details.acc[open]>summary::after{content:"\25B4"}
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 <p><span class="tag a">計算・頻出</span></p>
 
-<div class="keybox" data-spot="r-mtbf-mttr"> <b>公式セット：</b>稼働率 ＝ MTBF ÷ (MTBF ＋ MTTR)。MTBF=平均故障間隔（長いほど信頼性◎）、MTTR=平均修復時間（短いほど保守性◎）。応答時間・スループット・ターンアラウンドタイムの区別も頻出です。</div>
-<div class="keybox" data-spot="r-queue-model"><b>待ち行列（M/M/1）：</b>利用率ρ＝平均到着数×平均サービス時間。平均待ち時間＝ρ÷(1−ρ)×平均サービス時間。ρが1に近づくと分母が0に近づき、待ち時間は急に伸びる（ρ=0.5なら1倍、0.9なら9倍）。</div>
+<div class="keybox" data-spot="r-mtbf-mttr"> <b>公式セット：</b>
+<ul class="steps">
+<li>稼働率 ＝ MTBF ÷（MTBF ＋ MTTR）</li>
+<li>MTBF（平均故障間隔）＝直ってから次に壊れるまでの平均時間。長いほど壊れにくい</li>
+<li>MTTR（平均修復時間）＝壊れてから直るまでの平均時間。短いほど直しやすい</li>
+</ul>
+次の3つの区別も頻出です。応答時間＝頼んでから返事が始まるまで。スループット＝一定時間にこなせる仕事の量。ターンアラウンドタイム＝頼んでから結果が全部そろうまで。</div>
+<div class="keybox" data-spot="r-queue-model"><b>待ち行列（M/M/1＝窓口1つに客が並ぶモデル）：</b>利用率ρ（ロー）＝窓口が忙しい割合＝単位時間あたりの平均到着数×平均サービス時間。平均待ち時間＝ρ÷(1−ρ)×平均サービス時間。ρが1に近いほど待ち時間は急に伸びます（ρ=0.5なら1倍、0.9なら9倍）。</div>
+<div class="keybox" data-spot="r-sys-config"><b>システムの構成と処理形態：</b>3層クライアントサーバ＝プレゼンテーション層（画面）・ファンクション層（業務処理）・データ層（データベースへのアクセス）。スケールアウト＝サーバの台数を増やす。スケールアップ＝1台の性能を上げる。必要台数＝必要な処理件数÷（1台の処理能力×上限の利用率）を切り上げる。</div>
 </details>
 </div>
 </section>
 <!-- CH3 -->
 <section id="ch3">
 <div class="sec-head"><span class="no">CH.3</span><h2>ネットワーク — OSI・TCP/IP・サブネット</h2></div>
-<div class="keypoints"><h3> この章の要点</h3><ul><li>OSI7階層は役割で覚える。機器の対応はリピータ＝L1、スイッチ＝L2、ルータ＝L3</li><li>TCPは信頼性重視、UDPは高速性重視。代表ポート番号（80／443／53など）もセットで覚える</li><li>サブネットは「アドレス総数−2」が使用可能数（/26 なら 62）</li></ul></div>
+<div class="keypoints">
+<p class="ki"><b>何の話？</b>コンピュータ同士がデータをやり取りするときの決まりごと（プロトコル）と、ネットワーク上の住所であるIPアドレスの話です。</p>
+<p class="ki"><b>なぜ学ぶ？</b>IPアドレス計算と伝送時間の計算は、頻出テーマ10に入る計算問題です。科目Bのセキュリティ事例も通信の知識が前提になります。</p>
+<h3>覚えるのはこれだけ</h3>
+<ul>
+<li>通信の仕事を7つの層に分けたのがOSI参照モデル。リピータ＝1層、スイッチ＝2層、ルータ＝3層</li>
+<li>TCP＝届いたか確認する確実な送り方。UDP＝確認しない速い送り方</li>
+<li>/26 なら 32−26＝6 → 2⁶＝64個 → 先頭と末尾を除いて <b>62台</b> 使える</li>
+</ul>
+</div>
 <div class="card">
 <span id="fe-a-0601" class="unit-anchor" data-cover="full"></span><span id="fe-a-0602" class="unit-anchor" data-cover="full"></span>
 <h3>OSI基本参照モデル：7階層を「役割」で覚える</h3>
-<p class="onesum">7階層は役割で覚えるのが近道。プロトコルとサブネットの要点表つき。</p>
+<p class="onesum">通信の仕事を7つの層に分けたのがOSI参照モデルです。上の層ほど人に近く（アプリ）、下の層ほど電線に近い（電気信号）と考えると覚えやすくなります。</p>
 <figure class="fig" data-spot="r-net-device">
 <svg viewBox="0 0 640 300" role="img" aria-label="OSI7階層とTCP/IPの対応図">
 <text x="170" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">OSI 7階層</text>
@@ -477,17 +477,29 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <table>
 <tr><th style="width:32%">プロトコル</th><th>押さえる点</th></tr>
-<tr data-spot="r-tcp-udp"><td>TCP / UDP</td><td>TCP=信頼性あり（再送・順序制御・コネクション型）／UDP=高速・信頼性なし（DNS・VoIP・配信）</td></tr>
-<tr><td>IP / サブネット</td><td>IPv4は32ビット。ネットワーク部＋ホスト部。サブネットマスクで分割する</td></tr>
+<tr data-spot="r-tcp-udp"><td>TCP / UDP</td><td>TCP＝送る前に相手とつながりを確かめ（コネクション型）、届かなければ送り直し、順番もそろえる。UDP＝確認なしで送るので速いが、届く保証はない（DNS・音声通話・動画配信で使う）</td></tr>
+<tr><td>IP / サブネット</td><td>IPアドレス（IPv4は32ビット）＝ネットワーク部（町名にあたる）＋ホスト部（番地にあたる）。どこで区切るかを示すのがサブネットマスク</td></tr>
 <tr data-spot="r-dns"><td>DNS</td><td>ドメイン名⇔IPアドレスの変換。ポート53。再帰問合せと反復問合せ</td></tr>
-<tr data-spot="r-dhcp"><td>DHCP / NAT</td><td>DHCP=IPアドレス等の自動配布。NAT=プライベート⇔グローバル変換（NAPTはポート番号も変換し複数台同時接続可）</td></tr>
+<tr data-spot="r-dhcp"><td>DHCP / NAT</td><td>DHCP＝IPアドレスなどを自動で配る。NAT＝社内用（プライベート）と外向け（グローバル）のアドレスを付け替える。NAPTはポート番号も付け替えるので、1つの外向けアドレスで複数台が同時に通信できる</td></tr>
 <tr data-spot="r-private-ip"><td>プライベートIPアドレス</td><td>10.0.0.0/8、172.16.0.0〜172.31.255.255、192.168.0.0/16。インターネットへはNATで変換して出る</td></tr>
-<tr data-spot="r-ports"><td>ポート番号</td><td>HTTP 80／HTTPS 443／SMTP 25／POP3 110／DNS 53／FTP 20・21</td></tr>
+<tr data-spot="r-ports"><td>ポート番号</td><td>1台のコンピュータの中で、どのサービス宛てかを示す番号（建物の部屋番号のようなもの）。HTTP 80／HTTPS 443／SMTP 25／POP3 110／DNS 53／FTP 20・21</td></tr>
 <tr data-spot="r-trans-time"><td>伝送時間</td><td>伝送時間 ＝ データ量 ÷（回線速度 × 伝送効率）を忘れずに（例：効率80%なら÷0.8）</td></tr>
-<tr data-spot="r-lan-method"><td>LANのアクセス制御</td><td>CSMA/CD＝有線LAN。送る前に回線の空きを確かめ、衝突を検出したらランダムな時間待って再送する。CSMA/CA＝無線LAN。衝突を避けるため、空いていても少し待ってから送る。トークンパッシング＝トークンを持つ端末だけが送る</td></tr>
-<tr data-spot="r-wifi"><td>無線LAN規格</td><td>802.11n＝2.4GHz帯と5GHz帯、802.11ac＝5GHz帯のみ、802.11ax（Wi-Fi 6）＝2.4GHz帯と5GHz帯。暗号化はWPA2・WPA3</td></tr>
 </table>
-<div class="keybox" data-spot="r-subnet"> <b>サブネット計算の型：</b>/26 ならホスト部は 32−26＝6ビット → アドレス総数 2⁶＝64個、実際に使えるのは先頭（ネットワークアドレス）と末尾（ブロードキャスト）を除く <b>62個</b>。この「−2」を落とさないことが得点差になります。下の計算ラボで練習できます。</div>
+<div class="keybox" data-spot="r-subnet"> <b>サブネット計算の型（3ステップ）：</b>
+<ol class="steps">
+<li>32 から / の後ろの数を引く → ホスト部のビット数（/26 なら 6）</li>
+<li>2 をその回数かける → アドレスの総数（2⁶＝64）</li>
+<li>先頭（ネットワークアドレス＝そのネットワーク自体の名前）と末尾（ブロードキャスト＝全員宛て）の2つを引く → <b>使える台数 62</b></li>
+</ol>
+この「−2」を忘れるのが一番多いミスです。下の計算ラボで練習できます。</div>
+<details class="acc later"><summary>あとで読む（LANの送り方・無線LAN規格）</summary>
+<table>
+<tr><th style="width:32%">用語</th><th>中身</th></tr>
+<tr data-spot="r-lan-method"><td>LANのアクセス制御</td><td>同じ回線で複数の機器がぶつからずに送るための決まり。
+<ul class="steps"><li>CSMA/CD（有線LAN）＝回線が空いているか確かめて送る。衝突したらランダムな時間待って送り直す</li><li>CSMA/CA（無線LAN）＝衝突を避けるため、空いていても少し待ってから送る</li><li>トークンパッシング＝「送ってよい札（トークン）」を持つ機器だけが送る</li></ul></td></tr>
+<tr data-spot="r-wifi"><td>無線LAN規格</td><td>802.11n＝2.4GHz帯と5GHz帯、802.11ac＝5GHz帯のみ、802.11ax（Wi-Fi 6）＝2.4GHz帯と5GHz帯。暗号化の方式はWPA2・WPA3</td></tr>
+</table>
+</details>
 </details>
 </div>
 </section>
@@ -495,11 +507,20 @@ details.acc[open]>summary::after{content:"\25B4"}
 <!-- CH4 -->
 <section id="ch4">
 <div class="sec-head"><span class="no">CH.4</span><h2>データベース — SQL・正規化・トランザクション</h2></div>
-<div class="keypoints"><h3> この章の要点</h3><ul><li>主キーで表の行を一意に決め、外部キーで表同士をつなぐ</li><li>WHEREは集計前の絞り込み、HAVINGは集計後。結合は INNER と LEFT の違いが要点</li><li>正規化は第1→第2（部分従属の排除）→第3（推移的従属の排除）の順に進める</li></ul></div>
+<div class="keypoints">
+<p class="ki"><b>何の話？</b>データを表（行と列）にして保存し、必要な行だけ取り出すしくみ（データベース）と、そのための命令文SQLの話です。</p>
+<p class="ki"><b>なぜ学ぶ？</b>関係データベースは頻出テーマ10の常連です。SQLは書き方の型が決まっているので、型を覚えれば点にしやすい分野です。</p>
+<h3>覚えるのはこれだけ</h3>
+<ul>
+<li>主キー＝行を1つに決める列（会員番号など）。外部キー＝別の表の主キーを指して、表同士をつなぐ列</li>
+<li>WHERE＝集計する前に行を絞る。HAVING＝GROUP BYで集計した後にグループを絞る</li>
+<li>正規化＝同じ情報を何度も書かないよう表を分けること。第1→第2→第3の順に進める</li>
+</ul>
+</div>
 <div class="card">
 <span id="fe-a-0501" class="unit-anchor" data-cover="full"></span><span id="fe-a-0502" class="unit-anchor" data-cover="full"></span><span id="fe-a-2006" class="unit-anchor" data-cover="full"></span>
 <h3>関係データベースは「表のつながり」で考える</h3>
-<p class="onesum">表は主キーと外部キーでつながる。SQLの型は要点表で確認します。</p>
+<p class="onesum">データベースでは、データを複数の表に分けて持ち、「キー」と呼ぶ列で表同士をつなぎます。下の図は、顧客の表と注文の表を顧客IDでつないだ例です。</p>
 <figure class="fig" data-spot="r-db-keys">
 <svg viewBox="0 0 640 170" role="img" aria-label="主キーと外部キーの図">
 <rect x="30" y="30" width="250" height="110" rx="10" fill="#1f4a73" opacity=".1" stroke="#1f4a73"/>
@@ -511,24 +532,25 @@ details.acc[open]>summary::after{content:"\25B4"}
 <line x1="280" y1="96" x2="360" y2="96" stroke="#c2410c" stroke-width="2.5" marker-end="url(#ar)"/>
 <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#c2410c"/></marker></defs>
 </svg>
-<figcaption>主キー＝表の中で行を一意に決める列（重複・NULL不可）。外部キー＝他表の主キーを参照し、表同士をつなぐ。参照整合性（存在しない顧客IDの注文は作れない）が問われます。</figcaption>
+<figcaption>主キー＝表の中で行を1つに決める列（同じ値の重複も、空欄＝NULLも不可）。外部キー＝別の表の主キーを指して、表同士をつなぐ列。「顧客表にない顧客IDの注文は作れない」という決まり（参照整合性）がよく問われます。</figcaption>
 </figure>
 <details class="acc"><summary>くわしく読む（要点表・解説）</summary>
 <p><span class="tag a">最頻出</span><span class="tag">SQL実践</span></p>
 
+<p>SQL（データベースに出す命令文）は書く順番が決まっています。まずは SELECT（どの列を）→ FROM（どの表から）→ WHERE（どの行を）の3つが読めれば十分です。</p>
 <table>
 <tr><th style="width:32%">SQL</th><th>型</th></tr>
 <tr data-spot="r-sql-basic"><td>SELECT</td><td><code>SELECT 列 FROM 表 WHERE 条件 GROUP BY 列 HAVING 条件 ORDER BY 列</code>。WHEREは集計前、HAVINGは集計後の絞り込み</td></tr>
 <tr data-spot="r-sql-distinct"><td>DISTINCT</td><td><code>SELECT DISTINCT 列</code> で重複した行を1行にまとめる</td></tr>
-<tr data-spot="r-sql-join"><td>JOIN</td><td>内部結合（INNER JOIN）は両表に一致する行だけ。左外部結合（LEFT JOIN）は左表の全行を残す</td></tr>
+<tr data-spot="r-sql-join"><td>JOIN</td><td>2つの表をつないで1つの結果にする。INNER JOIN（内部結合）＝両方の表に相手がいる行だけ残す。LEFT JOIN（左外部結合）＝左の表の行は、相手がいなくても全部残す</td></tr>
 <tr><td>集約関数</td><td>COUNT / SUM / AVG / MAX / MIN。COUNT(*)はNULL行も数え、COUNT(列)はNULLを除く</td></tr>
-<tr><td>副問合せ</td><td>WHERE の中に SELECT を入れる。IN・EXISTS・比較演算子と組み合わせる</td></tr>
+<tr><td>副問合せ</td><td>SELECT の中に、もう1つ SELECT を入れる書き方。先に内側の結果を出し、それを外側の条件に使う。IN・EXISTS・比較演算子と組み合わせる</td></tr>
 <tr data-spot="r-db-view"><td>ビュー／索引</td><td>ビュー＝SELECT文に名前を付けた仮想の表で、データそのものは元の表にある。見せる列や行を絞れるので、アクセス制御にも使う。索引＝検索を速くする仕組み。そのぶん更新は遅くなる</td></tr>
 </table>
 </details>
 <div class="spot-block" data-spot="r-norm">
 <h3 style="margin-top:18px">正規化 — 「繰り返し」と「従属」をほどく3ステップ</h3>
-<p class="onesum">繰り返しと従属をほどく3ステップ。目的は更新時の不整合を防ぐことです。</p>
+<p class="onesum">正規化＝同じデータが何か所にも書かれないよう、表を分けていく手順です。1か所だけ直して他を直し忘れる、という食い違い（更新異常）を防ぐのが目的です。</p>
 <figure class="fig">
 <svg viewBox="0 0 640 92" role="img" aria-label="正規化の流れ図">
 <rect x="8" y="22" width="180" height="48" rx="9" fill="#b91c1c" opacity=".85"/><text x="98" y="44" text-anchor="middle" font-size="13" fill="#fff">非正規形</text><text x="98" y="62" text-anchor="middle" font-size="11.5" fill="#fff">繰り返し項目あり</text>
@@ -537,13 +559,19 @@ details.acc[open]>summary::after{content:"\25B4"}
 <text x="414" y="52" font-size="18" fill="currentColor">→</text>
 <rect x="436" y="22" width="190" height="48" rx="9" fill="#0f766e"/><text x="531" y="44" text-anchor="middle" font-size="13" fill="#fff">第2・第3正規形</text><text x="531" y="62" text-anchor="middle" font-size="11.5" fill="#fff">部分従属・推移的従属を排除</text>
 </svg>
-<figcaption>第2正規形＝主キーの一部に依存する列を分離。第3正規形＝主キー以外に依存する列（推移的従属）を分離。目的は更新時の不整合（更新異常）を防ぐことです。</figcaption>
+<figcaption>第2正規形＝主キーの一部だけで決まる列を別の表に出す（部分従属をなくす）。第3正規形＝主キー以外の列で決まる列を別の表に出す（推移的従属をなくす）。例：「社員番号→部署番号→部署名」と決まるなら、部署名は部署の表へ移す。</figcaption>
 </figure>
 </div>
-<details class="acc"><summary>くわしく読む（要点表・解説）</summary>
-
-<div class="keybox" data-spot="r-acid r-recovery"> <b>トランザクションとACID：</b>原子性（全部やるか全部やらない）・一貫性・独立性（隔離性）・耐久性。障害時はロールバック、正常終了でコミット。排他制御は「デッドロック」「ロストアップデート」とセットで覚えます。障害回復はチェックポイント＋ログ（更新前／更新後）で前進復帰（ロールフォワード）・後退復帰（ロールバック）。</div>
-<div class="keybox" data-spot="r-lock"><b>排他制御：</b>共有ロック（読み取り用）同士は同時にかけられる。専有ロック（書込み用）の間は、他のトランザクションは読み書きのどちらもできない。デッドロック＝互いに相手のロック解放を待って止まる状態（循環待ち）。DBMSは検出し、一方をロールバックする。</div>
+<details class="acc"><summary>くわしく読む（トランザクション・排他制御）</summary>
+<div class="keybox" data-spot="r-acid r-recovery"> <b>トランザクション（ひとまとまりで扱う処理。例：振込の「引き落とし＋入金」）とACID：</b>
+<ul class="steps">
+<li>原子性＝全部やるか、全部やらないか</li>
+<li>一貫性＝処理の前後でデータの決まりが崩れない</li>
+<li>独立性（隔離性）＝同時に動く処理が互いに影響しない</li>
+<li>耐久性＝確定した結果は、障害が起きても消えない</li>
+</ul>
+正常に終わったら確定（コミット）、途中で失敗したら元に戻す（ロールバック）。障害からの回復には、チェックポイント（定期的に書き出す時点）とログ（更新前・更新後の記録）を使い、更新後の記録で進め直す（ロールフォワード）か、更新前の記録で戻します（ロールバック）。</div>
+<div class="keybox" data-spot="r-lock"><b>排他制御（同じデータを同時に書き換えて壊さないための鍵かけ）：</b>共有ロック（読むための鍵）同士は同時にかけられる。専有ロック（書くための鍵）がかかっている間、他の処理は読むことも書くこともできない。鍵をかけないと、2人の更新の片方が消える（ロストアップデート）。デッドロック＝お互いに相手の鍵が外れるのを待って止まる状態。DBMS（データベース管理ソフト）が見つけて、片方をロールバックする。</div>
 </details>
 </div>
 </section>
@@ -551,11 +579,20 @@ details.acc[open]>summary::after{content:"\25B4"}
 <!-- CH5 -->
 <section id="ch5">
 <div class="sec-head"><span class="no">CH.5</span><h2>情報セキュリティ — 暗号・認証・攻撃と対策</h2></div>
-<div class="keypoints"><h3> この章の要点</h3><ul><li>秘匿は「相手の公開鍵で暗号化」、署名は「自分の秘密鍵で署名し、相手は公開鍵で検証」</li><li>攻撃と対策はセットで覚える（SQLインジェクション→プレースホルダ、XSS→エスケープ、CSRF→ワンタイムトークン）</li><li>認証の3要素は知識・所持・生体。2つ以上の組合せが多要素認証</li></ul></div>
+<div class="keypoints">
+<p class="ki"><b>何の話？</b>情報を盗み見・改ざん・なりすましから守る技術（暗号・認証）と、よくある攻撃とその対策の話です。</p>
+<p class="ki"><b>なぜ学ぶ？</b>科目Aでよく出るうえ、科目Bの問17〜20（4問）はセキュリティの事例問題です。この章の知識が、そのまま両方の科目の点になります。</p>
+<h3>覚えるのはこれだけ</h3>
+<ul>
+<li>秘密にして送る＝相手の公開鍵で暗号化。本人だと証明する（署名）＝自分の秘密鍵で署名し、相手は自分の公開鍵で確かめる</li>
+<li>攻撃と対策はペアで：SQLインジェクション→プレースホルダ、XSS→エスケープ、CSRF→ワンタイムトークン</li>
+<li>本人確認の3要素＝知っているもの（パスワード）・持っているもの（スマホ）・体の特徴（指紋）。2種類以上で多要素認証</li>
+</ul>
+</div>
 <div class="card">
 <span id="fe-a-0701" class="unit-anchor" data-cover="full"></span><span id="fe-a-0702" class="unit-anchor" data-cover="full"></span><span id="fe-a-2005" class="unit-anchor" data-cover="partial"></span>
 <h3>共通鍵と公開鍵 — 2つの暗号を混同しない</h3>
-<p class="onesum">暗号は「誰の鍵で何をするか」が全て。攻撃と対策の表もここです。</p>
+<p class="onesum">公開鍵＝誰に配ってもよい鍵、秘密鍵＝本人だけが持つ鍵。「誰の、どちらの鍵で、何をするか」を下の図で押さえれば、暗号の問題の大半は解けます。</p>
 <figure class="fig" data-spot="r-crypto r-pki-sign">
 <svg viewBox="0 0 640 222" role="img" aria-label="公開鍵暗号とディジタル署名の図">
 <text x="160" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">公開鍵暗号（秘匿）</text>
@@ -582,38 +619,57 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="spot-block" data-spot="r-attacks">
 <table>
 <tr><th style="width:32%">攻撃</th><th>手口と対策</th></tr>
-<tr><td>SQLインジェクション</td><td>入力にSQL断片を混入 → 対策はプレースホルダ（バインド機構）・入力検証</td></tr>
-<tr><td>XSS</td><td>悪意あるスクリプトを埋め込み他者のブラウザで実行 → 出力時のエスケープ処理</td></tr>
-<tr><td>CSRF</td><td>ログイン済み利用者に意図しないリクエストを送信させる → ワンタイムトークン確認</td></tr>
-<tr><td>フィッシング／標的型</td><td>偽サイト・偽メールで認証情報を窃取 → 送信ドメイン認証（SPF・DKIM・DMARC）</td></tr>
-<tr><td>DoS / DDoS</td><td>大量リクエストでサービス停止 → レート制限・分散対策</td></tr>
+<tr><td>SQLインジェクション</td><td>入力欄にSQL（データベースへの命令）の一部を混ぜ、データを盗んだり消したりする → 対策：プレースホルダ（入力を命令ではなく、ただの値として扱う仕組み）・入力チェック</td></tr>
+<tr><td>XSS</td><td>掲示板などに悪いスクリプト（ブラウザで動く小さなプログラム）を書き込み、見た人のブラウザで動かす → 対策：表示するときのエスケープ（記号を無害な文字に置き換える）</td></tr>
+<tr><td>CSRF</td><td>ログイン中の利用者に、本人が意図しない操作（送金・投稿など）を送らせる → 対策：画面ごとに使い捨ての合言葉（ワンタイムトークン）を確かめる</td></tr>
+<tr><td>フィッシング／標的型</td><td>本物そっくりの偽サイト・偽メールでパスワードなどをだまし取る → 対策：送信ドメイン認証（SPF・DKIM・DMARC＝送信元が本物かを確かめる仕組み）</td></tr>
+<tr><td>DoS / DDoS</td><td>大量のアクセスを送りつけてサービスを止める（DDoSは多数の機器から一斉に） → 対策：アクセス数の制限・負荷の分散</td></tr>
 <tr data-spot="r-malware"><td>ランサムウェア</td><td>データを暗号化し身代金を要求 → オフライン含むバックアップと早期隔離</td></tr>
 <tr data-spot="r-zeroday"><td>ゼロデイ攻撃</td><td>修正プログラムが出る前に、その脆弱性を突く攻撃</td></tr>
 </table>
 </div>
-<div class="keybox" data-spot="r-sec-defense"><b>対策技術：</b>ファイアウォール＝IPアドレスやポート番号で通信を通すか止めるかを決める。WAF＝HTTPの中身を調べ、SQLインジェクションやXSSなどWebアプリへの攻撃を止める。DMZ＝インターネットと社内LANの間に置く区画で、公開サーバを置く。</div>
+<div class="keybox" data-spot="r-sec-defense"><b>対策技術：</b>
+<ul class="steps">
+<li>ファイアウォール＝IPアドレスやポート番号を見て、通信を通すか止めるかを決める門番</li>
+<li>WAF＝Webアプリ専用の門番。通信の中身を見て、SQLインジェクションやXSSを止める</li>
+<li>DMZ＝インターネットと社内LANの間に作る区画。外に公開するサーバはここに置く</li>
+</ul></div>
 <div class="keybox" data-spot="r-sec-mgmt"><b>情報セキュリティの3要素：</b>機密性＝許された人だけが見られる、完全性＝正確で改ざんされていない、可用性＝必要なときに使える。</div>
-<div class="keybox" data-spot="r-ca"><b>PKIと認証局（CA）：</b>CAは本人を確認したうえで「この公開鍵はこの人のもの」と示すデジタル証明書を発行し、CAの秘密鍵で署名する。受け取った側はCAの公開鍵で証明書を検証する。失効した証明書はCRLやOCSPで確かめる。</div>
-<div class="keybox" data-spot="r-hash r-auth"> <b>認証の3要素：</b>知識（パスワード）・所持（ICカード／スマホ）・生体（指紋・顔）。2つ以上を組み合わせるのが多要素認証。ハッシュ関数（SHA-256など）は一方向で元に戻せない——パスワード保存や改ざん検知に使う。ソルトはレインボーテーブル対策。ISMS・リスクアセスメント（特定→分析→評価）も第6章とあわせて頻出です。</div>
+<div class="keybox" data-spot="r-ca"><b>PKIと認証局（CA）：</b>CA＝「この公開鍵は確かにこの人のもの」と保証する機関。本人を確認したうえでデジタル証明書を発行し、CAの秘密鍵で署名する。受け取った側はCAの公開鍵で証明書を確かめる。取り消された証明書かどうかは、失効リスト（CRL）や問い合わせの仕組み（OCSP）で確認する。</div>
+<div class="keybox" data-spot="r-hash r-auth"> <b>認証とハッシュ：</b>
+<ul class="steps">
+<li>認証の3要素＝知識（パスワード）・所持（ICカード／スマホ）・生体（指紋・顔）。2つ以上を組み合わせると多要素認証</li>
+<li>ハッシュ関数（SHA-256など）＝データから決まった長さの値を作る計算。元のデータには戻せない。パスワードの保存や改ざんの検知に使う</li>
+<li>ソルト＝パスワードに足してからハッシュにする乱数。よくあるパスワードの対応表（レインボーテーブル）で破られるのを防ぐ</li>
+</ul>
+ISMS（組織で情報セキュリティを管理する仕組み）とリスクアセスメント（特定→分析→評価）も頻出です。</div>
 </details>
 </div>
 </section>
 
 <!-- CH6 -->
 <section id="ch6">
-<span id="fe-a-2012" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.6</span><h2>マネジメント／ストラテジ — 暗記分野を得点源に</h2></div>
-<div class="keypoints"><h3> この章の要点</h3><ul><li>プロジェクト管理の柱は WBS、アローダイアグラムのクリティカルパス、EVM（CPI＝EV÷AC）</li><li>経営は SWOT・PPM、法務は著作権と営業秘密の3要件が頻出</li><li>暗記分野は「用語を一言で説明できる」状態を目指して反復する</li></ul></div>
+<div class="keypoints">
+<p class="ki"><b>何の話？</b>システムを作る・動かすための「管理」と、会社の経営・法律の話です。計算より用語が中心です。</p>
+<p class="ki"><b>なぜ学ぶ？</b>暗記が中心なので、短い期間でも点を伸ばせます。計算が苦手でも、ここで点を積めます。</p>
+<h3>覚えるのはこれだけ</h3>
+<ul>
+<li>クリティカルパス＝作業の流れの中で、いちばん時間がかかる経路。ここが1日遅れると全体も1日遅れる</li>
+<li>CPI＝EV÷AC（終わった作業の価値÷実際に使ったお金）。1未満なら予算オーバー</li>
+<li>SWOT＝自社の強み・弱み×外の機会・脅威。著作権は、登録しなくても作った時点で生まれる</li>
+</ul>
+</div>
 <div class="grid2">
 <div class="card">
 <span id="fe-a-0801" class="unit-anchor" data-cover="full"></span><span id="fe-a-0901" class="unit-anchor" data-cover="full"></span><span id="fe-a-0902" class="unit-anchor" data-cover="full"></span><span id="fe-a-0903" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2009" class="unit-anchor" data-cover="full"></span><span id="fe-a-2010" class="unit-anchor" data-cover="full"></span>
 <h3>プロジェクトマネジメント</h3>
-<p class="onesum">WBS・クリティカルパス・EVMなど、プロジェクト管理の用語表です。</p>
+<p class="onesum">システム開発を、予定どおりの期間とお金で終わらせるための道具です。まずはWBS（作業の分解）、アローダイアグラム（作業の順番の図）、EVM（進み具合をお金で測る方法）の3行を読んでください。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
-<tr data-spot="r-wbs"><td>WBS</td><td>作業を階層的に分解したもの。スコープ定義の成果物</td></tr>
+<tr data-spot="r-wbs"><td>WBS</td><td>プロジェクトの作業を、大きな単位から細かい単位へ木の形に分解したもの。作業範囲（スコープ）を決めるときに作る</td></tr>
 <tr data-spot="r-pm-method"><td>ガントチャート</td><td>縦に作業、横に時間をとり、棒で期間を表す。計画と実績を比べやすいが、作業同士の依存関係は読み取りにくい（依存関係はアローダイアグラムで表す）</td></tr>
 <tr data-spot="r-arrow"><td>アローダイアグラム</td><td>作業の順序と所要日数からクリティカルパス（最長経路＝遅延できない作業列）を求める</td></tr>
-<tr><td>EVM</td><td>PV（計画価値）・EV（出来高）・AC（実コスト）。コスト効率 CPI＝EV÷AC、1未満はコスト超過</td></tr>
+<tr><td>EVM</td><td>進み具合をお金に換算して測る方法。PV（計画価値）＝今日までに終わる予定だった作業の額。EV（出来高）＝実際に終わった作業の額。AC（実コスト）＝実際に使ったお金。CPI＝EV÷AC、1未満はコスト超過</td></tr>
 <tr data-spot="r-fp"><td>ファンクションポイント法</td><td>機能の数と複雑さから規模を見積もる</td></tr>
 <tr><td>テスト工程</td><td>単体→結合→システム→運用（受入）テスト。V字モデルで対応する設計工程と対になる</td></tr>
 <tr data-spot="r-requirements"><td>機能要件と非機能要件</td><td>機能要件＝システムが何をするか（登録・照会・帳票出力など）。非機能要件＝どの程度うまくやるか（応答時間・可用性・セキュリティなど）。</td></tr>
@@ -622,16 +678,17 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr data-spot="r-review"><td>レビューの手法</td><td>インスペクション＝モデレータが主導し、役割と基準を決めて欠陥を記録する公式のレビュー。ウォークスルー＝作成者が説明し、参加者が順に追って指摘する。</td></tr>
 <tr data-spot="r-agile"><td>アジャイル開発の手法</td><td>テスト駆動開発＝先に失敗するテストを書き、通る最小のコードを書き、リファクタリングする。ペアプログラミング＝二人一組で書く。CI＝頻繁に統合し自動でビルド・テストする。</td></tr>
 <tr data-spot="r-config-mgmt"><td>構成管理</td><td>構成管理＝成果物の版と変更を管理する。ベースライン＝承認された時点の成果物を基準として確定させたもので、以後の変更はここからの変更として管理する。</td></tr>
+<tr data-spot="r-evm"><td>EVMと工数見積もり</td><td>EVM：SPI＝EV/PV が1未満ならスケジュール遅れ、CPI＝EV/AC が1未満ならコスト超過。工数（人月）＝開発規模÷生産性、期間＝工数÷人数。</td></tr>
 </table></details>
 </div>
 <div class="card">
-<span id="fe-a-1101" class="unit-anchor" data-cover="full"></span><span id="fe-a-1102" class="unit-anchor" data-cover="full"></span><span id="fe-a-1201" class="unit-anchor" data-cover="full"></span><span id="fe-a-1202" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1301" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1302" class="unit-anchor" data-cover="full"></span><span id="fe-a-2013" class="unit-anchor" data-cover="full"></span><span id="fe-a-2014" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-a-1101" class="unit-anchor" data-cover="full"></span><span id="fe-a-1102" class="unit-anchor" data-cover="full"></span><span id="fe-a-1201" class="unit-anchor" data-cover="full"></span><span id="fe-a-1202" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1301" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1302" class="unit-anchor" data-cover="full"></span><span id="fe-a-2013" class="unit-anchor" data-cover="full"></span><span id="fe-a-2012" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2014" class="unit-anchor" data-cover="partial"></span>
 <h3>経営戦略・法務</h3>
-<p class="onesum">SWOT・PPMから著作権まで、経営と法務の用語表です。</p>
+<p class="onesum">会社の戦略を考える道具（SWOT・PPM）と、ITに関わる法律（著作権など）です。用語の意味を一言で言えれば点になります。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
 <tr data-spot="r-swot"><td>SWOT分析</td><td>内部の強み・弱み × 外部の機会・脅威</td></tr>
 <tr data-spot="r-ppm"><td>PPM</td><td>市場成長率×市場占有率で4区分に分ける。花形＝高成長・高シェア、金のなる木＝低成長・高シェア、問題児＝高成長・低シェア、負け犬＝低成長・低シェア</td></tr>
-<tr data-spot="r-erp"><td>CRM / SCM / ERP</td><td>顧客関係／供給連鎖／基幹業務の統合管理</td></tr>
+<tr data-spot="r-erp"><td>CRM / SCM / ERP</td><td>CRM＝顧客との関係を管理する。SCM＝仕入れから販売までの流れ（供給連鎖）を管理する。ERP＝会計・人事・生産などの基幹業務をまとめて管理する</td></tr>
 <tr data-spot="r-sys-strategy"><td>SaaS／PaaS／IaaS</td><td>クラウドで借りる範囲の違い。SaaS＝アプリまで、PaaS＝開発・実行の基盤まで、IaaS＝サーバやネットワークなどの基盤だけ</td></tr>
 <tr data-spot="r-procurement"><td>調達の手順と提案評価</td><td>RFI＝情報提供の依頼。RFP＝要件を示して提案書を求める依頼。提案は評価項目ごとに「評点×重み」を合計して比べる。</td></tr>
 <tr data-spot="r-decision"><td>意思決定と期待値</td><td>期待値＝各状況の確率×その状況の結果 の合計。期待値が最大の案を選ぶのが期待値基準。</td></tr>
@@ -640,6 +697,11 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr data-spot="r-ind-property"><td>産業財産権</td><td>特許権・実用新案権・意匠権・商標権の4つで、特許庁への登録で権利が生まれる。著作権は登録しなくても創作した時点で生まれ、産業財産権には含まれない</td></tr>
 <tr data-spot="r-trade-secret"><td>不正競争防止法・個人情報保護法</td><td>営業秘密の3要件（秘密管理性・有用性・非公知性）。要配慮個人情報の扱い</td></tr>
 <tr><td>労働関連</td><td>労働者派遣（指揮命令は派遣先）と請負（指揮命令は請負側）の区別＝偽装請負問題</td></tr>
+<tr data-spot="r-biz-system"><td>技術戦略とビジネスシステム</td><td>SCM＝調達から販売までの流れを企業の枠を越えて管理し、在庫とリードタイムを減らす。技術ロードマップ＝技術や製品の将来の目標と道筋を時間軸に沿って描いた図。エッジコンピューティング＝データの発生源の近くで処理し、通信量と遅れを減らす。</td></tr>
+<tr data-spot="r-marketing"><td>マーケティングの基本</td><td>4P＝Product（製品）・Price（価格）・Place（流通）・Promotion（販売促進）。製品ライフサイクル＝導入期・成長期・成熟期・衰退期。コストプラス法＝原価に一定の利益を上乗せして価格を決める。</td></tr>
+<tr data-spot="r-copyright-program"><td>プログラムの著作権</td><td>プログラム（ソースもオブジェクトも）とマニュアルは著作物として保護される。プログラム言語、規約（プロトコルなど）、解法（アルゴリズム）は著作権では保護されない。</td></tr>
+<tr data-spot="r-unauth-access"><td>不正アクセス禁止法</td><td>不正アクセス禁止法は、他人のIDとパスワードで無断でログインすること、他人のIDとパスワードを本人に無断で第三者に教えること（助長行為）、それらを不正に取得・保管することを禁止する。</td></tr>
+<tr data-spot="r-dispatch"><td>労働者派遣と請負</td><td>労働者派遣＝雇用関係は派遣元、指揮命令は派遣先。請負＝受注者が仕事の完成に責任を負い、発注者は受注者の作業員に直接指示しない（直接指示すると偽装請負になる）。</td></tr>
 </table>
 <div class="keybox" data-spot="r-bep"><b>損益分岐点：</b>損益分岐点売上高＝固定費÷(1−変動費率)。変動費率＝変動費÷売上高。</div>
 <div class="keybox" data-spot="r-pl"><b>損益計算書の利益：</b>売上総利益＝売上高−売上原価。営業利益＝売上総利益−販売費及び一般管理費。経常利益＝営業利益＋営業外収益−営業外費用。</div>
@@ -650,18 +712,20 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="card">
 <span id="fe-a-1001" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2011" class="unit-anchor" data-cover="partial"></span>
 <h3>サービスマネジメントとSLA</h3>
-<p class="onesum">ITIL・SLA/SLO・インシデント管理など、ITサービス運用の基本用語です。</p>
+<p class="onesum">作ったシステムを毎日安定して動かすための決まりごとです。SLA＝提供する側と使う側で「どのくらいの品質で動かすか」を約束した文書です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
 <tr><td>ITIL</td><td>ITサービスマネジメントのベストプラクティス集。サービスデスクやインシデント管理などの枠組みを整理</td></tr>
 <tr data-spot="r-sla"><td>SLA / SLO</td><td>SLA（サービスレベル合意書）は提供者と利用者で合意する品質基準（稼働率・応答時間など）。SLOはその目標値</td></tr>
 <tr data-spot="r-incident"><td>インシデント管理と問題管理</td><td>インシデント管理は「まずサービスを迅速に復旧」、問題管理は「根本原因を究明して再発防止」</td></tr>
 <tr><td>サービスデスク（SPOC）</td><td>利用者からの問い合わせを一元的に受け付ける単一窓口（Single Point of Contact）</td></tr>
+<tr data-spot="r-sla-avail"><td>SLAの稼働率と許容停止時間</td><td>許容停止時間＝サービス提供時間×(1−稼働率の目標)。30日×24時間＝720時間で99.5%なら、720×0.005＝3.6時間。</td></tr>
+<tr data-spot="r-facility"><td>設備管理（UPS）</td><td>UPS（無停電電源装置）＝停電時にバッテリから短時間だけ電力を供給し、サーバを安全に停止させる時間や、自家発電装置が起動するまでの時間を確保する。</td></tr>
 </table></details>
 </div>
 <div class="card">
 <span id="fe-a-1002" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1003" class="unit-anchor" data-cover="full"></span>
 <h3>システム監査</h3>
-<p class="onesum">監査人の独立性・監査手順・監査報告書など、システム監査の基本要点です。</p>
+<p class="onesum">システム監査＝そのシステムの担当ではない第三者が、正しく安全に使われているかを点検し、改善を助言することです。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
 <tr data-spot="r-audit"><td>システム監査の目的</td><td>独立かつ専門的な立場から情報システムを点検・評価し、助言・勧告して信頼性・安全性・効率性を高める</td></tr>
 <tr><td>監査人の独立性</td><td>被監査部門から独立した立場を保つ。開発・運用に関与した本人は監査人にならない</td></tr>
@@ -669,6 +733,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>監査報告書と改善命令</td><td>監査人は経営者へ報告・助言・勧告を行う。実際の改善指示・実施は経営者・被監査部門の責任</td></tr>
 <tr data-spot="r-internal-control"><td>内部統制</td><td>内部統制＝業務を適正に行うための仕組み。職務分掌＝入力・承認・支払などの担当を分け、一人で不正や誤りを完結できないようにする。</td></tr>
 <tr data-spot="r-it-governance"><td>ITガバナンス</td><td>ITガバナンス＝経営陣が組織の目的に沿ってITの利活用を評価し、指示し、モニタリングする仕組み。</td></tr>
+<tr data-spot="r-audit-role"><td>システム監査人の役割</td><td>システム監査人は監査証拠に基づいて評価し、改善を勧告する。改善を実施するのは被監査部門で、監査人は自分で直さない。監査後はフォローアップで改善状況を確かめる。</td></tr>
 </table></details>
 </div>
 </div>
@@ -678,9 +743,9 @@ details.acc[open]>summary::after{content:"\25B4"}
 <!-- TOP10 -->
 <section id="top10">
 <div class="sec-head"><span class="no">TOP10</span><h2>科目A 頻出テーマ10 — ノートブックの過去問分析から</h2></div>
-<p>ノートブックのソース（平成25〜31年度の午前問題・解答、令和8年度公開問題、科目A/Bサンプル問題）を通じた出題傾向です。各テーマがこの解説書のどの章に対応するかも併記しました。過去問そのものの転載ではありません。</p>
+<p>過去問（平成25〜31年度）と公開問題・サンプル問題から、科目Aでよく出るテーマを10個選びました。表の右端に、この解説のどの章で学べるかを書いています（過去問の転載ではありません）。</p>
 <div class="card">
-<p class="onesum">過去問の傾向から選んだ10テーマ。各テーマの対応章も分かります。</p>
+<p class="onesum">迷ったら計算系（1・2・3・6・7・10）から始めてください。型を覚えれば、毎回同じ手順で解けます。</p>
 <details class="acc"><summary>10テーマの一覧を開く</summary>
 <table>
 <tr><th style="width:6%">#</th><th style="width:34%">テーマ</th><th>問われ方と対応章</th></tr>
@@ -703,6 +768,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <!-- LAB -->
 <section id="lab">
 <div class="sec-head"><span class="no">LAB</span><h2>計算ラボ — 手を動かして覚える</h2></div>
+<p>読んだ公式を、数字を変えて試すコーナーです。答えを先に紙で計算してからボタンを押すと、身につきやすくなります。</p>
 <div class="grid2">
 <div class="card lab">
 <h3>① 2進数コンバータ</h3>
@@ -738,11 +804,20 @@ details.acc[open]>summary::after{content:"\25B4"}
 <!-- SUBJECT B -->
 <section id="subjectb">
 <div class="sec-head"><span class="no">CH.B</span><h2>科目B入門 — 擬似言語は「変数表」で追う</h2></div>
-<div class="keypoints"><h3> この章の要点</h3><ul><li>科目Bは全20問。問1〜16が擬似言語、問17〜20が情報セキュリティの事例</li><li>擬似言語の配列は添字が1始まり。トレースは変数表を書いて追う</li><li>セキュリティの4問は落としにくい得点源。1問5分のペース配分で解く</li></ul></div>
+<div class="keypoints">
+<p class="ki"><b>何の話？</b>科目Bの中心は、試験用の簡単なプログラム（擬似言語）を読み、変数（値を入れる箱）の中身が1行ごとにどう変わるかを追う問題です。この「追う」作業をトレースと呼びます。</p>
+<p class="ki"><b>なぜ学ぶ？</b>科目Bは20問中16問がこの形です。問われるのはプログラムを書く力より、表を書いて丁寧に追う力です。</p>
+<h3>覚えるのはこれだけ</h3>
+<ul>
+<li>擬似言語の配列（番号つきの箱の列）は1番から数える。先頭は data[1]</li>
+<li>トレースは紙に表を書く。縦に何周目か、横に変数。頭の中だけで追わない</li>
+<li>問17〜20のセキュリティ4問は第5章の知識で解ける得点源。全体は1問5分のペースで</li>
+</ul>
+</div>
 <div class="card">
 <span id="fe-b-0101" class="unit-anchor" data-cover="full"></span><span id="fe-b-2001" class="unit-anchor" data-cover="partial"></span><span id="fe-b-0106" class="unit-anchor" data-cover="full"></span><span id="fe-b-2002" class="unit-anchor" data-cover="full"></span>
 <h3>① 擬似言語の基本構造とトレース</h3>
-<p class="onesum">出題構成・擬似言語の記法・変数表を使ったトレースの基本です。</p>
+<p class="onesum">擬似言語の書き方と、変数表（トレース表）の作り方です。下のプログラム例と表を見比べるのが、いちばんの近道です。</p>
 <details class="acc"><summary>くわしく読む（記法・トレース表の例）</summary>
 <p><span class="tag t">2027年1月から少しずつ</span><span class="tag t">3月から本格化</span></p>
 <p>科目Bの中心は、IPA独自の<strong>擬似言語</strong>を読んで変数の変化を追う「トレース」問題です。文法を覚えるより、<strong>変数表を書く習慣</strong>が合格を分けます。</p>
@@ -750,17 +825,18 @@ details.acc[open]>summary::after{content:"\25B4"}
 <table>
 <tr><th style="width:30%">出題形式（ノートブック確認）</th><th>中身</th></tr>
 <tr><td>構成</td><td>100分・全20問必須。<strong>問1〜16が擬似言語のアルゴリズム（約8割）</strong>、<strong>問17〜20が情報セキュリティの事例文（約2割）</strong></td></tr>
-<tr><td>擬似言語の記法</td><td>試験専用の共通記法。代入は <code>←</code>、手続・関数は <code>○</code> から始める。制御は if〜endif／while〜endwhile／for〜endfor</td></tr>
+<tr><td>擬似言語の記法</td><td>試験専用の共通の書き方。<code>x ← 5</code> は「右の値を左の箱 x に入れる」（代入）。手続・関数は <code>○</code> から始める。条件分岐は if〜endif、くり返しは while〜endwhile／for〜endfor</td></tr>
 <tr><td>条件分岐とトレース</td><td>縦＝行・横＝変数で書き、条件分岐は「真／偽」どちらを通ったか印を付けながら追う</td></tr>
 <tr><td>近年の出題</td><td>クラス／メソッド呼び出し（prev.next、prioQueue.enqueue など）も出る</td></tr>
 </table>
 </div>
 <pre>整数型: 合計 ← 0
 整数型の配列: 点数 ← {70, 85, 60}
-点数の要素数 に対して 繰り返し
+整数型: i
+for (i を 1 から 点数の要素数 まで 1 ずつ増やす)
   合計 ← 合計 + 点数[i]
-繰り返し終了
-合計を表示する        // 結果：215</pre>
+endfor
+// 終わったとき 合計 は 215</pre>
 <table>
 <tr><th style="width:30%">トレース表の例</th><th>i</th><th>点数[i]</th><th>合計</th></tr>
 <tr><td>初期値</td><td>—</td><td>—</td><td>0</td></tr>
@@ -773,6 +849,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr data-spot="r-subb-bitop"><td>ビット操作の処理</td><td>x ∧ 1 で最下位ビットを取り出し、x &gt;&gt; 1 で1ビット右へずらす。これを x が0になるまで繰り返すと、1のビットを1つずつ数えられる。</td></tr>
 <tr data-spot="r-subb-gcd"><td>ユークリッドの互除法</td><td>最大公約数：(a, b) を (b, a mod b) に置き換え、b が0になったときの a が答え。</td></tr>
 <tr data-spot="r-subb-object"><td>クラスとオブジェクト</td><td>インスタンスはクラスから生成した実体で、メンバ変数はインスタンスごとに持つ。クラス型の変数の代入は参照の代入なので、同じインスタンスを指す。継承したクラスで再定義したメソッドは、実際のインスタンスの型のものが呼ばれる。</td></tr>
+<tr data-spot="r-subb-call"><td>関数の呼出しと再帰の追跡</td><td>関数を呼ぶと、引数の値を受け取って処理し、return の値が呼出し元の式に戻る。入れ子の呼出しは内側から評価する。再帰では呼出しごとに別の引数を持ち、停止条件に達すると戻り始める。呼出し回数は、呼出しを木の形に描いて数える。</td></tr>
 </table>
 </details>
 </div>
@@ -780,7 +857,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="card">
 <span id="fe-b-0102" class="unit-anchor" data-cover="full"></span>
 <h3>② 配列・文字列の操作と走査</h3>
-<p class="onesum">1始まり添字・境界値（オフバイワン）・配列シフトの要点です。</p>
+<p class="onesum">配列＝番号つきの箱の列です。番号（添字）が1から始まることと、ループの最後の1回の数え間違い（オフバイワン）がよく狙われます。</p>
 <details class="acc"><summary>くわしく読む（添字とループの鉄則）</summary><div class="spot-block" data-spot="r-subb-array" data-anim="array-scan"><table>
 <tr><td>1始まり添字</td><td>擬似言語の配列は原則<strong>要素番号1から始まる</strong>（先頭は <code>data[1]</code>、末尾の要素番号＝要素数）</td></tr>
 <tr><td>オフバイワン対策</td><td>ループの開始値・終了条件（<code>&lt;</code> と <code>&lt;=</code>）と末尾位置を最初に確認する</td></tr>
@@ -790,7 +867,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="card">
 <span id="fe-b-0103" class="unit-anchor" data-cover="full"></span>
 <h3>③ スタック・キュー・連結リスト</h3>
-<p class="onesum">LIFO／FIFOとポインタ（prev.next）のつなぎ替えを追う要点です。</p>
+<p class="onesum">第1章のスタック・キューに加え、連結リスト（各データが「次はここ」と矢印で次を指す並び）の矢印のつなぎ替えを追います。</p>
 <details class="acc"><summary>くわしく読む（データ構造の要点）</summary><div class="spot-block" data-spot="r-subb-ds" data-anim="stack-queue-list"><table>
 <tr><td>スタック（LIFO）</td><td>後入れ先出し（push / pop）。関数呼び出しや再帰・括弧対応の検証で頻出</td></tr>
 <tr><td>キュー（FIFO）</td><td>先入れ先出し（enqueue / dequeue）。優先度付きキュー（<code>prioQueue.enqueue</code>）も出題される</td></tr>
@@ -802,7 +879,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="card">
 <span id="fe-b-0104" class="unit-anchor" data-cover="full"></span>
 <h3>④ 再帰処理と木・グラフ探索</h3>
-<p class="onesum">再帰の停止条件と呼び出しごとの変数表の書き方です。</p>
+<p class="onesum">再帰＝関数が自分自身を呼び出すこと。必ず「ここで止まる」条件があり、呼び出すたびに表へ新しい行を足して追います。</p>
 <details class="acc"><summary>くわしく読む（再帰トレースの要点）</summary><div class="spot-block" data-spot="r-subb-recursion" data-anim="recursion-tree"><table>
 <tr><td>再帰の停止条件</td><td>終了条件（ベースケース）に到達するまで自分自身を呼び出し、戻りながら結果を組み立てる</td></tr>
 <tr><td>呼び出しごとの行</td><td>再帰は呼び出しのたびに新しい行（または枠）を作り、引数と戻り値を別々に記録する</td></tr>
@@ -813,7 +890,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="card">
 <span id="fe-b-0105" class="unit-anchor" data-cover="full"></span>
 <h3>⑤ 探索・整列アルゴリズムの応用</h3>
-<p class="onesum">二分探索（middle±1）と定番整列アルゴリズムの骨格です。</p>
+<p class="onesum">二分探索（並んだデータの真ん中と比べ、探す範囲を半分ずつにする方法）と、並べ替え（整列）の基本の形です。</p>
 <details class="acc"><summary>くわしく読む（探索・整列の要点）</summary><div class="spot-block" data-spot="r-subb-search-sort" data-anim="search-sort"><table>
 <tr><td>二分探索</td><td>整列済み配列の中央 <code>middle</code> と比較し、範囲を <code>middle + 1</code>／<code>middle - 1</code> で絞り込む</td></tr>
 <tr><td>終了条件</td><td><code>low &lt;= high</code> の間だけ繰り返し、見つからない場合の返却値も確認する</td></tr>
@@ -825,27 +902,31 @@ details.acc[open]>summary::after{content:"\25B4"}
 <div class="card">
 <span id="fe-b-0201" class="unit-anchor" data-cover="full"></span>
 <h3>⑥ 情報セキュリティ事例：脆弱性対策とインシデント対応</h3>
-<p class="onesum">問17〜20の事例文から脆弱性の原因と対策・対応手順を照合します。</p>
+<p class="onesum">問17〜20は、会社の状況を説明した文章を読み、どこに弱点（脆弱性）があり、どう対応すべきかを選ぶ問題です。</p>
 <details class="acc"><summary>くわしく読む（事例問題の解き方）</summary><div class="spot-block" data-spot="r-subb-sec"><table>
 <tr><td>出題の特徴</td><td>問17〜20はルール・システム構成と運用状況の照合問題。科目A第5章の知識がそのまま効く</td></tr>
 <tr><td>脆弱性と対策</td><td>SQLインジェクション・XSS・CSRF・設定不備などの原因を事例文の記述から特定する</td></tr>
 <tr data-spot="r-subb-incident"><td>インシデント対応</td><td>検知→初動隔離→原因調査→復旧→再発防止の流れとCSIRTの役割を整理しておく</td></tr>
 <tr data-spot="r-subb-mail"><td>不審なメール</td><td>添付ファイルやURLは開かない。本物かどうかはメールへの返信ではなく、電話など別の経路で送信元に確かめ、情報セキュリティ担当へ報告する</td></tr>
+<tr data-spot="r-subb-log"><td>ログから攻撃の痕跡を読む</td><td>SQLインジェクションの痕跡＝パラメータに ' や OR '1'='1 などSQLの断片が入った要求。XSSの痕跡＝&lt;script&gt; などのタグが入った要求。</td></tr>
+<tr data-spot="r-subb-vuln-priority"><td>脆弱性対応の優先順位</td><td>脆弱性への対応は、外部から攻撃が届くか、深刻度が高いか、攻撃コードが出回っているかで優先順位を付ける。3つがそろうものを最優先にする。</td></tr>
 </table></div></details>
 </div>
 <div class="card">
 <span id="fe-b-0202" class="unit-anchor" data-cover="full"></span><span id="fe-b-2003" class="unit-anchor" data-cover="partial"></span>
 <h3>⑦ 情報セキュリティ事例：認証・アクセス制御とリスク評価</h3>
-<p class="onesum">最小権限の原則・多要素認証・リスク対応の判断ポイントです。</p>
+<p class="onesum">「必要な人に、必要な分だけの権限」（最小権限の原則）、多要素認証、リスクへの対応の選び方です。</p>
 <details class="acc"><summary>くわしく読む（認証・権限・リスクの要点）</summary><table>
 <tr><td>認証とセッション管理</td><td>多要素認証の導入、アカウントロック、セッションID固定化対策など運用不備を見抜く</td></tr>
 <tr><td>アクセス制御</td><td>必要最小限の権限（最小権限の原則）や職務分離が守られているかを構成図と照合する</td></tr>
-<tr><td>リスク評価・対応</td><td>回避・低減・移転・保有の4分類と、事例文の制約（コスト・業務影響）に合う対策を選ぶ</td></tr>
+<tr><td>リスク評価・対応</td><td>対応は4種類：回避（その活動をやめる）・低減（起きにくく、被害を小さくする）・移転（保険などで他者に移す）・保有（受け入れる）。事例文の条件（費用・業務への影響）に合うものを選ぶ</td></tr>
+<tr data-spot="r-subb-access"><td>認証とアクセス制御の設計</td><td>最小権限の原則＝業務に必要な権限だけを与える。パスワードは、利用者ごとのソルトを付け、ストレッチングしたハッシュ値で保存する。漏えいしたIDとパスワードを使うパスワードリスト攻撃には、多要素認証が効く。</td></tr>
+<tr data-spot="r-subb-risk"><td>リスク評価とリスク対応</td><td>リスク値＝資産価値×脅威×脆弱性 などで数値にし、大きい順に対策する。リスク対応は、回避・低減・移転（保険や委託）・受容の4つ。年間予想損失額＝1回当たりの損失額×年間発生頻度。対策は、対策費用と残る年間予想損失額の合計で比べる。</td></tr>
 </table></details>
 </div>
 </div>
 <div class="card">
-<h3>対策5点（ノートブックの分析から）</h3>
+<h3>科目Bで落とさないための対策5点</h3>
 <p class="onesum">トレースで落とさないための5つの対策です。</p>
 <details class="acc"><summary>対策の一覧を開く</summary>
 <table>
@@ -862,25 +943,48 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- NOTEBOOK -->
 <section id="notebook">
-<div class="sec-head"><span class="no">NOTE</span><h2>NotebookLMノートブックの反映状況</h2></div>
-<div class="card">
-<p>ブラウザ経由で本人アカウントのノートブック<strong>「基本情報技術者試験」</strong>を開き、中身を確認しました（2026年12月5日）。ソースは<strong>全26件</strong>：平成25〜31年度の午前問題・解答、令和8年度公開問題（科目A／B）、科目A／Bサンプル問題、シラバス、用語・プログラム言語の資料、ITすきま教室のサイト、そして学習チャート.md です。Studio出力・保存済みノートはまだ無い状態でした。</p>
-<details class="acc"><summary>くわしく読む（反映内容の詳細）</summary><p>この確認をもとに、ノートブックへの質問回答から次の3点をこのスペースへ反映済みです：<strong>①学習チャートのブロック構成と週次ルーティン</strong>（上のロードマップ内。原文は2026年11月受験前提で日付が古いため、構成と進め方だけを移植し、時期は2026年12月〜2027年春・科目A主軸に読み替え）、<strong>②科目A頻出テーマ10</strong>（過去問・公開問題・サンプルの傾向。過去問そのものの転載ではありません）、<strong>③科目Bの出題形式と対策5点</strong>（科目B入門の章）。各章の解説本文は引き続き<strong>IPA公式シラバスの範囲</strong>をもとに独自作成しています。</p>
-<p>ノートブック側で新しいまとめができたら、チャットで知らせてください。該当章をその内容で差し替えます（ソースの追加・削除も可能です）。</p></details>
-<div class="pillrow"><span class="pill">第1章 基礎理論</span><span class="pill">第2章 システム</span><span class="pill">第3章 ネットワーク</span><span class="pill">第4章 データベース</span><span class="pill">第5章 セキュリティ</span><span class="pill">第6章 マネジメント・ストラテジ</span><span class="pill">科目B</span></div>
+<div class="sec-head"><span class="no">NOTE</span><h2>この解説の資料の出どころ・使用教材</h2></div>
+<div class="card" style="border-left:6px solid var(--teal)">
+<h3>参考にした構成・使用教材</h3>
+<p style="margin-bottom:4px"><strong>『令和08年 イメージ＆クレバー方式でよくわかる かやのき先生の基本情報技術者教室』</strong><br>
+栢木 厚 著 ／ 技術評論社 ／ シラバス 9.1［科目A・B］対応</p>
+<details class="acc"><summary>くわしく読む</summary><p style="font-size:14.5px;color:var(--muted);margin-bottom:0">この解説の章立てと学習順序は、IPA公式シラバス（55単元）および上記参考書の学習の流れ（テクノロジ系の基礎から応用へ進み、マネジメント・ストラテジ、最後に科目Bへつなげる構成）に合わせて独自に構成しています。解説文・図・練習問題はすべて独自作成であり、書籍や過去問の複製ではありません。</p></details>
 </div>
 </section>
 
 <!-- QUIZ -->
 <section id="quiz">
 <div class="sec-head"><span class="no">QUIZ</span><h2>確認クイズ — 科目A 全12問</h2></div>
-<p>選ぶとその場で判定と解説が出ます。本番と同じ四肢択一です。</p>
+<p>選ぶと、その場で正解と解説が出ます。本番と同じ4択です。間違えた問題は、該当する章に戻って図から読み直してください。</p>
 <div id="quizBox"></div>
 <div class="scorebar"><span>スコア</span><strong><span id="scoreNow">0</span> / <span id="scoreTotal">12</span> 問正解</strong></div>
 </section>
 
+<!-- ROADMAP -->
+<section id="roadmap">
+<div class="sec-head"><span class="no">PLAN</span><h2>逆算ロードマップ｜2026年12月 → 2027年春</h2></div>
+<p>基本情報技術者試験の全55単元を、2027年4月ごろの受験から逆算して進める5か月の計画です。最初の3か月は科目A（知識）が中心で、3月から科目B（プログラムの読み取り）を半分まで増やします。バーは学習時間の配分（<span style="color:var(--navy2);font-weight:700">■ 科目A</span> ／ <span style="color:var(--accent);font-weight:700">■ 科目B</span>）です。</p>
+<div class="road">
+  <div class="phase"><span class="when">2026年 12月 — 土台づくり</span><h3>テクノロジ系の基礎を一巡する</h3>
+    <div class="meter"><i class="pa" style="width:95%"></i><i class="pb" style="width:5%"></i></div><span class="legend">科目A 95% ／ 科目B 5%</span>
+    <ul><li>この解説書の第1〜2章（基礎理論・コンピュータシステム）を図で理解する</li><li>2進数・論理演算・確率の計算は「計算ラボ」で手が覚えるまで反復</li><li>過去問道場などで科目Aの過去問を分野別に解き始め、苦手分野を洗い出す</li><li>科目Bは<strong>毎日15分</strong>だけ、擬似言語（試験用の簡単なプログラム）を読む習慣を続ける</li></ul></div>
+  <div class="phase"><span class="when">2027年 1月 — 頻出3分野を制す</span><h3>ネットワーク／DB／セキュリティを深掘り</h3>
+    <div class="meter"><i class="pa" style="width:90%"></i><i class="pb" style="width:10%"></i></div><span class="legend">科目A 90% ／ 科目B 10%</span>
+    <ul><li>第3〜5章を精読。サブネット計算・SQL・暗号方式は得点源なので重点的に</li><li>科目Aの過去問を通しで解き、正答率60%台を安定させる</li><li>科目Bは、擬似言語の書き方と、値を1行ずつ追う練習（トレース）に先に触れておく（「科目B入門」の章）</li></ul></div>
+  <div class="phase"><span class="when">2027年 2月 — 弱点補強とマネジメント系</span><h3>暗記分野で取りこぼしをなくす</h3>
+    <div class="meter"><i class="pa" style="width:75%"></i><i class="pb" style="width:25%"></i></div><span class="legend">科目A 75% ／ 科目B 25%</span>
+    <ul><li>第6章（プロジェクトマネジメント・経営戦略・法務）は用語の意味を表で整理</li><li>間違いノートを作り、同じミスを繰り返さない仕組みに</li><li>科目B：配列・リスト・再帰のトレース練習を週2〜3本</li></ul></div>
+  <div class="phase"><span class="when">2027年 3月 — 科目B集中と模試</span><h3>本番形式で時間を測る</h3>
+    <div class="meter"><i class="pa" style="width:50%"></i><i class="pb" style="width:50%"></i></div><span class="legend">科目A 50% ／ 科目B 50%</span>
+    <ul><li>科目Bの過去問・公開問題を100分の本番時間で解く（トレースは紙に変数表を書く）</li><li>科目A・Bを通した模試で両科目600点超えを2回連続で確認</li><li>CBTの受験申込と会場・日程を確定させる</li></ul></div>
+  <div class="phase"><span class="when">2027年 4月（春） — 仕上げと本番</span><h3>新しいことはせず、精度を上げる</h3>
+    <div class="meter"><i class="pa" style="width:45%"></i><i class="pb" style="width:55%"></i></div><span class="legend">総復習 ／ 本番</span>
+    <ul><li>間違いノートと要点表だけを回す。計算問題は毎日数問だけ手を動かす</li><li>前日は早めに切り上げ、当日は本人確認書類を忘れずに</li><li> 目標：科目A・科目Bともに600点以上で合格</li></ul></div>
+</div>
+</section>
+
 <footer>
-<p>出典：試験制度・出題範囲は IPA（情報処理推進機構）「基本情報技術者試験」公式情報およびシラバスに基づきます。学習チャートの構成・週次ルーティン、科目A頻出テーマ10、科目Bの出題形式と対策は、NotebookLMノートブック「基本情報技術者試験」（ソース26件）への質問回答（2026年12月5日にブラウザ経由で確認）をもとに要約したものです。最新の試験日程・申込方法は IPA 公式サイトでご確認ください。本ページの練習問題は学習用に作成したオリジナル問題で、過去問題そのものではありません。</p>
+<p>出典：試験制度・出題範囲は IPA（情報処理推進機構）「基本情報技術者試験」公式情報およびシラバス（全55単元）に基づきます。最新の試験日程・申込方法は IPA 公式サイトでご確認ください。本ページの解説・練習問題は学習用に独自作成したもので、過去問題や市販教材の転載ではありません。</p>
 <p>基本情報技術者試験 学習スペース — 目標：2027年春 合格</p>
 </footer>
 </div>
@@ -1467,7 +1571,7 @@ QUIZ.forEach(function(item,qi){
     var f=initParams.get('from')||'';
     var rawBack=initParams.get('back')||'';
     if(!f)return;
-    var labels={note:'← つづくノートに戻る',quiz:'← クイズに戻る',anim:'← 図解に戻る',learn:'← 戻る'};
+    var labels={note:'← つづくノートに戻る',quiz:'← 解く（クイズ）に戻る',anim:'← 動きで見るに戻る',learn:'← 戻る'};
     if(!labels[f])return;
     var left=document.getElementById('siteTopLeft');
     if(!left)return;

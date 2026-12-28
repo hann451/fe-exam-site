@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>状態遷移と正規表現｜動きで見る｜FE学習サイト</title>
+<link rel="stylesheet" href="core/story.css">
+</head>
+<body>
+<div id="animApp"></div>
+<script type="module">
+  import { mountStory } from './core/story.js';
+  import story from './stories/automaton.js';
+  mountStory(document.getElementById('animApp'), story);
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// FE学習サイト：クイズ ref（全85種）＋問題別上書き → learn.html 解説箇所キー対応表
+// FE学習サイト：クイズ ref（全101種）＋問題別上書き → learn.html 解説箇所キー対応表
 // cover: "exact"（該当解説あり） | "near"（近い解説あり） | "none"（詳しい解説なし）
 // mustContain: exact の根拠語（scripts/check-ref-map.mjs が data-spot 要素本文を自動検査）
 const REF_MAP = {
@@ -80,7 +80,7 @@ const REF_MAP = {
     label: "記数法とデータ表現",
     cover: "exact",
     unit: "fe-a-0201",
-    mustContain: ["後ろ", "pop"]
+    mustContain: ["後ろ", "2つ取り出して"]
   },
   "r-info-amount": {
     label: "情報量と固定長の符号",
@@ -143,7 +143,7 @@ const REF_MAP = {
     cover: "exact",
     unit: "fe-a-0302",
     note: "実効アクセス時間の式は図の下の説明文にあります",
-    mustContain: ["ヒット率", "主記憶時間"]
+    mustContain: ["ヒット率", "主記憶の時間"]
   },
   "r-cache-write": {
     label: "キャッシュのライトバック方式",
@@ -203,7 +203,7 @@ const REF_MAP = {
     label: "組込みシステムの監視機構",
     cover: "exact",
     unit: "fe-a-2001",
-    mustContain: ["ウォッチドッグ", "一定時間内"]
+    mustContain: ["ウォッチドッグ", "決まった時間内"]
   },
   "r-file-path": {
     label: "ファイルのパス指定",
@@ -235,7 +235,7 @@ const REF_MAP = {
     label: "IPアドレスとサブネット計算",
     cover: "exact",
     unit: "fe-a-0602",
-    mustContain: ["62個", "ネットワークアドレス"]
+    mustContain: ["使える台数 62", "ネットワークアドレス"]
   },
   "r-private-ip": {
     label: "プライベートIPアドレス",
@@ -247,7 +247,7 @@ const REF_MAP = {
     label: "TCP/IPの階層モデル",
     cover: "exact",
     unit: "fe-a-0601",
-    mustContain: ["TCP", "UDP", "信頼性"]
+    mustContain: ["TCP", "UDP", "送り直し"]
   },
   "r-ports": {
     label: "代表的なプロトコルとポート番号",
@@ -265,7 +265,7 @@ const REF_MAP = {
     label: "DHCP（IPアドレス自動配布）",
     cover: "exact",
     unit: "fe-a-0602",
-    mustContain: ["DHCP", "自動配布"]
+    mustContain: ["DHCP", "自動で配る"]
   },
   "r-trans-time": {
     label: "伝送時間の計算",
@@ -277,7 +277,7 @@ const REF_MAP = {
     label: "LANの方式",
     cover: "exact",
     unit: "fe-a-0601",
-    mustContain: ["CSMA/CD", "再送"]
+    mustContain: ["CSMA/CD", "送り直す"]
   },
   "r-net-device": {
     label: "ネットワーク機器",
@@ -341,7 +341,7 @@ const REF_MAP = {
     label: "排他制御とデッドロック",
     cover: "exact",
     unit: "fe-a-2006",
-    mustContain: ["専有ロック", "読み書き", "待"]
+    mustContain: ["専有ロック", "読むことも書くことも", "待"]
   },
   "r-recovery": {
     label: "障害回復",
@@ -368,7 +368,7 @@ const REF_MAP = {
     label: "ハッシュ関数と改ざん検出",
     cover: "exact",
     unit: "fe-a-0701",
-    mustContain: ["ハッシュ関数", "一方向"]
+    mustContain: ["ハッシュ関数", "元のデータには戻せない"]
   },
   "r-ca": {
     label: "PKIと認証局",
@@ -398,7 +398,7 @@ const REF_MAP = {
     label: "セキュリティ対策技術",
     cover: "exact",
     unit: "fe-a-0702",
-    mustContain: ["ポート番号", "WAF", "DMZ", "公開サーバ"]
+    mustContain: ["ポート番号", "WAF", "DMZ", "外に公開するサーバ"]
   },
   "r-sec-mgmt": {
     label: "情報セキュリティ管理",
@@ -430,7 +430,7 @@ const REF_MAP = {
     label: "WBS（作業分解構成図）",
     cover: "exact",
     unit: "fe-a-0901",
-    mustContain: ["階層的", "分解"]
+    mustContain: ["木の形", "分解"]
   },
   "r-fp": {
     label: "見積もり技法",
@@ -655,6 +655,104 @@ const REF_MAP = {
     cover: "exact",
     unit: "fe-b-0106",
     mustContain: ["参照", "再定義", "インスタンスごと"]
+  },
+
+  // ===== 自作問題 第2弾（id 141-170） =====
+  "r-subb-call": {
+    label: "関数の呼出しと再帰の追跡",
+    cover: "exact",
+    unit: "fe-b-2001",
+    mustContain: ["内側から","呼出しごと","停止条件"]
+  },
+  "r-sys-config": {
+    label: "システムの構成と処理形態",
+    cover: "exact",
+    unit: "fe-a-2002",
+    mustContain: ["データ層","スケールアウト","切り上げ"]
+  },
+  "r-biz-system": {
+    label: "技術戦略とビジネスシステム",
+    cover: "exact",
+    unit: "fe-a-1202",
+    mustContain: ["SCM","技術ロードマップ","エッジ"]
+  },
+  "r-marketing": {
+    label: "マーケティングの基本",
+    cover: "exact",
+    unit: "fe-a-2012",
+    mustContain: ["4P","導入期","コストプラス"]
+  },
+  "r-subb-access": {
+    label: "認証とアクセス制御の設計",
+    cover: "exact",
+    unit: "fe-b-0202",
+    mustContain: ["最小権限","ソルト","多要素認証"]
+  },
+  "r-subb-risk": {
+    label: "リスク評価とリスク対応",
+    cover: "exact",
+    unit: "fe-b-2003",
+    mustContain: ["移転","年間予想損失","受容"]
+  },
+  "r-hash-bst": {
+    label: "ハッシュ表と2分探索木",
+    cover: "exact",
+    unit: "fe-a-0201",
+    mustContain: ["衝突","左の子"]
+  },
+  "r-evm": {
+    label: "EVMと工数見積もり",
+    cover: "exact",
+    unit: "fe-a-0903",
+    mustContain: ["EV/PV","EV/AC","生産性"]
+  },
+  "r-sla-avail": {
+    label: "SLAの稼働率と許容停止時間",
+    cover: "exact",
+    unit: "fe-a-1001",
+    mustContain: ["許容停止時間","1−"]
+  },
+  "r-facility": {
+    label: "設備管理（UPS）",
+    cover: "exact",
+    unit: "fe-a-2011",
+    mustContain: ["UPS","停電","短時間"]
+  },
+  "r-audit-role": {
+    label: "システム監査人の役割",
+    cover: "exact",
+    unit: "fe-a-1002",
+    mustContain: ["監査証拠","被監査部門","フォローアップ"]
+  },
+  "r-copyright-program": {
+    label: "プログラムの著作権",
+    cover: "exact",
+    unit: "fe-a-1102",
+    mustContain: ["アルゴリズム","保護されない"]
+  },
+  "r-unauth-access": {
+    label: "不正アクセス禁止法",
+    cover: "exact",
+    unit: "fe-a-2014",
+    mustContain: ["無断","第三者"]
+  },
+  "r-dispatch": {
+    label: "労働者派遣と請負",
+    cover: "exact",
+    unit: "fe-a-2014",
+    mustContain: ["指揮命令は派遣先","偽装請負"]
+  },
+  "r-subb-log": {
+    label: "ログから攻撃の痕跡を読む",
+    cover: "exact",
+    unit: "fe-b-0201",
+    mustContain: ["OR '1'='1","<script>"]
+  },
+  "r-subb-vuln-priority": {
+    label: "脆弱性対応の優先順位",
+    cover: "exact",
+    unit: "fe-b-0201",
+    mustContain: ["外部から","攻撃コード"]
   }
 };
 
@@ -769,5 +867,21 @@ const REF_KEY_BY_LABEL = {
   "意思決定と期待値": "r-decision",
   "業務分析の図": "r-qc-tools",
   "損益分岐点": "r-bep",
-  "損益計算書の利益": "r-pl"
+  "損益計算書の利益": "r-pl",
+  "関数の呼出しと再帰の追跡": "r-subb-call",
+  "システムの構成と処理形態": "r-sys-config",
+  "技術戦略とビジネスシステム": "r-biz-system",
+  "マーケティングの基本": "r-marketing",
+  "認証とアクセス制御の設計": "r-subb-access",
+  "リスク評価とリスク対応": "r-subb-risk",
+  "ハッシュ表と2分探索木": "r-hash-bst",
+  "EVMと工数見積もり": "r-evm",
+  "SLAの稼働率と許容停止時間": "r-sla-avail",
+  "設備管理（UPS）": "r-facility",
+  "システム監査人の役割": "r-audit-role",
+  "プログラムの著作権": "r-copyright-program",
+  "不正アクセス禁止法": "r-unauth-access",
+  "労働者派遣と請負": "r-dispatch",
+  "ログから攻撃の痕跡を読む": "r-subb-log",
+  "脆弱性対応の優先順位": "r-subb-vuln-priority"
 };

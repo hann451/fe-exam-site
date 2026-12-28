@@ -29,6 +29,26 @@ const SLUGS = [
   'subnet',
   'critical-path',
   'breakeven',
+  // W3 (8)
+  'info-code',
+  'os-memory',
+  'crypto',
+  'normalize',
+  'transaction',
+  'tcpip',
+  'automaton',
+  'object',
+  // W4 (10)
+  'logic-set',
+  'probability',
+  'logic-gate',
+  'sql',
+  'media-size',
+  'bit-ops',
+  'test-design',
+  'evm',
+  'ppm-swot',
+  'decision',
 ];
 
 const VALID_LAYOUTS = new Set(['row', 'stack', 'tree', 'net', 'rooms', 'grid', 'code+boxes']);
@@ -67,6 +87,7 @@ function serializeState(s) {
     badges: s.badges,
     links: s.links,
     tubes: s.tubes,
+    boxRoom: s.boxRoom || {},
     focus: s.focus,
     cursor: s.cursor,
   });
@@ -208,8 +229,17 @@ for (const slug of SLUGS) {
     if (ch.layout === 'net') {
       const nodeIds = new Set((ch.items || []).filter((it) => it.type === 'node').map((it) => it.id));
       for (const it of ch.items || []) {
+        if (it.type === 'edge') {
+          if (!nodeIds.has(it.from)) {
+            fail(scope, `net edge "${it.id}" references unknown from node "${it.from}"`);
+          }
+          if (!nodeIds.has(it.to)) {
+            fail(scope, `net edge "${it.id}" references unknown to node "${it.to}"`);
+          }
+          continue;
+        }
         if (it.type !== 'node') {
-          fail(scope, `net layout allows node items only (got ${it.type}:${it.id})`);
+          fail(scope, `net layout allows node/edge items only (got ${it.type}:${it.id})`);
           continue;
         }
         if (typeof it.x !== 'number' || typeof it.y !== 'number') {
@@ -235,6 +265,12 @@ for (const slug of SLUGS) {
           fail(scope, `grid square (${key}) shared by multiple items including "${it.id}"`);
         }
         usedSquares.add(key);
+        if (ch.grid?.big && it.value !== undefined) {
+          const len = String(it.value).length;
+          if (len > 12) {
+            fail(scope, `W4-C5 grid.big item "${it.id}" text length ${len} > 12 ("${it.value}")`);
+          }
+        }
       }
     }
 
@@ -329,11 +365,24 @@ for (const slug of SLUGS) {
   }
 }
 
-// Check story.js and story.css for forbidden v1 UI tokens
+// Check story.js and story.css for forbidden v1 UI tokens & Audit2 P1-5 (intro <= 2 visible text blocks)
 for (const coreFile of ['anim/core/story.js', 'anim/core/story.css']) {
   const txt = fs.readFileSync(path.join(siteDir, coreFile), 'utf8');
   for (const tok of ['role="tablist"', 'type="range"', 'anim-legend', 'anim-counters', 'anim-vars', 'anim-think']) {
     if (txt.includes(tok)) fail(coreFile, `Check 10: forbidden v1 token "${tok}"`);
+  }
+}
+{
+  const storyJs = fs.readFileSync(path.join(siteDir, 'anim/core/story.js'), 'utf8');
+  const introMatch = storyJs.match(/function renderIntroScreen\(\)[\s\S]*?<main[^>]*story-screen-intro[^>]*>([\s\S]*?)<\/main>/);
+  if (!introMatch) {
+    fail('anim/core/story.js', 'P1-5: renderIntroScreen main block not found');
+  } else {
+    const introBody = introMatch[1].replace(/<details[\s\S]*?<\/details>/g, '');
+    const visibleTextBlocks = (introBody.match(/<(h1|h2|p|dt|dd)\b/g) || []).length;
+    if (visibleTextBlocks > 2) {
+      fail('anim/core/story.js', `P1-5: intro screen has ${visibleTextBlocks} visible text blocks (max 2)`);
+    }
   }
 }
 

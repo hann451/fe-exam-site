@@ -168,38 +168,16 @@ button:active:not(:disabled) {
   text-decoration: none;
 }
 
-/* ---------- Screen A: Intro ---------- */
+/* ---------- Screen A: Intro (Audit2 P1-5) ---------- */
 .story-screen-intro {
-  padding-top: 20px;
+  padding-top: 28px;
 }
 
-.story-intro-list {
-  margin: 20px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.story-intro-row {
-  padding: 12px 14px;
-  background: var(--s-surface);
-  border: 1px solid var(--s-line);
-  border-radius: var(--s-radius);
-}
-
-.story-intro-row dt {
-  margin: 0 0 4px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--s-muted);
-}
-
-.story-intro-row dd {
-  margin: 0;
+.story-intro-why {
+  margin: 14px 0 0;
   font-size: 15px;
-  line-height: 1.55;
-  color: var(--s-ink);
+  line-height: 1.6;
+  color: var(--s-muted);
 }
 
 .story-picker,
@@ -304,6 +282,13 @@ button:active:not(:disabled) {
   text-overflow: ellipsis;
 }
 
+.story-ask-bar.is-compact {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
 .story-ask-prefix {
   color: var(--s-focus-ink);
 }
@@ -376,8 +361,9 @@ button:active:not(:disabled) {
   color: var(--s-focus-ink);
 }
 
-.story-why.is-empty {
-  border-left-color: transparent;
+.story-why.is-empty,
+.story-why.is-hidden {
+  display: none;
 }
 
 .story-why.is-fading {
@@ -679,6 +665,55 @@ button:active:not(:disabled) {
   stroke-width: 2;
   fill: none;
   transition: all 500ms ease-in-out;
+}
+
+.st-accept-ring {
+  stroke: var(--s-ink);
+  stroke-width: 1.5;
+}
+
+.stage-item.is-done .st-accept-ring {
+  stroke: var(--s-done-ink);
+}
+
+.stage-item.is-focus .st-accept-ring {
+  stroke: var(--s-focus);
+}
+
+.st-net-edge-path {
+  fill: none;
+  stroke: var(--s-ink);
+  stroke-width: 2;
+  transition: stroke 200ms ease, stroke-width 200ms ease;
+}
+
+.st-edge-label {
+  fill: var(--s-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.st-net-edge.is-focus .st-net-edge-path {
+  stroke: var(--s-focus);
+  stroke-width: 4;
+}
+
+.st-net-edge.is-focus .st-edge-label {
+  fill: var(--s-focus-ink);
+  font-weight: 700;
+}
+
+.st-net-edge.is-done .st-net-edge-path {
+  stroke: var(--s-focus);
+  stroke-width: 3;
+  stroke-dasharray: 6 3;
+}
+
+.st-net-edge.is-done .st-edge-label {
+  fill: var(--s-focus-ink);
+  font-weight: 700;
 }
 
 .st-room-rect {
