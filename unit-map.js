@@ -114,10 +114,10 @@ const UNIT_MAP = {
     "anchor": "ch2",
     "chapter": "第2章 コンピュータシステム",
     "units": [
-      "CPUと命令実行"
+      "入出力装置とインタフェース"
     ],
     "learnCover": "partial",
-    "quizCover": "partial",
+    "quizCover": "full",
     "learnSpot": "r-interrupt"
   },
   "fe-b-2001": {
