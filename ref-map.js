@@ -883,5 +883,7 @@ const REF_KEY_BY_LABEL = {
   "不正アクセス禁止法": "r-unauth-access",
   "労働者派遣と請負": "r-dispatch",
   "ログから攻撃の痕跡を読む": "r-subb-log",
-  "脆弱性対応の優先順位": "r-subb-vuln-priority"
+  "脆弱性対応の優先順位": "r-subb-vuln-priority",
+  "インシデント管理と問題管理": "r-incident",
+  "ERP（基幹業務の統合管理）": "r-erp"
 };
