@@ -1,4 +1,4 @@
-// FE学習サイト：クイズ ref（全58種）＋問題別上書き → learn.html 解説箇所キー対応表
+// FE学習サイト：クイズ ref（全85種）＋問題別上書き → learn.html 解説箇所キー対応表
 // cover: "exact"（該当解説あり） | "near"（近い解説あり） | "none"（詳しい解説なし）
 // mustContain: exact の根拠語（scripts/check-ref-map.mjs が data-spot 要素本文を自動検査）
 const REF_MAP = {
@@ -82,6 +82,36 @@ const REF_MAP = {
     unit: "fe-a-0201",
     mustContain: ["後ろ", "pop"]
   },
+  "r-info-amount": {
+    label: "情報量と固定長の符号",
+    cover: "exact",
+    unit: "fe-a-0104",
+    mustContain: ["2^k", "固定長"]
+  },
+  "r-parity": {
+    label: "パリティによる誤り検出",
+    cover: "exact",
+    unit: "fe-a-0104",
+    mustContain: ["偶数", "奇数", "2ビット"]
+  },
+  "r-lang-processor": {
+    label: "言語処理系",
+    cover: "exact",
+    unit: "fe-a-2004",
+    mustContain: ["構文解析", "1文ずつ", "リンカ"]
+  },
+  "r-automaton": {
+    label: "状態遷移と有限オートマトン",
+    cover: "exact",
+    unit: "fe-a-2007",
+    mustContain: ["受理状態", "状態遷移表"]
+  },
+  "r-regex": {
+    label: "正規表現",
+    cover: "exact",
+    unit: "fe-a-2007",
+    mustContain: ["1回以上", "0回以上"]
+  },
 
   // ===== 第2章 コンピュータシステム =====
   "r-cpu-perf": {
@@ -162,6 +192,42 @@ const REF_MAP = {
     cover: "exact",
     unit: "fe-a-0302",
     mustContain: ["RAID5", "パリティ"]
+  },
+  "r-logic-circuit": {
+    label: "論理回路と論理式",
+    cover: "exact",
+    unit: "fe-a-2001",
+    mustContain: ["NOT A", "NAND"]
+  },
+  "r-embedded": {
+    label: "組込みシステムの監視機構",
+    cover: "exact",
+    unit: "fe-a-2001",
+    mustContain: ["ウォッチドッグ", "一定時間内"]
+  },
+  "r-file-path": {
+    label: "ファイルのパス指定",
+    cover: "exact",
+    unit: "fe-a-2003",
+    mustContain: ["相対パス", ".."]
+  },
+  "r-oss-license": {
+    label: "OSSとライセンス",
+    cover: "exact",
+    unit: "fe-a-2003",
+    mustContain: ["コピーレフト", "著作権", "商用"]
+  },
+  "r-image-size": {
+    label: "画像のデータ量",
+    cover: "exact",
+    unit: "fe-a-2008",
+    mustContain: ["÷8", "3バイト"]
+  },
+  "r-accessibility": {
+    label: "アクセシビリティ",
+    cover: "exact",
+    unit: "fe-a-2008",
+    mustContain: ["代替テキスト", "色だけ"]
   },
 
   // ===== 第3章 ネットワーク =====
@@ -432,6 +498,84 @@ const REF_MAP = {
     unit: "fe-a-2014",
     mustContain: ["秘密管理性", "有用性", "非公知性"]
   },
+  "r-requirements": {
+    label: "機能要件と非機能要件",
+    cover: "exact",
+    unit: "fe-a-0801",
+    mustContain: ["非機能要件", "応答時間"]
+  },
+  "r-module-design": {
+    label: "モジュールの独立性",
+    cover: "exact",
+    unit: "fe-a-0801",
+    mustContain: ["結合度を弱く", "凝集度を強く"]
+  },
+  "r-test-design": {
+    label: "テストケースの設計",
+    cover: "exact",
+    unit: "fe-a-2009",
+    mustContain: ["限界値分析", "境目"]
+  },
+  "r-review": {
+    label: "レビューの手法",
+    cover: "exact",
+    unit: "fe-a-2009",
+    mustContain: ["モデレータ", "ウォークスルー"]
+  },
+  "r-agile": {
+    label: "アジャイル開発の手法",
+    cover: "exact",
+    unit: "fe-a-2010",
+    mustContain: ["テスト駆動開発", "先に"]
+  },
+  "r-config-mgmt": {
+    label: "構成管理",
+    cover: "exact",
+    unit: "fe-a-2010",
+    mustContain: ["ベースライン", "承認"]
+  },
+  "r-internal-control": {
+    label: "内部統制",
+    cover: "exact",
+    unit: "fe-a-1003",
+    mustContain: ["職務分掌", "承認"]
+  },
+  "r-it-governance": {
+    label: "ITガバナンス",
+    cover: "exact",
+    unit: "fe-a-1003",
+    mustContain: ["経営陣", "評価", "モニタリング"]
+  },
+  "r-procurement": {
+    label: "調達の手順と提案評価",
+    cover: "exact",
+    unit: "fe-a-1302",
+    mustContain: ["RFP", "重み"]
+  },
+  "r-decision": {
+    label: "意思決定と期待値",
+    cover: "exact",
+    unit: "fe-a-2013",
+    mustContain: ["期待値", "確率×"]
+  },
+  "r-qc-tools": {
+    label: "業務分析の図",
+    cover: "exact",
+    unit: "fe-a-2013",
+    mustContain: ["パレート図", "累積"]
+  },
+  "r-bep": {
+    label: "損益分岐点",
+    cover: "exact",
+    unit: "fe-a-1101",
+    mustContain: ["固定費÷", "変動費率"]
+  },
+  "r-pl": {
+    label: "損益計算書の利益",
+    cover: "exact",
+    unit: "fe-a-1101",
+    mustContain: ["経常利益", "営業外"]
+  },
 
   // ===== 科目B アルゴリズムとセキュリティ =====
   "r-subb-trace": {
@@ -493,6 +637,24 @@ const REF_MAP = {
     cover: "exact",
     unit: "fe-b-0201",
     mustContain: ["別の経路", "報告"]
+  },
+  "r-subb-bitop": {
+    label: "ビット操作の処理",
+    cover: "exact",
+    unit: "fe-b-2002",
+    mustContain: ["最下位ビット", ">> 1"]
+  },
+  "r-subb-gcd": {
+    label: "ユークリッドの互除法",
+    cover: "exact",
+    unit: "fe-b-2002",
+    mustContain: ["a mod b", "最大公約数"]
+  },
+  "r-subb-object": {
+    label: "クラスとオブジェクト",
+    cover: "exact",
+    unit: "fe-b-0106",
+    mustContain: ["参照", "再定義", "インスタンスごと"]
   }
 };
 
@@ -521,7 +683,7 @@ const REF_BY_Q = {
   110: "r-subb-incident"
 };
 
-// BANKのref文字列（全58種）→ 代表解説箇所キーの索引
+// BANKのref文字列（全85種）→ 代表解説箇所キーの索引
 const REF_KEY_BY_LABEL = {
   "基数変換と負数表現": "r-radix",
   "浮動小数点と誤差": "r-float",
@@ -580,5 +742,32 @@ const REF_KEY_BY_LABEL = {
   "科目B入門 ― 配列とループ": "r-subb-array",
   "科目B入門 ― データ構造": "r-subb-ds",
   "科目B入門 ― 探索と整列": "r-subb-search-sort",
-  "科目B入門 ― セキュリティ事例の読み方": "r-subb-sec"
+  "科目B入門 ― セキュリティ事例の読み方": "r-subb-sec",
+  "情報量と固定長の符号": "r-info-amount",
+  "パリティによる誤り検出": "r-parity",
+  "論理回路と論理式": "r-logic-circuit",
+  "組込みシステムの監視機構": "r-embedded",
+  "ファイルのパス指定": "r-file-path",
+  "OSSとライセンス": "r-oss-license",
+  "言語処理系": "r-lang-processor",
+  "状態遷移と有限オートマトン": "r-automaton",
+  "正規表現": "r-regex",
+  "画像のデータ量": "r-image-size",
+  "アクセシビリティ": "r-accessibility",
+  "ビット操作の処理": "r-subb-bitop",
+  "ユークリッドの互除法": "r-subb-gcd",
+  "機能要件と非機能要件": "r-requirements",
+  "モジュールの独立性": "r-module-design",
+  "テストケースの設計": "r-test-design",
+  "レビューの手法": "r-review",
+  "アジャイル開発の手法": "r-agile",
+  "構成管理": "r-config-mgmt",
+  "クラスとオブジェクト": "r-subb-object",
+  "内部統制": "r-internal-control",
+  "ITガバナンス": "r-it-governance",
+  "調達の手順と提案評価": "r-procurement",
+  "意思決定と期待値": "r-decision",
+  "業務分析の図": "r-qc-tools",
+  "損益分岐点": "r-bep",
+  "損益計算書の利益": "r-pl"
 };

@@ -298,11 +298,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH1 -->
 <section id="ch1">
-<span id="fe-a-0104" class="unit-anchor" data-cover="none"></span><span id="fe-a-2004" class="unit-anchor" data-cover="none"></span><span id="fe-a-2007" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.1</span><h2>基礎理論 — 2進数・論理・確率</h2></div>
 <div class="keypoints"><h3> この章の要点</h3><ul><li>2進数の変換は「桁の重み（1, 2, 4, 8…）の足し算」。負の数は2の補数で表す</li><li>論理演算は AND／OR／XOR／NOT。左シフト1回＝2倍、右シフト1回＝1/2</li><li>スタックはLIFO、キューはFIFO。2分探索は整列済みが前提で O(log n)</li></ul></div>
 <div class="card">
-<span id="fe-a-0101" class="unit-anchor" data-cover="full"></span><span id="fe-a-0102" class="unit-anchor" data-cover="full"></span><span id="fe-a-0103" class="unit-anchor" data-cover="full"></span>
+<span id="fe-a-0101" class="unit-anchor" data-cover="full"></span><span id="fe-a-0102" class="unit-anchor" data-cover="full"></span><span id="fe-a-0103" class="unit-anchor" data-cover="full"></span><span id="fe-a-0104" class="unit-anchor" data-cover="full"></span><span id="fe-a-2004" class="unit-anchor" data-cover="full"></span><span id="fe-a-2007" class="unit-anchor" data-cover="full"></span>
 <h3>コンピュータは「0と1」だけで計算する</h3>
 <p class="onesum">2進数の変換は「桁の重み」の足し算。負の数は2の補数で表します。</p>
 <figure class="fig" data-spot="r-radix">
@@ -334,8 +333,13 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr data-spot="r-demorgan"><td>ド・モルガンの法則</td><td>NOT(A OR B)＝NOT A AND NOT B、NOT(A AND B)＝NOT A OR NOT B。否定を配るとANDとORが入れ替わる</td></tr>
 <tr data-spot="r-set-logic r-set-prob"><td>集合</td><td>和集合A∪B＝どちらかに入る要素、積集合A∩B＝両方に入る要素。要素数は |A∪B|＝|A|＋|B|−|A∩B|。どちらにも入らない数＝全体−|A∪B|</td></tr>
 <tr><td>シフト演算</td><td>左シフト1回＝2倍、右シフト1回＝1/2（算術シフトは符号を保持）</td></tr>
+<tr data-spot="r-info-amount"><td>情報量・符号化</td><td>n種類の記号を固定長の2進符号で区別するには、2^k ≧ n となる最小のkビットが1記号あたりに要る（16種類なら4ビット）。データ量＝記号数×ビット数。</td></tr>
+<tr data-spot="r-parity"><td>誤り検出（パリティ）</td><td>偶数パリティ＝パリティビットを含めた1の個数が偶数になるように付ける。受信時に1の個数が奇数なら誤りと分かる。2ビット同時の誤りは検出できず、誤り位置も分からない。</td></tr>
+<tr data-spot="r-lang-processor"><td>言語処理系</td><td>コンパイラ＝ソース全体を目的プログラムに翻訳してから実行（字句解析→構文解析→意味解析→最適化→コード生成）。インタプリタ＝1文ずつ解釈しながら実行。リンカ＝目的モジュールを結合。ローダ＝主記憶に読み込む。</td></tr>
 </table>
 <div class="keybox" data-spot="r-prob r-stats"> <b>確率・統計の要点：</b>期待値は「値×確率」の合計。標準偏差はばらつきの指標。順列 nPr と組合せ nCr の使い分け（並べる＝順列、選ぶだけ＝組合せ）が計算問題の入口です。</div>
+<div class="keybox" data-spot="r-automaton"><b>状態遷移と有限オートマトン：</b>有限オートマトン＝入力を1文字読むたびに状態遷移表に従って状態を移し、読み終えた時点の状態が受理状態なら受理する。</div>
+<div class="keybox" data-spot="r-regex"><b>正規表現：</b>正規表現：[A-Z]＝英大文字1文字、[0-9]＝数字1文字、+＝直前の1回以上の繰返し、*＝0回以上の繰返し。</div>
 </details>
 </div>
 <div class="card">
@@ -377,11 +381,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH2 -->
 <section id="ch2">
-<span id="fe-a-2001" class="unit-anchor" data-cover="none"></span><span id="fe-a-2003" class="unit-anchor" data-cover="none"></span><span id="fe-a-2008" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.2</span><h2>コンピュータシステム — CPU・メモリ・稼働率</h2></div>
 <div class="keypoints"><h3> この章の要点</h3><ul><li>メモリはCPUに近いほど高速・小容量（レジスタ→キャッシュ→主記憶→補助記憶）</li><li>稼働率 ＝ MTBF ÷（MTBF＋MTTR）。直列は掛け算、並列は 1−(1−R)²</li><li>RAID0は高速化のみ、RAID1はミラーリング、RAID5はパリティで1台の故障に耐える</li></ul></div>
 <div class="card">
-<span id="fe-a-0301" class="unit-anchor" data-cover="full"></span><span id="fe-a-0302" class="unit-anchor" data-cover="full"></span><span id="fe-a-0303" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0402" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-a-0301" class="unit-anchor" data-cover="full"></span><span id="fe-a-0302" class="unit-anchor" data-cover="full"></span><span id="fe-a-0303" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0402" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2001" class="unit-anchor" data-cover="full"></span><span id="fe-a-2003" class="unit-anchor" data-cover="full"></span><span id="fe-a-2008" class="unit-anchor" data-cover="full"></span>
 <h3>メモリ階層：速いものは小さく、高くつく</h3>
 <p class="onesum">CPUに近いほど速くて小さい。要点表でCPU性能・RAIDまで確認します。</p>
 <figure class="fig" data-spot="r-cache-eat r-mem-hierarchy">
@@ -408,7 +411,13 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr data-spot="r-interrupt"><td>割込み</td><td>処理を一時中断して優先処理へ。I/O完了・タイマ・例外（0除算など）が原因になる</td></tr>
 <tr data-spot="r-raid-exact"><td>RAID</td><td>RAID0=高速化（冗長性なし）／RAID1=ミラーリング／RAID5=パリティ分散（1台故障まで耐える）</td></tr>
 <tr data-spot="r-raid"><td>ディスクのアクセス時間</td><td>平均アクセス時間＝平均シーク時間＋平均回転待ち時間（1回転の半分）＋データ転送時間</td></tr>
+<tr data-spot="r-file-path"><td>ファイル管理（パス）</td><td>絶対パス＝ルート / から書く。相対パス＝カレントディレクトリから書き、.. は1つ上の親ディレクトリ、. は自分自身を表す。</td></tr>
+<tr data-spot="r-oss-license"><td>OSSとライセンス</td><td>OSS＝ソースコードが公開され、再配布や改変が認められたソフトウェア。著作権は放棄されていない。商用利用も認められる。コピーレフト型（GPLなど）は、改変物を配布するときも同じ条件でソースコードを提供するよう求める。</td></tr>
+<tr data-spot="r-image-size"><td>マルチメディア（画像）</td><td>非圧縮画像のデータ量＝横の画素数×縦の画素数×1画素のビット数÷8（バイト）。24ビットフルカラーは1画素3バイト。</td></tr>
+<tr data-spot="r-accessibility"><td>UI設計（アクセシビリティ）</td><td>アクセシビリティ＝障害や環境によらず使えること。画像に代替テキストを付ける、色だけで情報を伝えない、自動で動く表示は止められるようにする、文字サイズを変えられるようにする。</td></tr>
 </table>
+<div class="keybox" data-spot="r-logic-circuit"><b>論理回路と論理式：</b>NAND＝ANDの否定。両入力に同じAを入れると NOT A になる。論理式は括弧の中（AND）から順に値を入れて求める。</div>
+<div class="keybox" data-spot="r-embedded"><b>組込みシステムの監視機構：</b>ウォッチドッグタイマ＝プログラムが一定時間内にタイマをクリアしないと異常とみなし、リセットなどを行う仕組み。</div>
 </details>
 </div>
 <div class="card">
@@ -592,12 +601,12 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- CH6 -->
 <section id="ch6">
-<span id="fe-a-1003" class="unit-anchor" data-cover="none"></span><span id="fe-a-1101" class="unit-anchor" data-cover="none"></span><span id="fe-a-1302" class="unit-anchor" data-cover="none"></span><span id="fe-a-2010" class="unit-anchor" data-cover="none"></span><span id="fe-a-2012" class="unit-anchor" data-cover="none"></span><span id="fe-a-2013" class="unit-anchor" data-cover="none"></span>
+<span id="fe-a-2012" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.6</span><h2>マネジメント／ストラテジ — 暗記分野を得点源に</h2></div>
 <div class="keypoints"><h3> この章の要点</h3><ul><li>プロジェクト管理の柱は WBS、アローダイアグラムのクリティカルパス、EVM（CPI＝EV÷AC）</li><li>経営は SWOT・PPM、法務は著作権と営業秘密の3要件が頻出</li><li>暗記分野は「用語を一言で説明できる」状態を目指して反復する</li></ul></div>
 <div class="grid2">
 <div class="card">
-<span id="fe-a-0801" class="unit-anchor" data-cover="partial"></span><span id="fe-a-0901" class="unit-anchor" data-cover="full"></span><span id="fe-a-0902" class="unit-anchor" data-cover="full"></span><span id="fe-a-0903" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2009" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-a-0801" class="unit-anchor" data-cover="full"></span><span id="fe-a-0901" class="unit-anchor" data-cover="full"></span><span id="fe-a-0902" class="unit-anchor" data-cover="full"></span><span id="fe-a-0903" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2009" class="unit-anchor" data-cover="full"></span><span id="fe-a-2010" class="unit-anchor" data-cover="full"></span>
 <h3>プロジェクトマネジメント</h3>
 <p class="onesum">WBS・クリティカルパス・EVMなど、プロジェクト管理の用語表です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
@@ -607,10 +616,16 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>EVM</td><td>PV（計画価値）・EV（出来高）・AC（実コスト）。コスト効率 CPI＝EV÷AC、1未満はコスト超過</td></tr>
 <tr data-spot="r-fp"><td>ファンクションポイント法</td><td>機能の数と複雑さから規模を見積もる</td></tr>
 <tr><td>テスト工程</td><td>単体→結合→システム→運用（受入）テスト。V字モデルで対応する設計工程と対になる</td></tr>
+<tr data-spot="r-requirements"><td>機能要件と非機能要件</td><td>機能要件＝システムが何をするか（登録・照会・帳票出力など）。非機能要件＝どの程度うまくやるか（応答時間・可用性・セキュリティなど）。</td></tr>
+<tr data-spot="r-module-design"><td>モジュールの独立性</td><td>モジュールの独立性は、モジュール間の結合度を弱く、モジュール内の凝集度を強くすると高まる。</td></tr>
+<tr data-spot="r-test-design"><td>テストケースの設計</td><td>限界値分析＝有効範囲と無効範囲の境目の両側の値を選ぶ（18〜65が有効なら 17・18・65・66）。同値分割＝範囲ごとに代表値を1つ選ぶ。</td></tr>
+<tr data-spot="r-review"><td>レビューの手法</td><td>インスペクション＝モデレータが主導し、役割と基準を決めて欠陥を記録する公式のレビュー。ウォークスルー＝作成者が説明し、参加者が順に追って指摘する。</td></tr>
+<tr data-spot="r-agile"><td>アジャイル開発の手法</td><td>テスト駆動開発＝先に失敗するテストを書き、通る最小のコードを書き、リファクタリングする。ペアプログラミング＝二人一組で書く。CI＝頻繁に統合し自動でビルド・テストする。</td></tr>
+<tr data-spot="r-config-mgmt"><td>構成管理</td><td>構成管理＝成果物の版と変更を管理する。ベースライン＝承認された時点の成果物を基準として確定させたもので、以後の変更はここからの変更として管理する。</td></tr>
 </table></details>
 </div>
 <div class="card">
-<span id="fe-a-1102" class="unit-anchor" data-cover="full"></span><span id="fe-a-1201" class="unit-anchor" data-cover="full"></span><span id="fe-a-1202" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1301" class="unit-anchor" data-cover="partial"></span><span id="fe-a-2014" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-a-1101" class="unit-anchor" data-cover="full"></span><span id="fe-a-1102" class="unit-anchor" data-cover="full"></span><span id="fe-a-1201" class="unit-anchor" data-cover="full"></span><span id="fe-a-1202" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1301" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1302" class="unit-anchor" data-cover="full"></span><span id="fe-a-2013" class="unit-anchor" data-cover="full"></span><span id="fe-a-2014" class="unit-anchor" data-cover="partial"></span>
 <h3>経営戦略・法務</h3>
 <p class="onesum">SWOT・PPMから著作権まで、経営と法務の用語表です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
@@ -618,11 +633,17 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr data-spot="r-ppm"><td>PPM</td><td>市場成長率×市場占有率で4区分に分ける。花形＝高成長・高シェア、金のなる木＝低成長・高シェア、問題児＝高成長・低シェア、負け犬＝低成長・低シェア</td></tr>
 <tr data-spot="r-erp"><td>CRM / SCM / ERP</td><td>顧客関係／供給連鎖／基幹業務の統合管理</td></tr>
 <tr data-spot="r-sys-strategy"><td>SaaS／PaaS／IaaS</td><td>クラウドで借りる範囲の違い。SaaS＝アプリまで、PaaS＝開発・実行の基盤まで、IaaS＝サーバやネットワークなどの基盤だけ</td></tr>
+<tr data-spot="r-procurement"><td>調達の手順と提案評価</td><td>RFI＝情報提供の依頼。RFP＝要件を示して提案書を求める依頼。提案は評価項目ごとに「評点×重み」を合計して比べる。</td></tr>
+<tr data-spot="r-decision"><td>意思決定と期待値</td><td>期待値＝各状況の確率×その状況の結果 の合計。期待値が最大の案を選ぶのが期待値基準。</td></tr>
+<tr data-spot="r-qc-tools"><td>業務分析の図</td><td>パレート図＝項目を多い順に並べた棒グラフに累積比率の折れ線を重ねた図。特性要因図＝結果と原因を魚の骨の形で整理。散布図＝2つの量の相関。管理図＝工程が安定しているかを管理限界線で見る。</td></tr>
 <tr data-spot="r-ip-law"><td>著作権</td><td>プログラムは著作物。著作者人格権は譲渡不可。職務著作の要件も頻出</td></tr>
 <tr data-spot="r-ind-property"><td>産業財産権</td><td>特許権・実用新案権・意匠権・商標権の4つで、特許庁への登録で権利が生まれる。著作権は登録しなくても創作した時点で生まれ、産業財産権には含まれない</td></tr>
 <tr data-spot="r-trade-secret"><td>不正競争防止法・個人情報保護法</td><td>営業秘密の3要件（秘密管理性・有用性・非公知性）。要配慮個人情報の扱い</td></tr>
 <tr><td>労働関連</td><td>労働者派遣（指揮命令は派遣先）と請負（指揮命令は請負側）の区別＝偽装請負問題</td></tr>
-</table></details>
+</table>
+<div class="keybox" data-spot="r-bep"><b>損益分岐点：</b>損益分岐点売上高＝固定費÷(1−変動費率)。変動費率＝変動費÷売上高。</div>
+<div class="keybox" data-spot="r-pl"><b>損益計算書の利益：</b>売上総利益＝売上高−売上原価。営業利益＝売上総利益−販売費及び一般管理費。経常利益＝営業利益＋営業外収益−営業外費用。</div>
+</details>
 </div>
 </div>
 <div class="grid2">
@@ -638,7 +659,7 @@ details.acc[open]>summary::after{content:"\25B4"}
 </table></details>
 </div>
 <div class="card">
-<span id="fe-a-1002" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-a-1002" class="unit-anchor" data-cover="partial"></span><span id="fe-a-1003" class="unit-anchor" data-cover="full"></span>
 <h3>システム監査</h3>
 <p class="onesum">監査人の独立性・監査手順・監査報告書など、システム監査の基本要点です。</p>
 <details class="acc"><summary>用語表を開く</summary><table>
@@ -646,6 +667,8 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>監査人の独立性</td><td>被監査部門から独立した立場を保つ。開発・運用に関与した本人は監査人にならない</td></tr>
 <tr><td>監査の手順</td><td>監査計画の立案 → 予備調査・本調査（監査証拠の収集・評価） → 監査報告書の提出 → フォローアップ（改善確認）</td></tr>
 <tr><td>監査報告書と改善命令</td><td>監査人は経営者へ報告・助言・勧告を行う。実際の改善指示・実施は経営者・被監査部門の責任</td></tr>
+<tr data-spot="r-internal-control"><td>内部統制</td><td>内部統制＝業務を適正に行うための仕組み。職務分掌＝入力・承認・支払などの担当を分け、一人で不正や誤りを完結できないようにする。</td></tr>
+<tr data-spot="r-it-governance"><td>ITガバナンス</td><td>ITガバナンス＝経営陣が組織の目的に沿ってITの利活用を評価し、指示し、モニタリングする仕組み。</td></tr>
 </table></details>
 </div>
 </div>
@@ -714,11 +737,10 @@ details.acc[open]>summary::after{content:"\25B4"}
 
 <!-- SUBJECT B -->
 <section id="subjectb">
-<span id="fe-b-0106" class="unit-anchor" data-cover="none"></span><span id="fe-b-2002" class="unit-anchor" data-cover="none"></span>
 <div class="sec-head"><span class="no">CH.B</span><h2>科目B入門 — 擬似言語は「変数表」で追う</h2></div>
 <div class="keypoints"><h3> この章の要点</h3><ul><li>科目Bは全20問。問1〜16が擬似言語、問17〜20が情報セキュリティの事例</li><li>擬似言語の配列は添字が1始まり。トレースは変数表を書いて追う</li><li>セキュリティの4問は落としにくい得点源。1問5分のペース配分で解く</li></ul></div>
 <div class="card">
-<span id="fe-b-0101" class="unit-anchor" data-cover="full"></span><span id="fe-b-2001" class="unit-anchor" data-cover="partial"></span>
+<span id="fe-b-0101" class="unit-anchor" data-cover="full"></span><span id="fe-b-2001" class="unit-anchor" data-cover="partial"></span><span id="fe-b-0106" class="unit-anchor" data-cover="full"></span><span id="fe-b-2002" class="unit-anchor" data-cover="full"></span>
 <h3>① 擬似言語の基本構造とトレース</h3>
 <p class="onesum">出題構成・擬似言語の記法・変数表を使ったトレースの基本です。</p>
 <details class="acc"><summary>くわしく読む（記法・トレース表の例）</summary>
@@ -745,6 +767,12 @@ details.acc[open]>summary::after{content:"\25B4"}
 <tr><td>1周目</td><td>1</td><td>70</td><td>70</td></tr>
 <tr><td>2周目</td><td>2</td><td>85</td><td>155</td></tr>
 <tr><td>3周目</td><td>3</td><td>60</td><td>215</td></tr>
+</table>
+<table>
+<tr><th style="width:30%">数値・ビット・オブジェクト</th><th>中身</th></tr>
+<tr data-spot="r-subb-bitop"><td>ビット操作の処理</td><td>x ∧ 1 で最下位ビットを取り出し、x &gt;&gt; 1 で1ビット右へずらす。これを x が0になるまで繰り返すと、1のビットを1つずつ数えられる。</td></tr>
+<tr data-spot="r-subb-gcd"><td>ユークリッドの互除法</td><td>最大公約数：(a, b) を (b, a mod b) に置き換え、b が0になったときの a が答え。</td></tr>
+<tr data-spot="r-subb-object"><td>クラスとオブジェクト</td><td>インスタンスはクラスから生成した実体で、メンバ変数はインスタンスごとに持つ。クラス型の変数の代入は参照の代入なので、同じインスタンスを指す。継承したクラスで再定義したメソッドは、実際のインスタンスの型のものが呼ばれる。</td></tr>
 </table>
 </details>
 </div>

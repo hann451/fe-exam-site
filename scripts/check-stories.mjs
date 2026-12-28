@@ -22,9 +22,16 @@ const SLUGS = [
   'stack-queue-list',
   'ds-basics',
   'recursion-tree',
+  'radix',
+  'pipeline',
+  'cache',
+  'availability',
+  'subnet',
+  'critical-path',
+  'breakeven',
 ];
 
-const VALID_LAYOUTS = new Set(['row', 'stack', 'tree', 'rooms', 'grid', 'code+boxes']);
+const VALID_LAYOUTS = new Set(['row', 'stack', 'tree', 'net', 'rooms', 'grid', 'code+boxes']);
 
 const errors = [];
 function fail(scope, msg) {
@@ -75,7 +82,6 @@ for (const slug of SLUGS) {
     continue;
   }
   if (!fs.existsSync(htmlPath)) fail(slug, `missing html file: ${htmlPath}`);
-  if (!fs.existsSync(legacyHtmlPath)) fail(slug, `missing legacy html file: ${legacyHtmlPath}`);
 
   // Check 10: HTML & core purity (no tabs, sliders, speed, legends, counters, tables)
   if (fs.existsSync(htmlPath)) {
@@ -107,6 +113,9 @@ for (const slug of SLUGS) {
   if (!story || story.slug !== slug) {
     fail(slug, 'story default export missing or slug mismatch');
     continue;
+  }
+  if (story.legacy !== false && !fs.existsSync(legacyHtmlPath)) {
+    fail(slug, `missing legacy html file: ${legacyHtmlPath}`);
   }
 
   const chapters = story.chapters || [];
@@ -150,6 +159,40 @@ for (const slug of SLUGS) {
     const scope = `${slug}/${ch.id}`;
     if (!VALID_LAYOUTS.has(ch.layout)) {
       fail(scope, `invalid layout: ${ch.layout}`);
+    }
+
+    // Layout-specific structural checks (net & grid)
+    if (ch.layout === 'net') {
+      const nodeIds = new Set((ch.items || []).filter((it) => it.type === 'node').map((it) => it.id));
+      for (const it of ch.items || []) {
+        if (it.type !== 'node') {
+          fail(scope, `net layout allows node items only (got ${it.type}:${it.id})`);
+          continue;
+        }
+        if (typeof it.x !== 'number' || typeof it.y !== 'number') {
+          fail(scope, `net node "${it.id}" must specify numeric x and y`);
+        }
+        for (const pid of it.parents || []) {
+          if (!nodeIds.has(pid)) {
+            fail(scope, `net node "${it.id}" references unknown parent "${pid}"`);
+          }
+        }
+      }
+    } else if (ch.layout === 'grid') {
+      const rows = ch.grid?.rows || 3;
+      const cols = ch.grid?.cols || 3;
+      const usedSquares = new Set();
+      for (const it of ch.items || []) {
+        if (it.row == null && it.col == null) continue;
+        if (it.row < 1 || it.row > rows || it.col < 1 || it.col > cols) {
+          fail(scope, `grid item "${it.id}" (${it.row},${it.col}) outside ${rows}x${cols}`);
+        }
+        const key = `${it.row},${it.col}`;
+        if (usedSquares.has(key)) {
+          fail(scope, `grid square (${key}) shared by multiple items including "${it.id}"`);
+        }
+        usedSquares.add(key);
+      }
     }
 
     // Check 5: max 8 items (9 for grid)

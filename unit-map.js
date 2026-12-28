@@ -57,9 +57,10 @@ const UNIT_MAP = {
     title: "情報量・符号化・誤り検出",
     anchor: "ch1",
     chapter: "第1章 基礎理論",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["情報量・符号化・誤り検出"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-info-amount"
   },
   "fe-b-0102": {
     title: "配列と文字列の走査",
@@ -108,9 +109,10 @@ const UNIT_MAP = {
     title: "論理回路と組込みの基礎",
     anchor: "ch2",
     chapter: "第2章 コンピュータシステム",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["論理回路と組込みの基礎"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-logic-circuit"
   },
   "fe-a-2002": {
     title: "システムの構成と処理形態",
@@ -149,17 +151,19 @@ const UNIT_MAP = {
     title: "ファイル管理・ミドルウェア・OSS",
     anchor: "ch2",
     chapter: "第2章 コンピュータシステム",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["ファイル管理・ミドルウェア・OSS"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-file-path"
   },
   "fe-a-2004": {
     title: "プログラム言語と言語処理系",
     anchor: "ch1",
     chapter: "第1章 基礎理論",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["プログラム言語と言語処理系"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-lang-processor"
   },
   "fe-b-0104": {
     title: "再帰と木の走査",
@@ -269,57 +273,64 @@ const UNIT_MAP = {
     title: "状態遷移・形式言語・制御の基礎",
     anchor: "ch1",
     chapter: "第1章 基礎理論",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["状態遷移・形式言語・制御の基礎"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-automaton"
   },
   "fe-a-2008": {
     title: "ユーザインタフェースとマルチメディア",
     anchor: "ch2",
     chapter: "第2章 コンピュータシステム",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["ユーザインタフェースとマルチメディア"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-image-size"
   },
   "fe-b-2002": {
     title: "数値計算とビット操作の処理",
     anchor: "subjectb",
     chapter: "科目B アルゴリズムとセキュリティ",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["数値計算とビット操作の処理"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-subb-bitop"
   },
   "fe-a-0801": {
     title: "開発工程・要件定義・設計",
     anchor: "ch6",
     chapter: "第6章 マネジメント・ストラテジ",
-    units: [],
-    learnCover: "partial",
-    quizCover: "none"
+    units: ["開発工程・要件定義・設計"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-requirements"
   },
   "fe-a-2009": {
     title: "テストとレビュー",
     anchor: "ch6",
     chapter: "第6章 マネジメント・ストラテジ",
-    units: [],
-    learnCover: "partial",
-    quizCover: "none"
+    units: ["テストとレビュー"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-test-design"
   },
   "fe-a-2010": {
     title: "開発手法と構成管理",
     anchor: "ch6",
     chapter: "第6章 マネジメント・ストラテジ",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["開発手法と構成管理"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-agile"
   },
   "fe-b-0106": {
     title: "クラスとオブジェクトの扱い",
     anchor: "subjectb",
     chapter: "科目B アルゴリズムとセキュリティ",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["クラスとオブジェクトの扱い"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-subb-object"
   },
   "fe-a-0901": {
     title: "プロジェクトマネジメントの全体像",
@@ -386,9 +397,10 @@ const UNIT_MAP = {
     title: "内部統制とITガバナンス",
     anchor: "ch6",
     chapter: "第6章 マネジメント・ストラテジ",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["内部統制とITガバナンス"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-internal-control"
   },
   "fe-a-1301": {
     title: "情報システム戦略と業務改善",
@@ -403,9 +415,10 @@ const UNIT_MAP = {
     title: "システム企画と調達",
     anchor: "ch6",
     chapter: "第6章 マネジメント・ストラテジ",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["システム企画と調達"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-procurement"
   },
   "fe-a-1201": {
     title: "経営戦略の分析手法",
@@ -436,17 +449,19 @@ const UNIT_MAP = {
     title: "企業活動と業務分析・意思決定",
     anchor: "ch6",
     chapter: "第6章 マネジメント・ストラテジ",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["企業活動と業務分析・意思決定"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-decision"
   },
   "fe-a-1101": {
     title: "会計・財務と損益分岐点",
     anchor: "ch6",
     chapter: "第6章 マネジメント・ストラテジ",
-    units: [],
-    learnCover: "none",
-    quizCover: "none"
+    units: ["会計・財務と損益分岐点"],
+    learnCover: "full",
+    quizCover: "full",
+    learnSpot: "r-bep"
   },
   "fe-a-1102": {
     title: "知的財産権",

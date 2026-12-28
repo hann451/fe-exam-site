@@ -115,6 +115,118 @@ const ANIM_MAP = {
     cases: {
       q16: { input: "3 4 + 5 ×", mode: "rpn", focus: "answer" }
     }
+  },
+  "radix": {
+    slug: "radix",
+    kind: "story",
+    title: "2進数と2の補数",
+    href: "anim/radix.html",
+    scenePath: "anim/stories/radix.js",
+    units: ["fe-a-0101"],
+    refs: ["r-radix", "r-twos-range"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q1: { chapter: "bin2dec" },
+      q2: { chapter: "hex" },
+      q3: { chapter: "range" }
+    }
+  },
+  "pipeline": {
+    slug: "pipeline",
+    kind: "story",
+    title: "パイプラインとCPUの速さ",
+    href: "anim/pipeline.html",
+    scenePath: "anim/stories/pipeline.js",
+    units: ["fe-a-0301"],
+    refs: ["r-pipeline", "r-cpu-perf", "r-interrupt"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q17: { chapter: "mips" },
+      q18: { chapter: "pipe" },
+      q20: { chapter: "interrupt" }
+    }
+  },
+  "cache": {
+    slug: "cache",
+    kind: "story",
+    title: "キャッシュと実効アクセス時間",
+    href: "anim/cache.html",
+    scenePath: "anim/stories/cache.js",
+    units: ["fe-a-0302"],
+    refs: ["r-mem-hierarchy", "r-cache-eat", "r-cache-write"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q21: { chapter: "eat" },
+      q22: { chapter: "writeback" },
+      q23: { chapter: "hitmiss" }
+    }
+  },
+  "availability": {
+    slug: "availability",
+    kind: "story",
+    title: "稼働率（直列と並列）",
+    href: "anim/availability.html",
+    scenePath: "anim/stories/availability.js",
+    units: ["fe-a-0401"],
+    refs: ["r-availability", "r-mtbf-mttr", "r-queue-model"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q12: { chapter: "mm1" },
+      q13: { chapter: "rho" },
+      q28: { chapter: "mtbf" },
+      q29: { chapter: "series" },
+      q30: { chapter: "parallel" }
+    }
+  },
+  "subnet": {
+    slug: "subnet",
+    kind: "story",
+    title: "サブネット（区切り方）",
+    href: "anim/subnet.html",
+    scenePath: "anim/stories/subnet.js",
+    units: ["fe-a-0602"],
+    refs: ["r-subnet"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q33: { chapter: "hosts" },
+      q34: { chapter: "mask" },
+      q35: { chapter: "network" },
+      q37: { chapter: "broadcast" }
+    }
+  },
+  "critical-path": {
+    slug: "critical-path",
+    kind: "story",
+    title: "クリティカルパス",
+    href: "anim/critical-path.html",
+    scenePath: "anim/stories/critical-path.js",
+    units: ["fe-a-0902"],
+    refs: ["r-arrow"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q79: { chapter: "paths" },
+      q80: { chapter: "wait" }
+    }
+  },
+  "breakeven": {
+    slug: "breakeven",
+    kind: "story",
+    title: "損益分岐点",
+    href: "anim/breakeven.html",
+    scenePath: "anim/stories/breakeven.js",
+    units: ["fe-a-1101"],
+    refs: ["r-bep"],
+    tier: "free",
+    status: "published",
+    cases: {
+      q139: { chapter: "formula" }
+    }
   }
 };
 

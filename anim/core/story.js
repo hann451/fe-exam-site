@@ -95,6 +95,7 @@ export function applyStep(prevState, step) {
       const id = step.id;
       s.hidden.delete(id);
       if (step.value !== undefined) s.values[id] = step.value;
+      if (step.focus) s.focus = id;
       break;
     }
     case 'hide': {
@@ -110,6 +111,7 @@ export function applyStep(prevState, step) {
     }
     case 'set': {
       s.values[step.id] = step.value;
+      if (step.focus) s.focus = step.id;
       break;
     }
     case 'swap': {
@@ -149,7 +151,7 @@ export function applyStep(prevState, step) {
       if (!s.tubes[tubeId]) s.tubes[tubeId] = [];
       s.hidden.delete(step.id);
       s.tubes[tubeId].push(step.id);
-      s.focus = removeFromFocus(s.focus, [step.id]);
+      s.focus = step.focus ? step.id : removeFromFocus(s.focus, [step.id]);
       break;
     }
     case 'pop': {
@@ -569,9 +571,13 @@ export function mountStory(rootEl, story) {
               <button type="button" class="story-end-secondary" id="storyReplayBtn">もう一度</button>
             </div>
           </section>
-          <div class="story-legacy-wrap">
+          ${
+            story.legacy !== false
+              ? `<div class="story-legacy-wrap">
             <a class="story-legacy-link" href="${escapeHtml(legacyHref)}">くわしい版（上級者向け）</a>
-          </div>
+          </div>`
+              : ''
+          }
         </main>
       </div>
     `;

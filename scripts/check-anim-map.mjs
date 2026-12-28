@@ -106,6 +106,20 @@ for (const [slug, entry] of Object.entries(animMap)) {
 
   // Import scene module and execute checks
   const mod = await import(pathToFileURL(path.join(siteDir, entry.scenePath)).href);
+  if (entry.kind === 'story') {
+    const story = mod.default;
+    if (!story || story.slug !== slug || !Array.isArray(story.chapters)) {
+      fail(slug, 'story module does not export a valid story object');
+      continue;
+    }
+    const chIds = new Set(story.chapters.map((c) => c.id));
+    for (const [caseKey, c] of Object.entries(entry.cases || {})) {
+      if (!c?.chapter || !chIds.has(c.chapter)) {
+        fail(slug, `story case "${caseKey}" references unknown chapter "${c?.chapter}"`);
+      }
+    }
+    continue;
+  }
   const scene =
     mod.default ||
     Object.values(mod).find((v) => v && typeof v === 'object' && typeof v.generate === 'function');

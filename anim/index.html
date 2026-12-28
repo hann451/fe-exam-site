@@ -63,7 +63,7 @@ h1{font-size:22px;margin:4px 0 6px;line-height:1.35}
 </div>
 <main class="wrap">
   <h1>動きで分かる解説</h1>
-  <p class="lead">基本情報技術者試験のアルゴリズムとデータ構造を、1ステップずつ見ます。</p>
+  <p class="lead">基本情報技術者試験の計算・仕組み・アルゴリズムを、1ステップずつ見ます。</p>
 
   <div class="published-grid" id="publishedList"></div>
 
@@ -94,6 +94,13 @@ const STORY_META = {
   'stack-queue-list': { title: 'スタック・キュー・連結リスト', goal: 'データの出し入れと、つなぎ方の違いを見ます。' },
   'ds-basics': { title: '配列とリスト・逆ポーランド記法', goal: '途中に1つ入れる手順と、式の計算手順を見ます。' },
   'recursion-tree': { title: '再帰と木のたどり方', goal: '自分を呼ぶ動きと、木をたどる3つの順番を見ます。' },
+  'radix': { title: '2進数と2の補数', goal: '2進数を10進数に直す方法と、負の数の表し方を見ます。' },
+  'pipeline': { title: 'パイプラインとCPUの速さ', goal: '命令を重ねて進める様子と、速さの計算を見ます。' },
+  'cache': { title: 'キャッシュと実効アクセス時間', goal: '近くの速い置き場を先に見る仕組みと、平均の時間の計算を見ます。' },
+  'availability': { title: '稼働率（直列と並列）', goal: '装置が動いている割合と、つなぎ方で変わる様子を見ます。' },
+  'subnet': { title: 'サブネット（区切り方）', goal: 'IPアドレスの最後の数を2進数で見て、区切り方を確かめます。' },
+  'critical-path': { title: 'クリティカルパス', goal: '作業の道すじを足して、全体の日数を決める道を見ます。' },
+  'breakeven': { title: '損益分岐点', goal: '売れた数で、損と利益が入れかわる点を見ます。' },
 };
 
 (async function () {

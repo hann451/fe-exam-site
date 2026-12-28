@@ -1,6 +1,6 @@
 /**
- * 共通「舞台」コンポーネント（6レイアウト対応）
- * row / stack / tree / rooms / grid / code+boxes
+ * 共通「舞台」コンポーネント（7レイアウト対応）
+ * row / stack / tree / net / rooms / grid / code+boxes
  * 高さ260px固定、色は3種（ふつう・注目・済み）、1ステップ600ms ease-in-out
  */
 
@@ -43,6 +43,11 @@ function calcRowLayout(chapter, state) {
     w = 48;
     h = 48;
     gap = 40;
+    fontSize = 20;
+  } else if (n >= 8) {
+    w = 38;
+    h = 54;
+    gap = 6;
     fontSize = 20;
   } else if (n >= 7) {
     w = 40;
@@ -104,12 +109,10 @@ function calcStackLayout(chapter, state) {
     return { rects, tubeBox: { x: 48, y: 92, w: 274, h: 76, kind: 'queue', label: tubeItem.label || '先頭' } };
   }
 
-  // Stack (optionally with expression cards at top)
+  // Stack (optionally with expression cards at top, or fixed capacity)
   const exprCards = chapter.items.filter((it) => it.expr !== undefined);
   const hasExpr = exprCards.length > 0;
-  const tubeBox = hasExpr
-    ? { x: 132, y: 102, w: 106, h: 142, kind: 'stack' }
-    : { x: 122, y: 40, w: 126, h: 196, kind: 'stack' };
+  const capacity = tubeItem?.capacity > 0 ? tubeItem.capacity : 0;
 
   if (hasExpr) {
     const ew = 44;
@@ -122,10 +125,26 @@ function calcStackLayout(chapter, state) {
   }
 
   const tubeIds = state.tubes[tubeItem?.id] || [];
-  const cw = hasExpr ? 76 : 92;
-  const ch = hasExpr ? 36 : 46;
-  const cg = 8;
-  const bottomY = tubeBox.y + tubeBox.h - 10;
+  let cw = hasExpr ? 76 : 92;
+  let ch = hasExpr ? 36 : 46;
+  let cg = 8;
+  let tubeBox;
+  let bottomY;
+
+  if (capacity > 0 && !hasExpr) {
+    ch = 44;
+    cg = 8;
+    bottomY = 236;
+    const tubeBottom = bottomY + 8;
+    const tubeTop = bottomY - capacity * ch - (capacity - 1) * cg - 4;
+    tubeBox = { x: 122, y: tubeTop, w: 126, h: tubeBottom - tubeTop, kind: 'stack' };
+  } else {
+    tubeBox = hasExpr
+      ? { x: 132, y: 102, w: 106, h: 142, kind: 'stack' }
+      : { x: 122, y: 40, w: 126, h: 196, kind: 'stack' };
+    bottomY = tubeBox.y + tubeBox.h - 10;
+  }
+
   tubeIds.forEach((id, idx) => {
     rects.set(id, {
       x: 185 - cw / 2,
@@ -137,6 +156,18 @@ function calcStackLayout(chapter, state) {
   });
 
   return { rects, tubeBox };
+}
+
+function calcNetLayout(chapter) {
+  const rects = new Map();
+  for (const it of chapter.items) {
+    if (it.type === 'node') {
+      const px = it.x ?? 185;
+      const py = it.y ?? 130;
+      rects.set(it.id, { x: px - 22, y: py - 22, w: 44, h: 44, cx: px, cy: py, r: 22, fontSize: 18, isNode: true });
+    }
+  }
+  return { rects };
 }
 
 function calcTreeLayout(chapter) {
@@ -167,10 +198,11 @@ function calcRoomsLayout(chapter, state) {
       (b) => b.type === 'box' && b.room === r.id && !state.hidden.has(b.id)
     );
     roomBoxes.forEach((b, bi) => {
+      const wideRoom = roomBoxes.length === 1 && (r.label || '').length >= 6;
       rects.set(b.id, {
-        x: rx + 112 + bi * 86,
+        x: wideRoom ? rx + 186 : rx + 112 + bi * 86,
         y: y + (rh - 38) / 2,
-        w: 78,
+        w: wideRoom ? 86 : 78,
         h: 38,
         fontSize: 16,
         isBox: true,
@@ -191,31 +223,67 @@ function calcRoomsLayout(chapter, state) {
   return { rects };
 }
 
-function calcGridLayout(chapter) {
-  const rects = new Map();
-  const size = 50;
+function calcGridMetrics(chapter) {
   const gap = 6;
-  const startX = 104;
-  const startY = 56;
+  if (!chapter.grid) {
+    return {
+      rows: 3,
+      cols: 3,
+      rowLabels: ['1', '2', '3'],
+      colLabels: ['1', '2', '3'],
+      size: 50,
+      gap,
+      startX: 104,
+      startY: 56,
+      fontSize: 20,
+      isCustom: false,
+    };
+  }
+  const rows = chapter.grid.rows || 3;
+  const cols = chapter.grid.cols || 3;
+  const size = Math.min(50, Math.floor((370 - 64 - 8) / cols) - gap);
+  const totalW = cols * size + Math.max(0, cols - 1) * gap;
+  const totalH = rows * size + Math.max(0, rows - 1) * gap;
+  const startX = Math.max(64, Math.round((370 - totalW + 48) / 2));
+  const startY = Math.max(48, Math.round((260 - totalH) / 2) + 8);
+  return {
+    rows,
+    cols,
+    rowLabels: chapter.grid.rowLabels || Array.from({ length: rows }, (_, i) => String(i + 1)),
+    colLabels: chapter.grid.colLabels || Array.from({ length: cols }, (_, i) => String(i + 1)),
+    size,
+    gap,
+    startX,
+    startY,
+    fontSize: size < 48 ? 16 : 20,
+    isCustom: true,
+  };
+}
+
+function calcGridLayout(chapter) {
+  const m = calcGridMetrics(chapter);
+  const rects = new Map();
   for (const it of chapter.items) {
     if (it.row != null && it.col != null) {
       rects.set(it.id, {
-        x: startX + (it.col - 1) * (size + gap),
-        y: startY + (it.row - 1) * (size + gap),
-        w: size,
-        h: size,
-        fontSize: 20,
+        x: m.startX + (it.col - 1) * (m.size + m.gap),
+        y: m.startY + (it.row - 1) * (m.size + m.gap),
+        w: m.size,
+        h: m.size,
+        fontSize: m.fontSize,
       });
     }
   }
-  return { rects, startX, startY, size, gap };
+  return { rects, ...m };
 }
 
 function calcCodeBoxesLayout(chapter, state) {
   const rects = new Map();
   const lines = chapter.items.filter((it) => it.type === 'line');
+  const lineStep = lines.length <= 3 ? 30 : 24;
+  const lineStartY = lines.length <= 3 ? 30 : 14;
   lines.forEach((ln, idx) => {
-    rects.set(ln.id, { x: 18, y: 14 + idx * 24, w: 334, h: 22, isLine: true, lineNum: idx + 1 });
+    rects.set(ln.id, { x: 18, y: lineStartY + idx * lineStep, w: 334, h: 22, isLine: true, lineNum: idx + 1 });
   });
   const boxes = chapter.items.filter((it) => it.type === 'box' && !state.hidden.has(it.id));
   const bw = 90;
@@ -304,10 +372,65 @@ export function createStage(wrapEl, chapter) {
       });
       bgLayer.appendChild(tourPath);
     }
+  } else if (chapter.layout === 'net') {
+    const byId = new Map(chapter.items.map((it) => [it.id, it]));
+    const r = 22;
+    for (const it of chapter.items) {
+      if (it.type !== 'node' || !Array.isArray(it.parents)) continue;
+      for (const pid of it.parents) {
+        const p = byId.get(pid);
+        if (!p) continue;
+        const dx = it.x - p.x;
+        const dy = it.y - p.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const padFrom = r + 2;
+        const padTo = r + 5;
+        bgLayer.appendChild(svgEl('line', {
+          x1: p.x + (dx / dist) * padFrom,
+          y1: p.y + (dy / dist) * padFrom,
+          x2: it.x - (dx / dist) * padTo,
+          y2: it.y - (dy / dist) * padTo,
+          class: 'st-arrow-line',
+          'marker-end': 'url(#st-arrowhead)',
+        }));
+      }
+    }
   } else if (chapter.layout === 'grid') {
-    for (let k = 1; k <= 3; k += 1) {
-      bgLayer.appendChild(svgEl('text', { x: 104 + (k - 1) * 56 + 25, y: 42, class: 'st-sub-text' }, k));
-      bgLayer.appendChild(svgEl('text', { x: 86, y: 56 + (k - 1) * 56 + 28, class: 'st-sub-text' }, k));
+    const gm = calcGridMetrics(chapter);
+    for (let c = 0; c < gm.cols; c += 1) {
+      const colTxt = gm.colLabels[c] ?? String(c + 1);
+      bgLayer.appendChild(svgEl('text', {
+        x: gm.startX + c * (gm.size + gm.gap) + gm.size / 2,
+        y: gm.startY - 14,
+        class: 'st-sub-text',
+      }, colTxt));
+    }
+    for (let r = 0; r < gm.rows; r += 1) {
+      const rowTxt = gm.rowLabels[r] ?? String(r + 1);
+      bgLayer.appendChild(svgEl('text', {
+        x: gm.startX - 10,
+        y: gm.startY + r * (gm.size + gm.gap) + gm.size / 2 + 4,
+        class: 'st-sub-text',
+        style: 'text-anchor:end',
+      }, rowTxt));
+    }
+    if (gm.isCustom) {
+      for (let r = 0; r < gm.rows; r += 1) {
+        for (let c = 0; c < gm.cols; c += 1) {
+          bgLayer.appendChild(svgEl('rect', {
+            x: gm.startX + c * (gm.size + gm.gap),
+            y: gm.startY + r * (gm.size + gm.gap),
+            width: gm.size,
+            height: gm.size,
+            rx: 8,
+            fill: 'none',
+            stroke: 'var(--s-line)',
+            'stroke-width': 1,
+            'stroke-dasharray': '3 3',
+            opacity: 0.55,
+          }));
+        }
+      }
     }
   }
 
@@ -356,10 +479,15 @@ export function createStage(wrapEl, chapter) {
     } else if (it.type === 'room') {
       g.appendChild(svgEl('rect', { x: 0, y: 0, width: 290, height: 74, rx: 12, class: 'st-room-rect' }));
       g.appendChild(svgEl('text', { x: 14, y: 22, class: 'st-room-title' }, it.label));
-    } else if (it.type === 'node' && chapter.layout === 'tree') {
+    } else if (it.type === 'node' && (chapter.layout === 'tree' || chapter.layout === 'net')) {
+      const valStr = String(it.value ?? it.label ?? '');
+      const fs = chapter.layout === 'net' && valStr.length >= 4 ? 16 : 18;
       g.appendChild(svgEl('circle', { cx: 22, cy: 22, r: 22, class: 'st-card-rect' }));
-      g.appendChild(svgEl('text', { x: 22, y: 22, 'font-size': 18, class: 'st-card-text' }, it.value ?? it.label));
+      g.appendChild(svgEl('text', { x: 22, y: 22, 'font-size': fs, class: 'st-card-text' }, valStr));
       g.appendChild(svgEl('text', { x: 35, y: 9, class: 'st-done-mark' }, '✓'));
+      if (chapter.layout === 'net' && it.sub !== undefined) {
+        g.appendChild(svgEl('text', { x: 22, y: 56, class: 'st-sub-text' }, it.sub));
+      }
       const badgeG = svgEl('g', { opacity: 0, class: 'st-badge' });
       badgeG.appendChild(svgEl('circle', { cx: 39, cy: 5, r: 10, class: 'st-badge-circle' }));
       badgeG.appendChild(svgEl('text', { x: 39, y: 5, class: 'st-badge-text' }, ''));
@@ -370,7 +498,7 @@ export function createStage(wrapEl, chapter) {
       const doneMark = svgEl('text', { x: 38, y: 12, class: 'st-done-mark' }, '✓');
       g.append(rect, valText, doneMark);
       if (it.type === 'box') {
-        const lbl = svgEl('text', { x: 10, y: -6, class: 'st-sub-text', style: 'text-anchor:start' }, it.label || it.id);
+        const lbl = svgEl('text', { x: 8, y: -9, class: 'st-sub-text', style: 'text-anchor:start' }, it.label || it.id);
         g.appendChild(lbl);
       }
     }
@@ -402,6 +530,7 @@ export function createStage(wrapEl, chapter) {
     if (chapter.layout === 'row') layoutInfo = calcRowLayout(chapter, state);
     else if (chapter.layout === 'stack') layoutInfo = calcStackLayout(chapter, state);
     else if (chapter.layout === 'tree') layoutInfo = calcTreeLayout(chapter);
+    else if (chapter.layout === 'net') layoutInfo = calcNetLayout(chapter);
     else if (chapter.layout === 'rooms') layoutInfo = calcRoomsLayout(chapter, state);
     else if (chapter.layout === 'grid') layoutInfo = calcGridLayout(chapter);
     else layoutInfo = calcCodeBoxesLayout(chapter, state);
@@ -434,7 +563,16 @@ export function createStage(wrapEl, chapter) {
         } else if (it.type === 'room') {
           const rr = g.querySelector('.st-room-rect');
           if (rr) rr.setAttribute('height', String(r.h));
-        } else if (it.type === 'node' && chapter.layout === 'tree') {
+        } else if (it.type === 'node' && (chapter.layout === 'tree' || chapter.layout === 'net')) {
+          const txt = g.querySelector('.st-card-text');
+          if (txt) {
+            const v = state.values[it.id];
+            const strVal = v !== undefined ? String(v) : String(it.value ?? it.label ?? '');
+            txt.textContent = strVal;
+            if (chapter.layout === 'net') {
+              txt.setAttribute('font-size', strVal.length >= 4 ? '16' : '18');
+            }
+          }
           const bVal = state.badges[it.id];
           const bg = g.querySelector('.st-badge');
           if (bg) {
@@ -454,9 +592,12 @@ export function createStage(wrapEl, chapter) {
           if (txt) {
             txt.setAttribute('x', String(r.w / 2));
             txt.setAttribute('y', String(r.h / 2));
-            txt.setAttribute('font-size', String(r.fontSize || 20));
             const v = state.values[it.id];
-            txt.textContent = v !== undefined ? String(v) : String(it.value ?? '');
+            const strVal = v !== undefined ? String(v) : String(it.value ?? '');
+            let fs = r.fontSize || 20;
+            if (r.isBox && strVal.length > 6) fs = 16;
+            txt.setAttribute('font-size', String(fs));
+            txt.textContent = strVal;
           }
           if (doneMark) {
             doneMark.setAttribute('x', String(r.w - 10));
@@ -496,19 +637,25 @@ export function createStage(wrapEl, chapter) {
       line.setAttribute('opacity', '1');
     }
 
-    // Update index labels (row layout)
+    // Update index / sub labels (row layout)
     if (chapter.layout === 'row' && labelEls.length > 0) {
+      const itemsById = new Map(chapter.items.map((it) => [it.id, it]));
       const labelsItem = chapter.items.find((it) => it.type === 'labels');
       const showAllLabels = labelsItem && !state.hidden.has(labelsItem.id);
       const { rowIds } = layoutInfo;
       labelEls.forEach((lbl, idx) => {
         const id = rowIds[idx];
         const r = id ? rects.get(id) : null;
-        const showThis = r && (showAllLabels || (chapter.showFocusIndex && focusIds.includes(id)));
+        const showThis = r && (
+          showAllLabels ||
+          (chapter.showFocusIndex && focusIds.includes(id)) ||
+          (chapter.showFocusSub && focusIds.includes(id))
+        );
         if (showThis) {
+          const it = itemsById.get(id);
           lbl.setAttribute('x', String(r.x + r.w / 2));
           lbl.setAttribute('y', String(r.y + r.h + 16));
-          lbl.textContent = String(idx + 1);
+          lbl.textContent = it?.sub !== undefined ? String(it.sub) : String(idx + 1);
           lbl.setAttribute('opacity', '1');
         } else {
           lbl.setAttribute('opacity', '0');
@@ -523,6 +670,7 @@ export function createStage(wrapEl, chapter) {
       const minY = Math.min(...fRects.map((r) => r.y));
       const maxX = Math.max(...fRects.map((r) => r.x + r.w));
       const maxY = Math.max(...fRects.map((r) => r.y + r.h));
+      const hasBoxFocus = fRects.some((r) => r.isBox);
       const pad = 5;
       const fw = maxX - minX + pad * 2;
       const fh = maxY - minY + pad * 2;
@@ -530,7 +678,7 @@ export function createStage(wrapEl, chapter) {
       focusRect.setAttribute('width', String(fw));
       focusRect.setAttribute('height', String(fh));
       focusArrow.setAttribute('x', String(fw / 2));
-      focusArrow.setAttribute('y', '-8');
+      focusArrow.setAttribute('y', hasBoxFocus ? '-18' : '-8');
       focusGroup.setAttribute('opacity', '1');
     } else {
       focusGroup.setAttribute('opacity', '0');
