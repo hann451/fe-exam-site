@@ -11,7 +11,7 @@ export const GLOSSARY = [
   { term: '比較回数', paraphrase: '比べた回数', accept: ['比べた回数'] },
   { term: '配列', paraphrase: '箱の並び', accept: ['箱の並び', '箱が並', '箱がすき間なく並', '箱が縦横に並'] },
   { term: '添字', paraphrase: '何番目か', accept: ['何番目か', '番号'] },
-  { term: '要素', paraphrase: '中身', accept: ['中身'], ignore: /基本的要素|6つの要素|②の要素|要素は6つ|要素の側/g },
+  { term: '要素', paraphrase: '中身', accept: ['中身'], ignore: /基本的要素|6つの要素|②の要素|要素は6つ|要素の側|多要素|二要素|[12]要素/g },
   { term: '変数', paraphrase: '名前つきの箱', accept: ['名前つきの箱'] },
   { term: '←', paraphrase: '箱に入れる', accept: ['箱に入れる'] },
   { term: '探索', paraphrase: '探すこと', accept: ['探す', '探すこと', '探し'] },

@@ -200,8 +200,8 @@ for (const slug of SLUGS) {
   if (basicCount < 2 || basicCount > 4) {
     fail(slug, `P7: basic chapters count must be 2..4 (got ${basicCount})`);
   }
-  if (advCount > 2) {
-    fail(slug, `P7: advanced chapters count must be 0..2 (got ${advCount})`);
+  if (advCount > 6) {
+    fail(slug, `P7: advanced chapters count must be 0..6 (got ${advCount})`);
   }
 
   const chapterIds = new Set(chapters.map((c) => c.id));

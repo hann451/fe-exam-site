@@ -80,5 +80,31 @@ export default {
         s.done.has('nC') &&
         s.focus === null,
     },
+    {
+      id: 'dummy',
+      title: 'ダミー作業（点線の矢印）',
+      level: 'advanced',
+      layout: 'net',
+      context: '矢印の図で、つなぎ方だけを表したい場面があります。',
+      ask: 'C に「B も待つ」を足すには？',
+      items: [
+        { type: 'node', id: 'n0', value: '①', x: 40, y: 130 },
+        { type: 'node', id: 'n1', value: '②', x: 185, y: 60, parents: ['n0'], sub: 'A の後' },
+        { type: 'node', id: 'n2', value: '③', x: 185, y: 200, parents: ['n0'], sub: 'B の後' },
+        { type: 'node', id: 'n3', value: '④', x: 330, y: 130, parents: ['n1', 'n2'] },
+        { type: 'edge', id: 'dm', from: 'n2', to: 'n1', label: '0日', hidden: true },
+      ],
+      steps: [
+        { op: 'note', say: 'C は A と B の後、D は B の後だけ' },
+        { op: 'focus', id: 'n1', say: '② から C が始まる', why: 'C の前には、A が終わる必要がある' },
+        { op: 'focus', id: 'n2', say: 'B は ③ で終わる', why: 'D は B だけを待つので、別の点にする' },
+        { op: 'show', id: 'dm', focus: true, say: '③→② に点線の矢印を引く', why: 'C が B も待つことを表すため' },
+        { op: 'focus', id: 'dm', say: 'この点線がダミー。作業時間は0', why: '順番だけを表し、仕事はしない' },
+        { op: 'done', ids: ['n1', 'n3'], say: 'C は A と B の両方を待つ', why: '点線を通って、B の終わりが届く' },
+      ],
+      learned: 'ダミーは時間0の点線。順番だけを表す',
+      sowhat: 'ダミーは日数に足さない。合流の待ちにだけ使う。',
+      expectEnd: (s) => !s.hidden.has('dm') && s.done.has('n3'),
+    },
   ],
 };

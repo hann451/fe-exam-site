@@ -174,5 +174,36 @@ export default {
       sowhat: '前から見る（線形探索）なら最大1000回。約100倍の差になる。',
       expectEnd: (s) => s.values.cnt === '約10回',
     },
+    {
+      id: 'fast-sort',
+      title: 'クイック・マージソートと併合',
+      level: 'advanced',
+      layout: 'rooms',
+      context: '半分ずつ並べた2つの列を、1つにまとめる手順です。',
+      ask: '1,4 と 2 を1列にまとめる手順は？',
+      items: [
+        { type: 'room', id: 'C', label: '結果' },
+        { type: 'room', id: 'B', label: '配列B' },
+        { type: 'room', id: 'A', label: '配列A' },
+        { type: 'card', id: 'x1', value: 1, room: 'A' },
+        { type: 'card', id: 'x4', value: 4, room: 'A' },
+        { type: 'card', id: 'y2', value: 2, room: 'B' },
+      ],
+      steps: [
+        { op: 'focus', id: 'x1', say: 'A の先頭1と B の先頭2を比べる', why: '並んだ（整列）済みで先頭が最小' },
+        { op: 'move', id: 'x1', to: 'C', focus: true, say: '小さい1を結果へ', why: '2つの中の最小が決まったため' },
+        { op: 'focus', id: 'x4', say: '次は A の4と B の2', why: '取った側だけ先頭が1つ進む' },
+        { op: 'move', id: 'y2', to: 'C', focus: true, say: '小さい2を結果へ', why: '4より2が小さいため' },
+        { op: 'move', id: 'x4', to: 'C', focus: true, say: 'B が空。残りの4をそのまま', why: '残りは並び済みなので比べない' },
+        { op: 'done', ids: ['x1', 'y2', 'x4'], say: '結果は 1, 2, 4', why: '先頭どうしを比べるだけで済んだ' },
+      ],
+      learned: '並び済みの2列は、先頭どうしの小さい方から取る',
+      sowhat: 'マージソートは常にn log n、クイックソートは基準で分け最悪n²。',
+      expectEnd: (s) =>
+        s.boxRoom.x1 === 'C' &&
+        s.boxRoom.y2 === 'C' &&
+        s.boxRoom.x4 === 'C' &&
+        s.done.size === 3,
+    },
   ],
 };

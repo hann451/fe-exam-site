@@ -90,5 +90,37 @@ export default {
       sowhat: 'どちらも発注者は作業者に直接指示できない。指示できるのは派遣。',
       expectEnd: (s) => s.values.ur === '完成の責任 あり' && s.values.jr === '完成の責任 なし',
     },
+    {
+      id: 'weighted',
+      title: '重み付け評価と選定基準',
+      level: 'advanced',
+      layout: 'code+boxes',
+      context: '業者の提案を、先に決めた基準で公平に選ぶ方法です。',
+      ask: '項目の重要度を掛けると、どの社が選ばれる？',
+      hint: 'A社 4・2・5点／B社 3・5・3点',
+      items: [
+        { type: 'line', id: 'l1', text: '機能 重み3' },
+        { type: 'line', id: 'l2', text: '価格 重み2' },
+        { type: 'line', id: 'l3', text: '実績 重み1' },
+        { type: 'box', id: 'a', label: 'A社', value: '', hidden: true },
+        { type: 'box', id: 'b', label: 'B社', value: '', hidden: true },
+        { type: 'box', id: 'c', label: 'C社', value: '?' },
+      ],
+      steps: [
+        { op: 'cursor', line: 1, say: '先に項目と倍率（重要度）を決める', why: '提案を見てから変えると不公平' },
+        { op: 'focus', id: 'c', say: 'C社は必須の条件を満たさない', why: '最低条件で先にふるい落とすため' },
+        { op: 'set', id: 'c', value: '対象外', focus: true, say: 'C社は採点しない', why: '足切りに落ちた案は比べないため' },
+        { op: 'show', id: 'a', value: 21, focus: true, say: 'A社 4×3＋2×2＋5×1＝21', why: '点に倍率を掛けて足すため' },
+        { op: 'show', id: 'b', value: 22, focus: true, say: 'B社 3×3＋5×2＋3×1＝22', why: '同じ倍率で比べるため' },
+        { op: 'done', ids: ['b'], say: '合計点が高い B社を選ぶ', why: '決めた基準どおりに選ぶため' },
+      ],
+      learned: '倍率は事前に決め、足切り後に点×倍率の合計で比べる',
+      sowhat: '評価点×重要度を全項目足す。必須要件を満たさない案は点が高くても選ばない。',
+      expectEnd: (s) =>
+        s.values.c === '対象外' &&
+        s.values.a === 21 &&
+        s.values.b === 22 &&
+        s.done.has('b'),
+    },
   ],
 };

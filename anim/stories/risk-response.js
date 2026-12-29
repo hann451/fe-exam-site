@@ -122,5 +122,33 @@ export default {
       sowhat: '選択肢の行動をこの4語に言いかえると、分類がすぐ決まる。',
       expectEnd: (s) => s.values.j4 === '受容' && s.focus === 'j4',
     },
+    {
+      id: 'ale-cost',
+      title: '年間予想損失額と対策費用',
+      level: 'advanced',
+      layout: 'code+boxes',
+      context: 'リスクの大きさを、1年あたりの金額にして比べます。',
+      ask: '年30万円の対策は、やる価値がある？',
+      items: [
+        { type: 'box', id: 'loss', label: '1回の損失', value: '200万' },
+        { type: 'box', id: 'freq', label: '年の回数', value: 0.5 },
+        { type: 'box', id: 'ale', label: '1年の損', value: '', hidden: true },
+        { type: 'box', id: 'cost', label: '対策費', value: '', hidden: true },
+        { type: 'box', id: 'total', label: '対策後の合計', value: '', hidden: true },
+      ],
+      steps: [
+        { op: 'focus', id: 'loss', say: '1回起きると200万円の損', why: 'まず1回あたりの大きさを見る' },
+        { op: 'show', id: 'ale', value: '100万', focus: true, say: '200万×0.5＝100万円', why: '大きさ×回数で1年の損を出す' },
+        { op: 'show', id: 'cost', value: '30万', focus: true, say: '対策に年30万円かかる', why: '対策にもお金がかかるため' },
+        { op: 'set', id: 'freq', value: 0.1, focus: true, say: '対策で年0.1回に減る', why: '起きにくくするのが対策の効果' },
+        { op: 'set', id: 'ale', value: '20万', focus: true, say: '200万×0.1＝20万円', why: '減った回数でかけ直すため' },
+        { op: 'show', id: 'total', value: '50万', focus: true, say: '30万＋20万＝50万円', why: '対策費と残る損を合わせて比べる' },
+        { op: 'done', ids: ['total'], say: '100万より安いので対策する', why: '合計が小さい方を選ぶため' },
+      ],
+      learned: '年間の損＝1回の損×回数。対策費と足して比べる',
+      sowhat: '対策しない場合の損と、対策費＋残る損を比べる。小さい方が正解。',
+      expectEnd: (s) =>
+        s.values.ale === '20万' && s.values.total === '50万' && s.done.has('total'),
+    },
   ],
 };

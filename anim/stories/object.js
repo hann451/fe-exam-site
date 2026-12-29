@@ -77,5 +77,69 @@ export default {
       sowhat: '名前つきの箱（変数）の型ではなく、作った型で決まる。total は22。',
       expectEnd: (s) => s.badges.sh === '0' && s.badges.re === '6' && s.badges.sq === '16',
     },
+    {
+      id: 'class-ref-encap',
+      title: 'クラス変数とカプセル化',
+      level: 'advanced',
+      layout: 'rooms',
+      context: '同じ設計図から作った実体が、箱を共有するかの話です。',
+      ask: 'total と n は、それぞれいくつになる？',
+      items: [
+        { type: 'room', id: 'rb', label: '実体 b' },
+        { type: 'room', id: 'ra', label: '実体 a' },
+        { type: 'room', id: 'cls', label: '設計図（クラス）' },
+        { type: 'box', id: 'total', label: 'total', value: 0, room: 'cls' },
+        { type: 'box', id: 'an', label: 'n', value: 0, room: 'ra' },
+        { type: 'box', id: 'bn', label: 'n', value: 0, room: 'rb' },
+      ],
+      steps: [
+        { op: 'set', id: 'an', value: 1, focus: true, say: 'a.add() で a の n が1', why: 'n は実体ごとに別の箱だから' },
+        { op: 'set', id: 'total', value: 1, focus: true, say: '共有の total も1', why: 'total は設計図に1つだけの箱' },
+        { op: 'set', id: 'bn', value: 1, focus: true, say: 'b.add() で b の n が1', why: 'b の n は a と別に数えるため' },
+        { op: 'set', id: 'total', value: 2, focus: true, say: 'total は2になった', why: 'a も b も同じ箱に足すため' },
+        { op: 'focus', id: 'an', say: 'a.n に −5 と直接は書けない', why: 'n は外から触れない（非公開）' },
+        { op: 'focus', id: 'an', say: 'a.set(−5) は負の数をはじく', why: '中身はメソッドで検査して守るため' },
+        { op: 'done', ids: ['total', 'an', 'bn'], say: 'total は2、n はどちらも1', why: '共有は1つ、実体の箱は別々だから' },
+      ],
+      learned: 'クラス（設計図）の箱は全員で1つ、実体ごとは別',
+      sowhat: '共有の箱は全員の操作で増える。引数への再代入は呼出し元に効かない。',
+      expectEnd: (s) =>
+        s.values.total === 2 &&
+        s.values.an === 1 &&
+        s.values.bn === 1 &&
+        s.done.size === 3,
+    },
+    {
+      id: 'node-list',
+      title: 'Node参照でつなぐリスト挿入',
+      level: 'advanced',
+      layout: 'net',
+      context: 'Node が次の Node の場所（参照）を持って、列を作ります。',
+      ask: 'C を A と B の間に入れる代入の順は？',
+      items: [
+        { type: 'node', id: 'a', value: 'A', x: 60, y: 90 },
+        { type: 'node', id: 'b', value: 'B', x: 300, y: 90 },
+        { type: 'node', id: 'c', value: 'C', x: 180, y: 190, hidden: true },
+        { type: 'edge', id: 'ab', from: 'a', to: 'b', label: 'next' },
+        { type: 'edge', id: 'cb', from: 'c', to: 'b', hidden: true },
+        { type: 'edge', id: 'ac', from: 'a', to: 'c', hidden: true },
+      ],
+      steps: [
+        { op: 'focus', id: 'ab', say: 'A の next は B を指す', why: 'まず今のつながりを確かめる' },
+        { op: 'show', id: 'c', focus: true, say: '新しい Node C を作る', why: 'A と B の間に入れるため' },
+        { op: 'show', id: 'cb', focus: true, say: 'C.next ← A.next（B）', why: 'Bの場所を先にCの箱に入れる' },
+        { op: 'hide', id: 'ab', say: 'A から B への矢印を外す', why: 'A の next を付け替えるため' },
+        { op: 'show', id: 'ac', focus: true, say: 'A.next ← C', why: 'これで A→C→B とつながる' },
+        { op: 'done', ids: ['a', 'c', 'b'], say: '先頭からたどると A, C, B', why: 'next を順に追えば全部回れる' },
+      ],
+      learned: '新しい方の next を先につなぎ、次に前の next を替える',
+      sowhat: '順を逆にすると B の場所を失う。代入2行の順番を問う問題はこれで決まる。',
+      expectEnd: (s) =>
+        !s.hidden.has('c') &&
+        s.hidden.has('ab') &&
+        !s.hidden.has('cb') &&
+        !s.hidden.has('ac') &&
+        s.done.size === 3,
+    },
   ],
 };

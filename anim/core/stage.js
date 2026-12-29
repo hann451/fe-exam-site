@@ -333,11 +333,70 @@ function calcTreeLayout(chapter) {
 function calcRoomsLayout(chapter, state) {
   const allRooms = chapter.items.filter((it) => it.type === 'room');
   const visibleRooms = allRooms.filter((r) => !state.hidden.has(r.id));
+  const movableItems = chapter.items.filter((b) => b.type === 'box' || b.type === 'card');
+  const hasStaging = movableItems.some((b) => !b.room);
   const rects = new Map();
   const maxBoxesInAnyRoom = allRooms.reduce((mx, r) => {
-    const cnt = chapter.items.filter((b) => b.type === 'box' && (state.boxRoom?.[b.id] ?? b.room) === r.id).length;
+    const cnt = movableItems.filter((b) => (state.boxRoom?.[b.id] ?? b.room) === r.id).length;
     return Math.max(mx, cnt);
   }, 0);
+
+  if (hasStaging) {
+    // W3 N1: unplaced cards/boxes sit in a top staging tray; rooms sit below it
+    const unplaced = movableItems.filter((b) => !(state.boxRoom?.[b.id] ?? b.room) && !state.hidden.has(b.id));
+    const stCount = unplaced.length;
+    if (stCount > 0) {
+      const sGap = 8;
+      const sw = Math.min(96, Math.floor((342 - (stCount - 1) * sGap) / stCount));
+      const sh = 36;
+      const totalW = stCount * sw + (stCount - 1) * sGap;
+      const startX = (370 - totalW) / 2;
+      unplaced.forEach((b, i) => {
+        rects.set(b.id, {
+          x: startX + i * (sw + sGap),
+          y: 12,
+          w: sw,
+          h: sh,
+          fontSize: sw < 76 ? 12 : 13.5,
+          isBox: true,
+        });
+      });
+    }
+    const rx = 14;
+    const rw = 342;
+    const rh = allRooms.length >= 3 ? 58 : 84;
+    const gap = allRooms.length >= 3 ? 8 : 12;
+    const baseY = 252;
+    visibleRooms.forEach((r, idx) => {
+      const y = baseY - (idx + 1) * rh - idx * gap;
+      rects.set(r.id, { x: rx, y, w: rw, h: rh, isRoom: true });
+      const roomBoxes = movableItems.filter(
+        (b) => (state.boxRoom?.[b.id] ?? b.room) === r.id && !state.hidden.has(b.id)
+      );
+      if (roomBoxes.length > 0) {
+        const bGap = 8;
+        const bw = Math.min(96, Math.floor((rw - 24 - (roomBoxes.length - 1) * bGap) / roomBoxes.length));
+        const bh = allRooms.length >= 3 ? 28 : 36;
+        const boxY = allRooms.length >= 3 ? y + 24 : y + 36;
+        roomBoxes.forEach((b, bi) => {
+          rects.set(b.id, {
+            x: rx + 12 + bi * (bw + bGap),
+            y: boxY,
+            w: bw,
+            h: bh,
+            fontSize: bw < 76 ? 12 : 14,
+            isBox: true,
+          });
+        });
+      }
+    });
+    allRooms.forEach((r) => {
+      if (!rects.has(r.id)) {
+        rects.set(r.id, { x: rx, y: 58, w: rw, h: rh, isRoom: true });
+      }
+    });
+    return { rects };
+  }
 
   const compactMany = maxBoxesInAnyRoom >= 3 || allRooms.length >= 3;
   const rx = compactMany ? 14 : 40;
@@ -349,8 +408,8 @@ function calcRoomsLayout(chapter, state) {
   visibleRooms.forEach((r, idx) => {
     const y = baseY - (idx + 1) * rh - idx * gap;
     rects.set(r.id, { x: rx, y, w: rw, h: rh, isRoom: true });
-    const roomBoxes = chapter.items.filter(
-      (b) => b.type === 'box' && (state.boxRoom?.[b.id] ?? b.room) === r.id && !state.hidden.has(b.id)
+    const roomBoxes = movableItems.filter(
+      (b) => (state.boxRoom?.[b.id] ?? b.room) === r.id && !state.hidden.has(b.id)
     );
     const hasLabels = roomBoxes.some((b) => b.label !== '' && b.noLabel !== true);
     if (roomBoxes.length >= 4) {
@@ -553,13 +612,33 @@ function calcCodeBoxesLayout(chapter, state) {
     rects.set(ln.id, { x: 18, y: lineStartY + idx * lineStep, w: 334, h: 22, isLine: true, lineNum: idx + 1 });
   });
   const boxes = chapter.items.filter((it) => it.type === 'box' && !state.hidden.has(it.id));
-  const bw = 90;
+  if (boxes.length >= 4 && lines.length === 0) {
+    const topCount = Math.ceil(boxes.length / 2);
+    const botCount = boxes.length - topCount;
+    const bw = 96;
+    const bh = 48;
+    const gap = 14;
+    const topStart = (370 - (topCount * bw + (topCount - 1) * gap)) / 2;
+    const botStart = (370 - (botCount * bw + (botCount - 1) * gap)) / 2;
+    boxes.forEach((b, idx) => {
+      if (idx < topCount) {
+        rects.set(b.id, { x: topStart + idx * (bw + gap), y: 66, w: bw, h: bh, fontSize: 17, isBox: true });
+      } else {
+        const bi = idx - topCount;
+        rects.set(b.id, { x: botStart + bi * (bw + gap), y: 162, w: bw, h: bh, fontSize: 17, isBox: true });
+      }
+    });
+    return { rects };
+  }
+  const gap = boxes.length >= 4 ? 8 : 14;
+  const bw = boxes.length >= 4 ? Math.floor((346 - (boxes.length - 1) * gap) / boxes.length) : 90;
   const bh = 50;
-  const gap = 14;
+  const fontSize = bw < 76 ? 14 : (bw < 86 ? 16 : 19);
   const total = boxes.length * bw + Math.max(0, boxes.length - 1) * gap;
   const startX = (370 - total) / 2;
+  const boxY = lines.length === 0 ? 112 : 186;
   boxes.forEach((b, idx) => {
-    rects.set(b.id, { x: startX + idx * (bw + gap), y: 186, w: bw, h: bh, fontSize: 19, isBox: true });
+    rects.set(b.id, { x: startX + idx * (bw + gap), y: boxY, w: bw, h: bh, fontSize, isBox: true });
   });
   return { rects };
 }

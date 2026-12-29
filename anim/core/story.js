@@ -42,7 +42,7 @@ export function createInitialState(chapter) {
     if (it.type === 'arrow') {
       links[it.id] = { from: it.from, to: it.to };
     }
-    if (it.type === 'box' && it.room) {
+    if ((it.type === 'box' || it.type === 'card') && it.room) {
       boxRoom[it.id] = it.room;
     }
   }

@@ -111,5 +111,66 @@ export default {
       sowhat: 'これが第3正規形（キー以外で決まる列もなくした形）。名前は1か所で直せる。',
       expectEnd: (s) => s.boxRoom.k3 === 't2' && !s.hidden.has('k2b'),
     },
+    {
+      id: 'keys',
+      title: '候補キー・主キー・外部キー',
+      level: 'advanced',
+      layout: 'code+boxes',
+      context: '表の行を区別する列と、表どうしをつなぐ列の話です。',
+      ask: 'どの列なら1行が決まり、何が禁止？',
+      items: [
+        { type: 'line', id: 'l1', text: '1行を決める最小の列＝候補キー' },
+        { type: 'line', id: 'l2', text: '主キー：重複なし・空なし' },
+        { type: 'line', id: 'l3', text: '外部キー：相手の表にある値だけ' },
+        { type: 'box', id: 'id', label: '社員番号', value: 101 },
+        { type: 'box', id: 'name', label: '氏名', value: '田中' },
+        { type: 'box', id: 'dept', label: '部署コード', value: 'D1' },
+      ],
+      steps: [
+        { op: 'cursor', line: 1, say: '1行を決める列を探す', why: '表の中で行を区別するため' },
+        { op: 'focus', id: 'id', say: '社員番号なら1人に決まる', why: '同じ番号の社員はいないため' },
+        { op: 'focus', id: 'name', say: '氏名では決まらない', why: '同姓同名がいるかもしれないため' },
+        { op: 'cursor', line: 2, say: '社員番号を主キーにする', why: '1行が決まる候補から1つ選ぶ' },
+        { op: 'set', id: 'id', value: '空', focus: true, say: '番号が空の行は登録できない', why: '空だと、どの行か指せないため' },
+        { op: 'cursor', line: 3, say: '部署コードは部署表を指す', why: '別の表とつなぐ列＝外部キー' },
+        { op: 'set', id: 'dept', value: 'D9', focus: true, say: '部署表にない D9 は入れられない', why: 'ない部署を指さないようにするため' },
+      ],
+      learned: '主キーは重複も空もなし、外部キーは相手にある値だけ',
+      sowhat: '候補キーは「それだけで全列が決まる最小の組」。相手の表にない値の追加は拒否。',
+      expectEnd: (s) => s.values.id === '空' && s.values.dept === 'D9',
+    },
+    {
+      id: 'many-to-many',
+      title: '多対多と連関表',
+      level: 'advanced',
+      layout: 'net',
+      context: '1人が何科目も取り、1科目を何人も取る関係です。',
+      ask: '多対多を、表でどう表す？',
+      items: [
+        { type: 'node', id: 's', value: '学生', x: 70, y: 130 },
+        { type: 'node', id: 'c', value: '科目', x: 300, y: 130 },
+        { type: 'node', id: 'reg', value: '履修', x: 185, y: 130, hidden: true },
+        { type: 'edge', id: 'e1', from: 's', to: 'c', label: '多対多', bend: -1, hidden: true },
+        { type: 'edge', id: 'e2', from: 's', to: 'reg', label: '1対多', hidden: true },
+        { type: 'edge', id: 'e3', from: 'c', to: 'reg', label: '1対多', hidden: true },
+      ],
+      steps: [
+        { op: 'show', id: 'e1', focus: true, say: '学生と科目は多対多', why: '1人が何科目も、1科目に何人も' },
+        { op: 'focus', id: 's', say: '学生表に科目を入れると列が足りない', why: '何科目取るか決まっていないため' },
+        { op: 'hide', id: 'e1', say: '直接つなぐのをやめる', why: '表どうしで多対多は表せないため' },
+        { op: 'show', id: 'reg', focus: true, say: '間に履修表（連関表）を作る', why: '学生と科目の組を1行ずつ持つため' },
+        { op: 'show', id: 'e2', focus: true, say: '学生1人に履修が何行も', why: '学生側から見て1対多になる' },
+        { op: 'show', id: 'e3', focus: true, say: '科目1つにも履修が何行も', why: '科目側から見ても1対多になる' },
+        { op: 'done', ids: ['reg'], say: '主キーは学生番号と科目番号の組', why: '2つそろって1行が決まるため' },
+      ],
+      learned: '多対多は、間に連関表を作って1対多2本にする',
+      sowhat: '連関表の主キーは両側の主キーの組。選択肢では「中間の表」を選ぶ。',
+      expectEnd: (s) =>
+        s.hidden.has('e1') &&
+        !s.hidden.has('reg') &&
+        !s.hidden.has('e2') &&
+        !s.hidden.has('e3') &&
+        s.done.has('reg'),
+    },
   ],
 };

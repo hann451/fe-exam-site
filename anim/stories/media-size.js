@@ -100,5 +100,69 @@ export default {
       sowhat: '写真の JPEG は、戻せない代わりに小さくする（非可逆圧縮）。',
       expectEnd: (s) => s.values.out === 'A4B3' && s.done.size === 7,
     },
+    {
+      id: 'formats',
+      title: '可逆・非可逆の圧縮形式',
+      level: 'advanced',
+      layout: 'rooms',
+      context: '画像や音は縮めて保存します。完全に戻せるかで2種あります。',
+      ask: 'PNG・JPEG・MP3・MPEG-4は、どちらの縮め方？',
+      items: [
+        { type: 'room', id: 'irv', label: '非可逆（戻らない）' },
+        { type: 'room', id: 'rv', label: '可逆（元に戻る）' },
+        { type: 'card', id: 'png', value: 'PNG' },
+        { type: 'card', id: 'jpg', value: 'JPEG' },
+        { type: 'card', id: 'mp3', value: 'MP3' },
+        { type: 'card', id: 'mp4', value: 'MPEG-4' },
+      ],
+      steps: [
+        { op: 'focus', id: 'png', say: 'PNG は線や文字の画像向け', why: 'まず、劣化が困る画像から見る' },
+        { op: 'move', id: 'png', to: 'rv', focus: true, say: 'PNG は元どおりに戻る（可逆）', why: '線が1点崩れても読めなくなるため' },
+        { op: 'focus', id: 'jpg', say: 'JPEG は写真向け', why: '次は、細かい色が多い写真を見る' },
+        { op: 'move', id: 'jpg', to: 'irv', focus: true, say: 'JPEG は少し捨てて縮める', why: '目で気づかない色の差を捨てるため' },
+        { op: 'move', id: 'mp3', to: 'irv', focus: true, say: 'MP3 も聞こえない音を捨てる', why: '耳に届かない部分は要らないため' },
+        { op: 'move', id: 'mp4', to: 'irv', focus: true, say: 'MPEG-4 も捨てて小さくする', why: '動画は大きく、捨てないと重いため' },
+        { op: 'done', ids: ['png'], say: '元に戻るのは PNG だけ', why: '戻せるかで分ければ迷わないため' },
+      ],
+      learned: '捨てて縮めるのが非可逆、全部残すのが可逆',
+      sowhat: '「元に戻るか」で2つに分ける。写真・音・動画の形式は非可逆と覚える。',
+      expectEnd: (s) =>
+        s.boxRoom.png === 'rv' &&
+        s.boxRoom.jpg === 'irv' &&
+        s.boxRoom.mp3 === 'irv' &&
+        s.boxRoom.mp4 === 'irv' &&
+        s.done.has('png'),
+    },
+    {
+      id: 'ui-a11y',
+      title: 'UI部品とアクセシビリティ',
+      level: 'advanced',
+      layout: 'rooms',
+      context: '誰でも迷わず入力できる画面を、部品の選び方から作ります。',
+      ask: '選べる個数ごとに、どの部品を使う？',
+      items: [
+        { type: 'room', id: 'c', label: 'チェック（いくつでも）' },
+        { type: 'room', id: 'r', label: 'ラジオ（1つだけ）' },
+        { type: 'card', id: 'pay', value: '支払い方法' },
+        { type: 'card', id: 'fav', value: '好きな分野' },
+        { type: 'box', id: 'err', label: 'ミスの知らせ', value: '赤字だけ' },
+      ],
+      steps: [
+        { op: 'focus', id: 'pay', say: '支払い方法は1つだけ選ぶ', why: '選べる個数で部品が決まるため' },
+        { op: 'move', id: 'pay', to: 'r', focus: true, say: 'ラジオボタンにする', why: '1つ選ぶと他が外れる部品だから' },
+        { op: 'focus', id: 'fav', say: '好きな分野は何個でも選ぶ', why: '次は、複数選べる項目を見る' },
+        { op: 'move', id: 'fav', to: 'c', focus: true, say: 'チェックボックスにする', why: '1つずつ別にオン・オフできるため' },
+        { op: 'focus', id: 'err', say: '入力の誤りを赤字だけで知らせる', why: '誰でも分かるかを確かめるため' },
+        { op: 'set', id: 'err', value: '赤字＋文字', focus: true, say: '色に加えて文字でも示す', why: '色が見分けにくい人もいるため' },
+        { op: 'done', ids: ['pay', 'fav', 'err'], say: '部品も表示も使う人に合わせた', why: '誰でも使える＝アクセシビリティ' },
+      ],
+      learned: '1つならラジオ、複数ならチェック、色だけに頼らない',
+      sowhat: '選べる個数で部品を決める。誰でも使える工夫は「色以外でも伝える」。',
+      expectEnd: (s) =>
+        s.boxRoom.pay === 'r' &&
+        s.boxRoom.fav === 'c' &&
+        s.values.err === '赤字＋文字' &&
+        s.done.size === 3,
+    },
   ],
 };
